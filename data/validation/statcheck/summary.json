@@ -1,0 +1,50 @@
+{
+ "n_cases": 3000,
+ "case_seed": 20261203,
+ "versions": {
+  "statcheck": "1.6.1",
+  "R": "4.6.2"
+ },
+ "extracted_by_statcheck": 3000,
+ "kinds": {
+  "small_error": 457,
+  "one_tailed": 183,
+  "truncated": 295,
+  "p_from_printed": 414,
+  "p_from_unrounded": 885,
+  "gross": 314,
+  "ineq_true": 284,
+  "ineq_false": 168
+ },
+ "tests": {
+  "r": 456,
+  "z": 299,
+  "chi2": 477,
+  "t": 1043,
+  "F": 725
+ },
+ "A_strict_two": {
+  "statcheck_flag__ours_flag": 975,
+  "statcheck_flag__ours_ok": 1,
+  "statcheck_ok__ours_ok": 2024
+ },
+ "A_strict_two_agreement_pct": 99.97,
+ "B_lenient_unstated": {
+  "statcheck_flag__ours_flag": 723,
+  "statcheck_flag__ours_ok": 253,
+  "statcheck_ok__ours_ok": 2024
+ },
+ "B_lenient_unstated_agreement_pct": 91.57,
+ "C_lenient_two": {
+  "statcheck_flag__ours_flag": 886,
+  "statcheck_flag__ours_ok": 90,
+  "statcheck_ok__ours_ok": 2024
+ },
+ "C_lenient_two_agreement_pct": 97.0,
+ "B_flags_not_flagged_by_statcheck": 0,
+ "A_decision_error_vs_crosses_alpha": {
+  "FALSE__False": 592,
+  "TRUE__False": 24,
+  "TRUE__True": 359
+ }
+}

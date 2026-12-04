@@ -1,0 +1,11 @@
+[project]
+name = "consistency-checker"  # working name; final package name to be chosen (see CLAUDE.md)
+version = "0.0.1"
+description = "Deterministic consistency checks for reported statistics: p-value recomputation, GRIM, GRIMMER, percentages and sample sizes"
+authors = [{ name = "Nihat Garibli" }]
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
