@@ -1,12 +1,25 @@
 {
  "verified_rows": 87,
+ "reference": "second adjudication, tool outputs and earlier verdicts hidden",
+ "agreement_first_vs_blinded": {
+  "agree": 86,
+  "n": 87,
+  "cohen_kappa": 0.9673,
+  "changed": [
+   {
+    "id": 1,
+    "first": "cannot tell",
+    "blinded": "not an error"
+   }
+  ]
+ },
  "extraction_correct": {
   "yes": 87
  },
  "verdicts": {
-  "cannot tell": 5,
+  "not an error": 69,
   "error": 14,
-  "not an error": 68
+  "cannot tell": 4
  },
  "errors_found_total": 14,
  "articles_with_verified_error": 7,
@@ -14,14 +27,14 @@
   "flags": 20,
   "articles": 9,
   "verdicts": {
-   "cannot tell": 2,
+   "not an error": 6,
    "error": 13,
-   "not an error": 5
+   "cannot tell": 1
   },
-  "precision_decided": 0.7222,
+  "precision_decided": 0.6842,
   "precision_decided_ci95": [
-   0.4913,
-   0.875
+   0.4601,
+   0.8464
   ],
   "precision_all": 0.65
  },
@@ -43,13 +56,12 @@
   "flags": 6,
   "articles": 2,
   "verdicts": {
-   "cannot tell": 1,
-   "not an error": 5
+   "not an error": 6
   },
   "precision_decided": 0.0,
   "precision_decided_ci95": [
    0.0,
-   0.4345
+   0.3903
   ],
   "precision_all": 0.0
  },
@@ -72,14 +84,14 @@
   "flags": 35,
   "articles": 10,
   "verdicts": {
-   "cannot tell": 2,
+   "not an error": 22,
    "error": 12,
-   "not an error": 21
+   "cannot tell": 1
   },
-  "precision_decided": 0.3636,
+  "precision_decided": 0.3529,
   "precision_decided_ci95": [
-   0.2219,
-   0.5338
+   0.2149,
+   0.5209
   ],
   "precision_all": 0.3429
  },
@@ -132,14 +144,14 @@
   "flags": 18,
   "articles": 8,
   "verdicts": {
-   "cannot tell": 2,
+   "not an error": 6,
    "error": 11,
-   "not an error": 5
+   "cannot tell": 1
   },
-  "precision_decided": 0.6875,
+  "precision_decided": 0.6471,
   "precision_decided_ci95": [
-   0.444,
-   0.8584
+   0.413,
+   0.8269
   ],
   "precision_all": 0.6111
  },
@@ -161,7 +173,7 @@
   "statscrutiny_0.2.0": {
    "flagged_articles": 9,
    "with_verified_error": 6,
-   "only_false_alarms": 1,
+   "only_false_alarms": 2,
    "unique_flags": 19
   },
   "statscrutiny_current": {
@@ -173,7 +185,7 @@
   "statcheck": {
    "flagged_articles": 10,
    "with_verified_error": 6,
-   "only_false_alarms": 2,
+   "only_false_alarms": 3,
    "unique_flags": 34
   }
  },
@@ -181,14 +193,14 @@
   "flags": 23,
   "articles": 10,
   "verdicts": {
-   "cannot tell": 2,
+   "not an error": 10,
    "error": 12,
-   "not an error": 9
+   "cannot tell": 1
   },
-  "precision_decided": 0.5714,
+  "precision_decided": 0.5455,
   "precision_decided_ci95": [
-   0.3655,
-   0.7553
+   0.3466,
+   0.7308
   ],
   "precision_all": 0.5217
  },

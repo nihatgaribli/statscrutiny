@@ -154,20 +154,21 @@ Validation (scripts in `scripts/`, data in `data/validation/`), statcheck 1.6.1 
   p-values flagged (without the declaration these are `unresolved`).
 
 * **pilot on real articles** (`scripts/pilot_*.py`): 200 open-access 2024 articles from Europe PMC (100 Frontiers
-  in Psychology, 100 randomized trials; seed 20261207). 43 reported results readable in the text. Every flag and 50
+  in Psychology, 100 randomized trials; seed 20261207). 44 reported results readable in the text by either tool. Every flag and 50
   random consistent results were verified by hand against the full article:
 
   | Tool and rules | Flags | Verified errors | Not errors | Cannot tell |
   | --- | --- | --- | --- | --- |
-  | statscrutiny 0.2.0 (pre-specified) | 20 | 13 | 5 | 2 |
+  | statscrutiny 0.2.0 (pre-specified) | 20 | 13 | 6 | 1 |
   | statscrutiny with sphericity / post hoc readings and "p < 0" rule (exploratory) | 15 | 14 | 0 | 1 |
-  | statcheck 1.6.1 | 35 | 12 | 21 | 2 |
-  | statcheck 1.6.1, `pZeroError = FALSE` | 23 | 12 | 9 | 2 |
+  | statcheck 1.6.1 | 35 | 12 | 22 | 1 |
+  | statcheck 1.6.1, `pZeroError = FALSE` | 23 | 12 | 10 | 1 |
   | random consistent results (statscrutiny; 50 of 266) | 50 | 0 | 47 | 3 |
 
   44 articles had results readable by either tool (43 statscrutiny, 24 statcheck). Counts are result occurrences;
-  12 of statcheck's 21 false alarms are "p = 0.000", which it counts as an error by default. The readings were added
-  after the pilot, from its false alarms, so their row is exploratory. Verification was not blinded. Article-level results
+  12 of statcheck's 22 false alarms are "p = 0.000", which it counts as an error by default. The readings were added
+  after the pilot, from its false alarms, so their row is exploratory. Verdicts are from a second verification with
+  tool outputs hidden (86/87 agreement with the first). Article-level results
   are kept private (`data/pilot/private/`, not in this repository): flags should not be published before authors
   are contacted. Aggregates: `data/pilot/summary.json`, `data/pilot/verification_summary.json`.
 

@@ -1,7 +1,10 @@
 """Pilot, step 4: summarise the hand verification of data/pilot/private/verification.xlsx.
 
-Each selected result was verified by the author against the full article (extraction correct: yes/no;
-verdict: error / not an error / cannot tell). This script computes, for statscrutiny 0.2.0 (pre-specified
+Each selected result was verified twice by the author against the full article (extraction correct: yes/no;
+verdict: error / not an error / cannot tell): first on the sheet that showed the tools' statuses
+(verification.xlsx), then on a sheet with tool outputs and earlier verdicts hidden (blind_adjudication.xlsx,
+mapped back through blind_key.csv). The second, blinded verdicts are the reference; agreement between the two
+is reported (Cohen's kappa). This script computes, for statscrutiny 0.2.0 (pre-specified
 rules), statscrutiny with the context readings, and statcheck 1.6.1:
   * flags and how many were verified errors (precision, among decided verdicts and overall);
   * verified errors in the random sample of 50 consistent results (missed errors), with Wilson 95% CIs.
@@ -30,7 +33,15 @@ sys.path.insert(0, str(ROOT / "src"))
 from statscrutiny import __version__, check_text  # noqa: E402
 PILOT = ROOT / "data" / "pilot"
 FIELDS = ["id", "selected_because", "stratum", "pmcid", "kind", "result", "statscrutiny_prespecified",
-          "statscrutiny", "statscrutiny_current", "statcheck", "extraction_correct", "verdict"]
+          "statscrutiny", "statscrutiny_current", "statcheck", "extraction_correct", "verdict_first", "verdict"]
+
+
+def cohen_kappa(pairs: list[tuple[str, str]]) -> float:
+    n = len(pairs)
+    cats = sorted({c for pair in pairs for c in pair})
+    po = sum(a == b for a, b in pairs) / n
+    pe = sum((sum(a == c for a, _ in pairs) / n) * (sum(b == c for _, b in pairs) / n) for c in cats)
+    return round((po - pe) / (1 - pe), 4) if pe < 1 else 1.0
 
 
 def wilson(k: int, n: int, z: float = 1.959964) -> list[float]:
@@ -122,6 +133,15 @@ def main() -> None:
             current.setdefault((pmcid, " ".join(found.text.split())), res.status.value)
     for r in rows:
         r["statscrutiny_current"] = current.get((r["pmcid"], r["result"]), "not_extracted")
+    blind_ws = load_workbook(PILOT / "private" / "blind_adjudication.xlsx")["adjudication"]
+    bh = [c.value for c in blind_ws[1]]
+    blind = {r["code"]: r for r in (dict(zip(bh, [c.value for c in x])) for x in blind_ws.iter_rows(min_row=2))}
+    with open(PILOT / "private" / "blind_key.csv", encoding="utf-8") as f:
+        code_of = {int(k["verification_id"]): k["code"] for k in csv.DictReader(f)}
+    for r in rows:
+        b = blind[code_of[int(r["id"])]]
+        r["verdict_first"], r["extraction_first"] = r["verdict"], r["extraction_correct"]
+        r["verdict"], r["extraction_correct"] = b["verdict"], b["extraction_correct"]
     missing = [r["id"] for r in rows if not r["verdict"] or not r["extraction_correct"]]
     if missing:
         raise SystemExit(f"verification incomplete for ids {missing}")
@@ -138,6 +158,11 @@ def main() -> None:
         all_results = list(csv.DictReader(f))
     summary = {
         "verified_rows": len(rows),
+        "reference": "second adjudication, tool outputs and earlier verdicts hidden",
+        "agreement_first_vs_blinded": {"agree": sum(r["verdict_first"] == r["verdict"] for r in rows), "n": len(rows),
+                                       "cohen_kappa": cohen_kappa([(r["verdict_first"], r["verdict"]) for r in rows]),
+                                       "changed": [{"id": r["id"], "first": r["verdict_first"], "blinded": r["verdict"]}
+                                                   for r in rows if r["verdict_first"] != r["verdict"]]},
         "extraction_correct": dict(Counter(r["extraction_correct"] for r in rows)),
         "verdicts": dict(Counter(r["verdict"] for r in rows)),
         "errors_found_total": sum(r["verdict"] == "error" for r in rows),
