@@ -148,8 +148,22 @@ Validation (scripts in `scripts/`, data in `data/validation/`), statcheck 1.6.1 
   their CI flagged; with a declared Wald test, 135/135 p-values on the wrong side of .05 and 117/119 random
   p-values flagged (without the declaration these are `unresolved`).
 
-The synthetic data and the format mix were chosen by the developer; they show behaviour on known error types,
-not performance on real articles.
+* **pilot on real articles** (`scripts/pilot_*.py`): 200 open-access 2024 articles from Europe PMC (100 Frontiers
+  in Psychology, 100 randomized trials; seed 20261207). 43 reported results readable in the text. Every flag and 50
+  random consistent results were verified by hand against the full article:
+
+  | Tool and rules | Flags | Verified errors | Not errors | Cannot tell |
+  | --- | --- | --- | --- | --- |
+  | statscrutiny 0.2.0 (pre-specified) | 20 | 13 | 5 | 2 |
+  | statscrutiny with sphericity / post hoc readings and "p < 0" rule | 15 | 14 | 0 | 1 |
+  | statcheck 1.6.1 | 35 | 12 | 21 | 2 |
+  | random consistent results (statscrutiny) | 50 | 1 | 47 | 2 |
+
+  The readings were added after the pilot, from its false alarms, so their row is optimistic. Article-level results
+  are kept private (`data/pilot/private/`, not in this repository): flags should not be published before authors
+  are contacted. Aggregates: `data/pilot/summary.json`, `data/pilot/verification_summary.json`.
+
+The synthetic data and the format mix were chosen by the developer; they show behaviour on known error types.
 
 ## Citing
 
