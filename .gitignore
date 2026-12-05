@@ -5,3 +5,10 @@ __pycache__/
 dist/
 build/
 *.egg-info/
+
+# Local project notes and the manuscript under double-blind review (kept out of the public repository)
+CLAUDE.md
+AGENTS.md
+notes/
+paper/
+.claude/
