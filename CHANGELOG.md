@@ -4,6 +4,8 @@ All notable changes are listed here. Versions follow semantic versioning.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-05
+
 ### Fixed
 - p-value ranges over interval-valued df (fractional or rounded df) and over the sphericity epsilon were taken
   from a coarse grid, which could miss an interior extremum and flag a compatible result (e.g. F(1.0, 4) =
@@ -13,12 +15,15 @@ All notable changes are listed here. Versions follow semantic versioning.
   "sphericity was satisfied" no longer triggers it.
 
 ### Added
-- `scripts/statcheck_compare_nozero.R` (statcheck with `pZeroError = FALSE`) and `scripts/pilot_blind_sheet.py`
-  (blinded re-adjudication sheet for the pilot).
+- Browser version (https://nihatgaribli.github.io/statscrutiny/): `web/index.html` runs statscrutiny with Pyodide;
+  the text never leaves the browser. Deployed by `.github/workflows/pages.yml`.
+- Pilot analysis: coverage of either tool, sampling frame, test-only and CI-only views, article-level counts,
+  statcheck with `pZeroError = FALSE` (`scripts/statcheck_compare_nozero.R`), and a blinded second verification
+  (`scripts/pilot_blind_sheet.py`; agreement with the first reported as Cohen's kappa).
 
-### Added
-- Browser version (https://nihatgaribli.github.io/statscrutiny/): `web/index.html` runs statscrutiny with Pyodide; text never leaves the browser.
-  Deployed by `.github/workflows/pages.yml`.
+### Changed
+- Web page and guide: paste the full manuscript (corrections stated in the methods are read), what to check
+  before using the same-Wald-test setting, and check tables by hand when no result is recognised.
 
 ## [0.3.0] - 2026-12-05
 

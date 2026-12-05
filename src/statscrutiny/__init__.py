@@ -27,7 +27,7 @@ from .result import CheckResult, Status
 from .samplesize import SampleSizeReport, check_arm_total, compare_sample_sizes
 from .tables import check_2x2
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 __all__ = [
     "CheckResult", "Status", "__version__",
