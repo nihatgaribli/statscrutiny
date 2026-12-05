@@ -1,9 +1,9 @@
 """Pilot, step 3b: blinded re-adjudication sheet.
 
 The first verification sheet (data/pilot/private/verification.xlsx) showed the tools' statuses. The paper
-compares the author's two adjudications. Separately generated AI ratings were excluded. For the author's
-second adjudication, this script writes the same 87 results in a
-new random order (seed 20261209) under neutral codes, without any tool status, reason or earlier label. For
+compares the author's two adjudications. For the author's second adjudication, this script writes the same 87
+results in a new random order (seed 20261209) under neutral codes, without any tool status, reason or earlier
+label. For
 test results, the p-value computed at face value from the printed statistic and df (two-tailed for t, z and r;
 upper tail for F and chi-square; no rounding interval) is shown as a calculation aid.
 
