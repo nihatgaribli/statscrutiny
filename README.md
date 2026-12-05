@@ -170,7 +170,7 @@ The synthetic data and the format mix were chosen by the developer; they show be
 ## Citing
 
 Garibli N. statscrutiny: conservative consistency checks for reported statistics [software]. Zenodo; 2026.
-https://doi.org/10.5281/zenodo.24860282 (all versions; version 0.2.0: https://doi.org/10.5281/zenodo.24861822).
+https://doi.org/10.5281/zenodo.24860282 (all versions; version 0.3.0: https://doi.org/10.5281/zenodo.24863113).
 See also `CITATION.cff`.
 
 ## Contributing
