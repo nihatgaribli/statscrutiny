@@ -4,6 +4,16 @@ All notable changes are listed here. Versions follow semantic versioning.
 
 ## [Unreleased]
 
+### Added
+- Readings suggested by the text (`check_text(..., context_readings=True)`, default): if the document mentions a
+  sphericity correction (Greenhouse-Geisser, Huynh-Feldt), an F test with df1 >= 2 that fits with both df
+  multiplied by some epsilon in [1/df1, 1] is unresolved; in sentences with "post hoc" or "pairwise", a reported
+  p larger than the recomputed p is unresolved (it may be adjusted). `check_pvalue(..., sphericity=,
+  possibly_adjusted=)`. Both were found as false alarms (of statcheck and statscrutiny 0.2.0) in a pilot.
+- Pilot on real articles: `scripts/pilot_sample.py` (200 open-access 2024 articles from Europe PMC, seeded),
+  `scripts/pilot_check.py` (statscrutiny 0.2.0 rules, current rules and statcheck on the same text),
+  `scripts/pilot_sheet.py` (verification sheet). Article text stays local (`data/pilot/private/`).
+
 ## [0.2.0] - 2026-12-05
 
 ### Added

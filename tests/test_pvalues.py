@@ -218,3 +218,24 @@ def test_either_tail_only_for_t_z_r():
     for test, kw in (("t", dict(df1="30")), ("z", {}), ("r", dict(df1="30"))):
         r = check_pvalue(test, "2.04" if test != "r" else ".35", ".025", **kw)
         assert set(r.details["recomputed"]) == {"one", "two"}, test
+
+
+# --- readings suggested by the text (pilot on real articles) -------------------------
+def test_sphericity_corrected_F_is_unresolved_only_when_declared():
+    # F(2, 108) = 4.70: p = .011 with the printed df; .018 fits a Greenhouse-Geisser epsilon < 1
+    assert check_pvalue("F", "4.70", ".018", df1="2", df2="108").status is I
+    r = check_pvalue("F", "4.70", ".018", df1="2", df2="108", sphericity=True)
+    assert r.status is U and "sphericity" in r.reason
+
+
+def test_sphericity_does_not_rescue_large_discrepancies_or_df1_of_1():
+    # epsilon >= 1/df1 cannot turn p = .108 into .764
+    assert check_pvalue("F", "2.269", ".764", df1="2", df2="115", sphericity=True).status is I
+    assert check_pvalue("F", "4.70", ".05", df1="1", df2="108", sphericity=True).status is I
+
+
+def test_posthoc_larger_p_is_unresolved_smaller_p_is_not():
+    # t(1491) = 2.93: p = .0034; a reported .01 could be an adjusted p
+    assert check_pvalue("t", "2.93", ".01", df1="1491", tails="two", possibly_adjusted=True).status is U
+    # an adjusted p is never smaller than the raw p
+    assert check_pvalue("t", "1.50", ".01", df1="100", tails="two", possibly_adjusted=True).status is I

@@ -122,3 +122,13 @@ def test_check_text_ci_recomputed_p():
 def test_english_or_is_not_an_odds_ratio():
     assert extract_ci_results("a gain of 3 or 2.5 (95% CI 0.5 to 4.5) points") == []
     assert extract_ci_results("Odds Ratio 1.5 (95% CI 1.1-2.0)")[0].scale == "ratio"
+
+
+def test_context_readings_in_check_text():
+    text = ("Greenhouse-Geisser corrections were applied where sphericity was violated. "
+            "There was a main effect, F(2, 108) = 4.70, p = .018. "
+            "Post hoc comparisons showed a difference, t(1491) = 2.93, p = .01.")
+    statuses = [r.status for _, r in check_text(text)]
+    assert statuses == [Status.UNRESOLVED, Status.UNRESOLVED]
+    off = [r.status for _, r in check_text(text, context_readings=False)]
+    assert off == [Status.INCONSISTENT, Status.INCONSISTENT]

@@ -20,7 +20,11 @@ Method (after statcheck; Epskamp & Nuijten, R package `statcheck`; Nuijten et al
    supported interpretation. When the number of tails is unstated, both one- and
    two-tailed are supported for t, z and r.
    UNRESOLVED if inconsistent as reported but consistent if integer df were a
-   rounded Welch df (t tests only).
+   rounded Welch df (t tests only); if the caller says the report mentions a
+   sphericity correction and an F test (df1 >= 2) fits with both df multiplied
+   by some epsilon in [1/df1, 1]; or if the caller says the result is a post hoc
+   or pairwise comparison and the reported p is larger than the recomputed p
+   (it may be multiplicity-adjusted).
    INCONSISTENT otherwise; `details["crosses_alpha"]` is True when, under every
    supported interpretation, the recomputed p lies on the other side of alpha
    (default .05) from the reported p (a "gross" inconsistency in statcheck terms).
@@ -164,8 +168,26 @@ def _p_form(comp: str) -> str:
     return {"=": "exact", "ns": "ns"}.get(comp, "inequality")
 
 
+def _sphericity_range(stat: str, df1, df2, truncation: bool) -> tuple[float, float] | None:
+    """p range of an F test when both df may have been multiplied by a sphericity epsilon in [1/df1, 1]."""
+    try:
+        d1, d2 = float(str(df1)), float(str(df2))
+    except (TypeError, ValueError):
+        return None
+    if d1 < 2 or d1 != int(d1):
+        return None
+    iv = printed_interval(stat, truncation)
+    lo, hi = max(float(iv.lo), 0.0), max(float(iv.hi), 0.0)
+    ps = []
+    for k in range(41):
+        eps = 1 / d1 + (1 - 1 / d1) * k / 40
+        for x in (lo, hi):
+            ps.append(float(stats.f.sf(x, d1 * eps, d2 * eps)))
+    return min(ps), max(ps)
+
+
 def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool,
-              df_approx: bool = False) -> CheckResult:
+              df_approx: bool = False, sphericity: bool = False, possibly_adjusted: bool = False) -> CheckResult:
     """Core check under one rounding regime (truncation allowed or not)."""
     mode = "lenient" if truncation else "strict"
     try:
@@ -200,6 +222,19 @@ def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool,
                                "inconsistent with integer df; consistent if df were rounded (e.g. Welch)",
                                details | {"recomputed_df_rounded": {k: list(v) for k, v in alt.items()}})
 
+    if sphericity and test == "F":
+        rng = _sphericity_range(stat, df1, df2, truncation)
+        if rng is not None and _overlaps(rng[0], rng[1], reported):
+            return CheckResult(CHECK, Status.UNRESOLVED,
+                               "inconsistent with the printed df; consistent with a sphericity-corrected p "
+                               "(e.g. Greenhouse-Geisser), which the document mentions",
+                               details | {"recomputed_sphericity": list(rng)})
+
+    if possibly_adjusted and float(reported.hi) >= min(lo for lo, _ in ranges.values()):
+        return CheckResult(CHECK, Status.UNRESOLVED,
+                           "reported p is larger than the recomputed p; consistent with a multiplicity-adjusted "
+                           "p (post hoc or pairwise comparison)", details)
+
     # "p < .05" and a truncated "p = .04" (set [.035, .05]) both claim significance.
     reported_sig = float(reported.hi) <= alpha
     reported_nonsig = float(reported.lo) >= alpha
@@ -229,7 +264,8 @@ def _norm_df_method(df_method: str | None) -> str | None:
 
 def check_pvalue_both(test: str, stat: str, p: str | None, comparator: str = "=", df1=None, df2=None,
                       n=None, tails: str | None = None, adjusted: bool = False,
-                      alpha: float = 0.05, df_method: str | None = None) -> dict[str, CheckResult]:
+                      alpha: float = 0.05, df_method: str | None = None, sphericity: bool = False,
+                      possibly_adjusted: bool = False) -> dict[str, CheckResult]:
     """Return {'lenient': CheckResult, 'strict': CheckResult} for one reported test.
 
     Arguments as in `check_pvalue`.
@@ -252,13 +288,15 @@ def check_pvalue_both(test: str, stat: str, p: str | None, comparator: str = "="
     if pre is not None:
         return {m: unassessable(CHECK, pre, mode=m) for m in MODES}
     approx = method in APPROX_DF
-    return {"lenient": _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation=True, df_approx=approx),
-            "strict": _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation=False, df_approx=approx)}
+    kw = dict(df_approx=approx, sphericity=sphericity, possibly_adjusted=possibly_adjusted)
+    return {"lenient": _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation=True, **kw),
+            "strict": _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation=False, **kw)}
 
 
 def check_pvalue(test: str, stat: str, p: str | None, comparator: str = "=", df1=None, df2=None,
                  n=None, tails: str | None = None, adjusted: bool = False, alpha: float = 0.05,
-                 mode: str = "lenient", df_method: str | None = None) -> CheckResult:
+                 mode: str = "lenient", df_method: str | None = None, sphericity: bool = False,
+                 possibly_adjusted: bool = False) -> CheckResult:
     """Check one reported test result such as t(28) = 2.20, p = .036.
 
     Method after statcheck (Nuijten et al., 2016; Epskamp & Nuijten, R package
@@ -288,6 +326,13 @@ def check_pvalue(test: str, stat: str, p: str | None, comparator: str = "=", df1
             'mixed', 'multilevel', 'gee', 'cluster' or 'nonparametric' make the
             result UNASSESSABLE: such p-values are not determined by the
             statistic and df.
+        sphericity: the report mentions a sphericity correction (Greenhouse-Geisser,
+            Huynh-Feldt). An F test with df1 >= 2 that is inconsistent with the
+            printed df but consistent when both df are multiplied by some epsilon in
+            [1/df1, 1] is then UNRESOLVED.
+        possibly_adjusted: the result is a post hoc or pairwise comparison whose p
+            may be multiplicity-adjusted without saying so. An inconsistent result
+            whose reported p is larger than the recomputed p is then UNRESOLVED.
 
     Returns:
         CheckResult with status CONSISTENT, INCONSISTENT, UNRESOLVED or
@@ -297,7 +342,8 @@ def check_pvalue(test: str, stat: str, p: str | None, comparator: str = "=", df1
     """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
-    both = check_pvalue_both(test, stat, p, comparator, df1, df2, n, tails, adjusted, alpha, df_method)
+    both = check_pvalue_both(test, stat, p, comparator, df1, df2, n, tails, adjusted, alpha, df_method,
+                             sphericity, possibly_adjusted)
     main, other = both[mode], both["strict" if mode == "lenient" else "lenient"]
     other_key = "strict" if mode == "lenient" else "lenient"
     return CheckResult(main.check, main.status, main.reason, main.details | {other_key: _summary(other)})

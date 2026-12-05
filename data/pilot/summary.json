@@ -1,0 +1,56 @@
+{
+ "articles": {
+  "psychology": 100,
+  "trials": 100
+ },
+ "by_stratum": {
+  "psychology": {
+   "articles_with_any_result": 19,
+   "test_results": {
+    "consistent": 161,
+    "unresolved": 6,
+    "unassessable": 9,
+    "not_extracted": 2,
+    "inconsistent": 10
+   },
+   "test_results_prespecified": {
+    "consistent": 161,
+    "inconsistent": 16,
+    "unassessable": 9,
+    "not_extracted": 2
+   },
+   "ci_results": {},
+   "statcheck_results": {
+    "not_extracted": 19,
+    "ok": 139,
+    "error": 30
+   },
+   "articles": 100
+  },
+  "trials": {
+   "articles_with_any_result": 24,
+   "test_results": {
+    "consistent": 22,
+    "inconsistent": 2
+   },
+   "test_results_prespecified": {
+    "consistent": 22,
+    "inconsistent": 2
+   },
+   "ci_results": {
+    "consistent": 98,
+    "inconsistent": 2
+   },
+   "statcheck_results": {
+    "ok": 19,
+    "error": 5
+   },
+   "articles": 100
+  }
+ },
+ "to_verify": {
+  "statscrutiny inconsistent": 20,
+  "statcheck error only": 17,
+  "random consistent": 50
+ }
+}

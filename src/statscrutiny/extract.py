@@ -72,6 +72,8 @@ _CI_PATTERN = re.compile(
     rf"(?:\s*[,;)]?\s*[pP]\s*(?P<comp><=|>=|=|<|>|\u2264|\u2265)\s*(?P<p>\d*\.\d+|[01](?![\d.])))?")
 _ONE = re.compile(r"one[- ]?(?:tailed|sided)|directional", re.I)
 _TWO = re.compile(r"two[- ]?(?:tailed|sided)", re.I)
+_SPHERICITY = re.compile(r"greenhouse|huynh|sphericity", re.I)
+_POSTHOC = re.compile(r"post[- ]?hoc|pairwise", re.I)
 _ADJ = re.compile(r"bonferroni|holm|corrected|adjusted|\bfdr\b|false discovery|tukey|[sš]id[aá]k|scheff", re.I)
 
 
@@ -179,7 +181,8 @@ def extract_ci_results(text: str) -> list[ReportedCI]:
 
 
 def check_text(text: str, alpha: float = 0.05, mode: str = "lenient", tails: str | None = None,
-               ci_same_test: bool = False, ci_distribution: str | None = None) -> list[tuple]:
+               ci_same_test: bool = False, ci_distribution: str | None = None,
+               context_readings: bool = True) -> list[tuple]:
     """Extract every recognised result from `text` and check it.
 
     Test results (t, F, r, chi2, z) are checked with check_pvalue; estimates with
@@ -195,16 +198,25 @@ def check_text(text: str, alpha: float = 0.05, mode: str = "lenient", tails: str
         ci_same_test: declare that every CI and its p-value come from the same
             Wald-type test (otherwise a CI/p disagreement is UNRESOLVED).
         ci_distribution: 'z' to also recompute p from each CI (needs ci_same_test).
+        context_readings: use readings suggested by the text: if the document
+            mentions a sphericity correction (Greenhouse-Geisser, Huynh-Feldt), F
+            tests may carry corrected p-values; in sentences with "post hoc" or
+            "pairwise", p-values may be adjusted. Such fits are UNRESOLVED.
 
     Returns:
         (found, CheckResult) pairs in order of appearance; `found` is a
         ReportedResult or a ReportedCI.
     """
     out = []
+    norm = text.translate(_MINUS)
+    bounds = _boundaries(norm)
+    sphericity = context_readings and bool(_SPHERICITY.search(norm))
     for r in extract_results(text):
         t = tails if (tails is not None and r.test in ("t", "z", "r")) else r.tails
+        posthoc = context_readings and bool(_POSTHOC.search(_sentence(norm, r.start, r.end, bounds)))
         res = check_pvalue(r.test, r.stat, r.p, r.comparator, r.df1, r.df2, r.n, tails=t,
-                           adjusted=r.adjusted, alpha=alpha, mode=mode)
+                           adjusted=r.adjusted, alpha=alpha, mode=mode, sphericity=sphericity,
+                           possibly_adjusted=posthoc)
         out.append((r, res))
     for c in extract_ci_results(text):
         res = check_ci_pvalue(c.estimate, c.lower, c.upper, c.p, c.comparator, level=c.level, scale=c.scale,

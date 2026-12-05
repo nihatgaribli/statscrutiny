@@ -12,3 +12,6 @@ AGENTS.md
 notes/
 paper/
 .claude/
+
+# Pilot: article text stays local
+data/pilot/private/
