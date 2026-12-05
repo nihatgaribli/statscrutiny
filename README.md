@@ -154,7 +154,7 @@ not performance on real articles.
 ## Citing
 
 Garibli N. statscrutiny: conservative consistency checks for reported statistics [software]. Zenodo; 2026.
-https://doi.org/10.5281/zenodo.24860282 (all versions; version 0.1.0: https://doi.org/10.5281/zenodo.24860283).
+https://doi.org/10.5281/zenodo.24860282 (all versions; version 0.2.0: https://doi.org/10.5281/zenodo.24861822).
 See also `CITATION.cff`.
 
 ## Contributing
