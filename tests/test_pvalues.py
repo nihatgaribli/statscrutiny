@@ -262,3 +262,13 @@ def test_sphericity_epsilon_between_grid_points():
 
 def test_numerical_tolerance_does_not_hide_real_errors():
     assert check_pvalue("F", "3.687921", ".1300", df1="1.0", df2="4").status is I
+
+
+def test_tiny_positive_fractional_df_preserves_reported_interval():
+    assert check_pvalue("chi2", "1.0000000", "0.000000027989", df1="0.0000001").status is C
+
+
+@pytest.mark.parametrize("test,dfs", [("F", {"df1": "1", "df2": "10"}), ("chi2", {"df1": "1"})])
+def test_negative_upper_tail_statistic_flags_even_when_p_is_one(test, dfs):
+    result = check_pvalue(test, "-1.00", "1.00", **dfs)
+    assert result.status is I and "negative" in result.reason

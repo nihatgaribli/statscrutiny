@@ -19,6 +19,7 @@ Usage: python scripts/pilot_sample.py
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import random
@@ -90,8 +91,32 @@ def body_text(xml: bytes) -> str:
     return "\n".join(line.strip() for line in text.splitlines()).strip() + "\n"
 
 
+def fetch_article(pmcid: str) -> str:
+    path = TEXT / f"{pmcid}.txt"
+    if path.exists():
+        return path.read_text(encoding="utf-8")
+    return body_text(get(f"{API}/{pmcid}/fullTextXML"))
+
+
+def fetch_manifest() -> None:
+    with (OUT / "sample.csv").open(encoding="utf-8", newline="") as manifest:
+        rows = list(csv.DictReader(manifest))
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for row, text in zip(rows, pool.map(fetch_article, (row["pmcid"] for row in rows)), strict=True):
+            if len(text) != int(row["characters"]):
+                raise ValueError(f"{row['pmcid']}: body length differs from the archived manifest")
+            (TEXT / f"{row['pmcid']}.txt").write_text(text, encoding="utf-8")
+    print(f"Loaded {len(rows)} articles from the fixed manifest.")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--from-manifest", action="store_true", help="Fetch the archived IDs without resampling.")
+    args = parser.parse_args()
     TEXT.mkdir(parents=True, exist_ok=True)
+    if args.from_manifest:
+        fetch_manifest()
+        return
     rows = []
     for stratum, query in STRATA.items():
         hits = [h for h in all_hits(query) if h.get("pmcid")]
@@ -101,11 +126,8 @@ def main() -> None:
         kept = skipped = 0
 
         def fetch(h):
-            cached = TEXT / f"{h['pmcid']}.txt"
-            if cached.exists():
-                return h, cached.read_text(encoding="utf-8"), None
             try:
-                return h, body_text(get(f"{API}/{h['pmcid']}/fullTextXML")), None
+                return h, fetch_article(h["pmcid"]), None
             except Exception as e:  # noqa: BLE001
                 return h, "", type(e).__name__
 

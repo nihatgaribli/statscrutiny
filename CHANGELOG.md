@@ -4,6 +4,19 @@ All notable changes are listed here. Versions follow semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+- A negative F or chi-square statistic is inconsistent (it cannot be negative), whatever p is reported.
+- A negated sphericity correction ("no Greenhouse-Geisser correction", "the Huynh-Feldt correction was not
+  applied", "without a sphericity correction") does not trigger the sphericity reading; negating other
+  corrections in the same clause does not cancel it.
+- Interval-valued df are no longer clamped at 1e-6, so very small fractional df keep their printed interval.
+
+### Added
+- Pilot reproducibility: `pilot_sample.py --from-manifest` fetches the archived article list without resampling
+  and checks each text length; `pilot_check.py --baseline-src PATH` runs the historical 0.2.0 source (from tag
+  `v0.2.0`) on the same texts, keeps the historical selection of results to verify, and decodes R's `<U+....>`
+  escapes in statcheck output.
+
 ## [0.3.1] - 2026-12-05
 
 ### Fixed

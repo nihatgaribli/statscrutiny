@@ -139,8 +139,24 @@ def test_context_readings_in_check_text():
     ("Huynh-Feldt corrected values are reported.", Status.UNRESOLVED),
     ("Degrees of freedom were corrected for violations of sphericity.", Status.UNRESOLVED),
     ("Sphericity was satisfied.", Status.INCONSISTENT),
+    ("No Greenhouse-Geisser correction was used.", Status.INCONSISTENT),
+    ("Greenhouse-Geisser correction was not applied.", Status.INCONSISTENT),
     ("Mauchly's test showed that sphericity was not violated.", Status.INCONSISTENT),
 ])
 def test_sphericity_cue_requires_a_correction(sentence, expected):
+    text = sentence + " There was a main effect, F(2, 108) = 4.70, p = .018."
+    assert check_text(text)[0][1].status is expected
+
+
+@pytest.mark.parametrize("sentence,expected", [
+    ("Greenhouse-Geisser corrections were applied where needed, and no further corrections were made.",
+     Status.UNRESOLVED),
+    ("No correction for multiple comparisons was used; Greenhouse-Geisser corrected values are reported.",
+     Status.UNRESOLVED),
+    ("Analyses were run without a Greenhouse-Geisser correction.", Status.INCONSISTENT),
+    ("The Huynh-Feldt correction was not applied.", Status.INCONSISTENT),
+    ("Greenhouse-Geisser corrections (epsilon = 0.84) were applied.", Status.UNRESOLVED),
+])
+def test_sphericity_negation_is_specific(sentence, expected):
     text = sentence + " There was a main effect, F(2, 108) = 4.70, p = .018."
     assert check_text(text)[0][1].status is expected

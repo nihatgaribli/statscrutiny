@@ -75,6 +75,15 @@ _TWO = re.compile(r"two[- ]?(?:tailed|sided)", re.I)
 # a sphericity *correction* (not merely the word: "sphericity was satisfied" applies no correction)
 _SPHERICITY = re.compile(r"greenhouse|huynh|sphericity[- ]correct|epsilon[- ]correct"
                          r"|correct\w*\s+(?:for\s+)?(?:(?:the|a|any|violations?|of|non-?)\s*)*sphericity", re.I)
+# a negated sphericity correction ("no Greenhouse-Geisser correction", "the Huynh-Feldt correction was not
+# applied", "without a sphericity correction"); negating other corrections in the same clause does not count
+_SPH_TERM = r"(?:greenhouse[- ]?geisser|huynh[- ]?feldt|sphericity|epsilon)"
+_NEGATED_SPHERICITY = re.compile(
+    rf"\bno\s+(?:\w+\s+){{0,3}}?{_SPH_TERM}[^.;,]{{0,30}}\bcorrections?\b"
+    rf"|{_SPH_TERM}[^.;,]{{0,30}}\bcorrections?\s+(?:was|were)\s+not\s+(?:used|applied|performed|required|needed)"
+    rf"|\bwithout\s+(?:a\s+|any\s+)?{_SPH_TERM}[^.;,]{{0,30}}\bcorrections?\b",
+    re.I,
+)
 _POSTHOC = re.compile(r"post[- ]?hoc|pairwise", re.I)
 _ADJ = re.compile(r"bonferroni|holm|corrected|adjusted|\bfdr\b|false discovery|tukey|[sš]id[aá]k|scheff", re.I)
 
@@ -213,7 +222,10 @@ def check_text(text: str, alpha: float = 0.05, mode: str = "lenient", tails: str
     out = []
     norm = text.translate(_MINUS)
     bounds = _boundaries(norm)
-    sphericity = context_readings and bool(_SPHERICITY.search(norm))
+    sphericity = context_readings and any(
+        _SPHERICITY.search(clause) and not _NEGATED_SPHERICITY.search(clause)
+        for clause in re.split(r"[!?;\n]|\.(?!\d)", norm)   # a decimal point does not end a clause
+    )
     for r in extract_results(text):
         t = tails if (tails is not None and r.test in ("t", "z", "r")) else r.tails
         posthoc = context_readings and bool(_POSTHOC.search(_sentence(norm, r.start, r.end, bounds)))

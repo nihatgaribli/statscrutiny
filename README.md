@@ -154,8 +154,11 @@ Validation (scripts in `scripts/`, data in `data/validation/`), statcheck 1.6.1 
   p-values flagged (without the declaration these are `unresolved`).
 
 * **pilot on real articles** (`scripts/pilot_*.py`): 200 open-access 2024 articles from Europe PMC (100 Frontiers
-  in Psychology, 100 randomized trials; seed 20261207). 44 reported results readable in the text by either tool. Every flag and 50
-  random consistent results were verified by hand against the full article:
+  in Psychology, 100 randomized trials; seed 20261207). At least one result was read by either tool in 44
+  articles. Every flagged result and 50 random consistent results were verified by hand against the full article. To use the fixed article list,
+  run `python scripts/pilot_sample.py --from-manifest`. For the historical comparison, extract the `src`
+  directory from tag `v0.2.0` and pass its path to `python scripts/pilot_check.py --baseline-src PATH`.
+  Reproducing the human adjudications requires the private verdict sheets. The archived pilot totals are:
 
   | Tool and rules | Flags | Verified errors | Not errors | Cannot tell |
   | --- | --- | --- | --- | --- |

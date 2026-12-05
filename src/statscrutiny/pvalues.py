@@ -91,7 +91,10 @@ def _df_box(df: str | int | None, assume_rounded: bool, truncation: bool = True)
         iv = printed_interval(s, truncation)
     else:
         iv = Interval(p.value - Fraction(1, 2), p.value + Fraction(1, 2))
-    return max(float(iv.lo), 1e-6), float(iv.hi)
+    lo, hi = float(iv.lo), float(iv.hi)
+    if lo <= 0 or not math.isfinite(hi):
+        raise ValueError("df interval lies outside floating-point range")
+    return lo, hi
 
 
 def _box_extremes(f, box: list[tuple[float, float]]) -> tuple[float, float]:
@@ -237,6 +240,9 @@ def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool,
     """Core check under one rounding regime (truncation allowed or not)."""
     mode = "lenient" if truncation else "strict"
     try:
+        if test in ("F", "chi2") and parse_printed(stat).value < 0:
+            return CheckResult(CHECK, Status.INCONSISTENT, f"{test} statistic cannot be negative",
+                               {"mode": mode, "comparator": comp, "p_form": _p_form(comp), "crosses_alpha": False})
         if comp == "<" and p is not None and parse_printed(p).value == 0:
             return CheckResult(CHECK, Status.INCONSISTENT, "a p-value cannot be below 0 (reported p < 0)",
                                {"mode": mode, "comparator": comp, "p_form": "inequality", "crosses_alpha": False})
