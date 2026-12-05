@@ -3,7 +3,7 @@ rounding boundaries, inequalities and non-applicable cases."""
 
 import pytest
 
-from checks import Status, check_pvalue
+from statscrutiny import Status, check_pvalue
 
 C, I, U, A = Status.CONSISTENT, Status.INCONSISTENT, Status.UNRESOLVED, Status.UNASSESSABLE
 
@@ -169,3 +169,52 @@ def test_unresolved_when_only_rounded_df_fits():
 ])
 def test_unassessable(kwargs, why):
     assert check_pvalue(**kwargs).status is A, why
+
+
+# --- tails, approximate and non-recomputable df, p form -------------------------------
+def test_declared_welch_df_makes_rounded_df_consistent():
+    # same result as test_unresolved_when_only_rounded_df_fits, but the article says Welch
+    r = check_pvalue("t", "3.10", ".07", df1="2", tails="two", df_method="Welch")
+    assert r.status is C and r.details["df_approximate"] is True
+    assert check_pvalue("t", "3.10", ".07", df1="2", tails="two", df_method="satterthwaite").status is C
+
+
+def test_approximate_df_still_flags_gross_errors():
+    assert check_pvalue("t", "3.10", ".70", df1="20", tails="two", df_method="welch").status is I
+
+
+@pytest.mark.parametrize("method", ["robust", "permutation", "bootstrap", "mixed", "mixed model", "GEE", "cluster",
+                                    "sandwich", "nonparametric"])
+def test_nonrecomputable_inference_is_unassessable(method):
+    r = check_pvalue("t", "2.20", ".04", df1="28", df_method=method)
+    assert r.status is A and "cannot be recomputed" in r.reason
+
+
+def test_unknown_df_method_is_unassessable():
+    assert check_pvalue("t", "2.20", ".04", df1="28", df_method="magic").status is A
+
+
+def test_standard_df_method_is_default():
+    assert check_pvalue("t", "2.20", ".036", df1="28", df_method="standard").status is C
+
+
+@pytest.mark.parametrize("comparator,p,form", [("=", ".036", "exact"), ("<", ".05", "inequality"),
+                                               (">", ".01", "inequality"), ("ns", None, "ns")])
+def test_p_form_is_recorded(comparator, p, form):
+    r = check_pvalue("t", "2.20" if form != "ns" else "1.20", p, comparator=comparator, df1="28")
+    assert r.details["p_form"] == form
+
+
+@pytest.mark.parametrize("tails", [None, "one", "two"])
+def test_F_and_chi2_are_upper_tailed_whatever_tails_says(tails):
+    # F(1, 30) = 4.17 -> p = .050 (upper tail); a one-tailed reading (.025) is never offered
+    r = check_pvalue("F", "4.17", ".025", df1="1", df2="30", tails=tails)
+    assert r.status is I and list(r.details["recomputed"]) == ["upper"]
+    r = check_pvalue("chi2", "3.84", ".025", df1="1", tails=tails)
+    assert r.status is I and list(r.details["recomputed"]) == ["upper"]
+
+
+def test_either_tail_only_for_t_z_r():
+    for test, kw in (("t", dict(df1="30")), ("z", {}), ("r", dict(df1="30"))):
+        r = check_pvalue(test, "2.04" if test != "r" else ".35", ".025", **kw)
+        assert set(r.details["recomputed"]) == {"one", "two"}, test

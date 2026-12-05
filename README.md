@@ -1,0 +1,143 @@
+# statscrutiny
+
+Conservative consistency checks for reported statistics, in Python.
+
+statscrutiny recomputes what can be recomputed from the numbers an article prints
+and reports where they cannot all be true at once. It covers p-values from t, F,
+χ², r and z statistics (like statcheck), GRIM and GRIMMER for means and SDs of
+integer data, counts and percentages, sums of categories, sample sizes across
+the parts of a report, confidence intervals against estimates and p-values, and
+odds ratios, risk ratios and risk differences against their 2 × 2 tables.
+
+Two design rules make it suitable for screening by editors, reviewers and
+meta-researchers, where a false alarm costs an author's time and reputation:
+
+1. **Printed numbers are intervals.** `2.35` stands for every true value that
+   rounding (any tie rule) or truncation would print as `2.35`. Arithmetic on
+   printed values is exact (fractions).
+2. **A result is flagged only if it is inconsistent under every reasonable
+   reading.** Readings the article does not rule out (one- or two-tailed,
+   rounded Welch df, another denominator, a different CI method, a swapped
+   reference group) give `unresolved`, not an error. Checks that do not apply
+   give `unassessable` and are counted as missing coverage, never as passed.
+
+## Installation
+
+```bash
+pip install statscrutiny            # once released on PyPI
+pip install git+https://github.com/nihatgaribli/statscrutiny   # development version
+```
+
+Python 3.11 or newer; depends on NumPy and SciPy.
+
+## Quick start
+
+### Check APA-style results in text
+
+```bash
+statscrutiny text article.txt
+```
+
+```text
+   t(28) = 2.20, p = .036    consistent    recomputed p compatible with reported p
+!! F(2, 57) = 3.41, p = .40  inconsistent  recomputed p incompatible with reported p under every rounding/truncation convention and changes significance at alpha
+
+consistent: 1, inconsistent: 1
+```
+
+Options: `--format csv|json`, `--mode strict` (round-to-nearest only, closest to
+statcheck), `--tails two`, `--only-flags`, `--fail-on-flag`. `statscrutiny csv results.csv`
+checks one result per row (columns `test, stat, p, comparator, df1, df2, n, tails,
+adjusted, df_method`).
+
+### From Python
+
+Pass printed numbers as strings, so that trailing zeros keep their meaning.
+
+```python
+import statscrutiny as sc
+
+sc.check_pvalue("t", "2.20", ".036", df1="28").status            # consistent
+sc.check_pvalue("F", "3.41", ".40", df1="2", df2="57").details["crosses_alpha"]   # True
+sc.check_pvalue("t", "3.10", ".07", df1="2", tails="two").status  # unresolved: fits only a rounded Welch df
+
+sc.check_grim("5.19", 28, integer_data=True).status               # inconsistent: no integer total gives 5.19
+sc.check_grimmer("3.48", "1.12", 25, integer_data=True).status
+sc.check_percentage(23, 64, "39.1").status                        # inconsistent (23/64 = 35.9%)
+sc.check_count_sum([20, 15, 6], 40, mutually_exclusive=True).status   # inconsistent: over-summing
+
+sc.check_ci_pvalue("2.50", "0.50", "4.50", ".14").status          # unresolved: CI excludes 0 but p = .14
+sc.check_ci_pvalue("2.50", "0.50", "4.50", ".14", same_test=True).status   # inconsistent
+sc.check_2x2(20, 30, 10, 40, "OR", "2.67", "1.09", "6.52").status # consistent (Woolf CI)
+
+for found, result in sc.check_text("Participants improved, t(28) = 2.20, p = .036."):
+    print(found.text, result.status)
+```
+
+Every check returns a `CheckResult(check, status, reason, details)`.
+
+| Status | Meaning |
+| --- | --- |
+| `consistent` | the numbers can agree under some rounding convention and supported interpretation |
+| `inconsistent` | they disagree under every convention and every supported interpretation (a flag) |
+| `unresolved` | they disagree as stated but agree under another plausible reading the article does not rule out |
+| `unassessable` | the check does not apply (adjusted statistics, missing inputs, undeclared integer data, ...) |
+
+## Checks
+
+| Function | Method | Rules |
+| --- | --- | --- |
+| `check_pvalue`, `check_pvalue_both` | recompute p from t, F, χ², r, z and df (statcheck; Nuijten et al., 2016) | lenient (rounding or truncation; used for flags) and strict (round-to-nearest) modes; either tail only for t, z, r when unstated, F and χ² upper-tailed; `p < x`, `p > x`, `ns` checked as sets; integer df that fit only as a rounded Welch df → unresolved; `df_method='welch'/'satterthwaite'/'kenward-roger'` treats df as approximate; robust, permutation, bootstrap, mixed-model, GEE and cluster inference → unassessable; adjusted p → unassessable; `crosses_alpha` marks errors that change significance |
+| `check_grim` | GRIM (Brown & Heathers, 2017) | only when the caller declares integer (or 1/k item-mean) data; unadjusted means; unassessable when n·k ≥ 10^decimals |
+| `check_grimmer` | GRIMMER (Anaya, 2016) | sum of squares an integer of the same parity as the sum; SD with n − 1 or n accepted when unstated |
+| `check_percentage`, `check_percentage_granularity` | count/denominator vs percentage | an alternative reported denominator that fits → unresolved |
+| `check_count_sum`, `check_percentage_sum` | sums of categories | only for mutually exclusive categories; over-summing → inconsistent, under-summing → unresolved |
+| `compare_sample_sizes`, `check_arm_total` | sample sizes across abstract, flow diagram, tables | compared only for the same arm, time point and population; attrition is never an error |
+| `check_ci_pvalue` | CI ↔ estimate ↔ p (Altman & Bland, 2011) | estimate outside its CI → inconsistent; CI excludes the null but p ≥ α (or the reverse) → inconsistent only if the CI and p are declared to come from the same Wald test, else unresolved; with a declared z or t distribution, p is recomputed from the CI; ratio measures on the log scale |
+| `check_2x2` | OR, RR, RD from a 2 × 2 table | exact point estimate; Haldane correction accepted for zero cells; match only with the reference swapped → unresolved; CI vs Woolf (OR), Katz (RR), Wald (RD) → unresolved unless the method is declared |
+| `extract_results`, `check_text` | APA-style results in text | t, F, r, χ² (incl. `N =`), z; comma or semicolon before p; any minus sign; tails and p-value adjustment read from the same sentence |
+
+All are necessary-condition tests: passing them does not show that a number is correct.
+
+## Comparison with statcheck
+
+| | statcheck (R) | statscrutiny (Python) |
+| --- | --- | --- |
+| p from t, F, χ², r, z | yes | yes |
+| printed numbers | rounding of the statistic | rounding **or truncation** of every number, exact arithmetic |
+| one-tailed tests | two-tailed by default; one-tailed through options | either tail accepted when unstated (t, z, r); stated tails read from the sentence |
+| outcome | error / decision error | consistent / inconsistent / unresolved / unassessable, `crosses_alpha` |
+| text extraction | PDF, HTML, text | plain text |
+| GRIM, GRIMMER, percentages, sums, sample sizes, CI, 2 × 2 tables | no | yes |
+
+Validation (scripts in `scripts/`, data in `data/validation/`), statcheck 1.6.1 on R 4.6.2:
+
+* **p-values**: 3,000 synthetic APA results (seed 20261203). Strict two-tailed mode agrees with statcheck on
+  2,999 / 3,000; the single difference (`t(7) = -4.1, p = .006`) fits a rounded Welch df and is `unresolved`.
+  The default lenient rule never flags a result that statcheck accepts.
+* **text extraction**: the same 3,000 results written in varied formats (seed 20261205). statscrutiny extracted
+  3,000 with every value correct, statcheck 2,354 (it does not read a semicolon before p, the superscript ²,
+  or a z at the start of a line). On the 2,354 extracted by both, values were identical and the strict
+  two-tailed flags agreed on 2,353 (99.96%).
+
+The format mix of the extraction test was chosen by the developer; it shows that the listed formats are read
+correctly, not how often they occur in real articles.
+
+## Citing
+
+See `CITATION.cff`.
+
+## Contributing
+
+Bug reports and pull requests are welcome; see `CONTRIBUTING.md`.
+
+## Licence
+
+MIT. See `LICENSE`.
+
+## References
+
+* Altman DG, Bland JM. How to obtain the P value from a confidence interval. BMJ. 2011;343:d2304.
+* Anaya J. The GRIMMER test: a method for testing the validity of reported measures of variability. PeerJ Preprints. 2016;4:e2400v1.
+* Brown NJL, Heathers JAJ. The GRIM test: a simple technique detects numerous anomalies in the reporting of results in psychology. Soc Psychol Personal Sci. 2017;8(4):363-9.
+* Nuijten MB, Hartgerink CHJ, van Assen MALM, Epskamp S, Wicherts JM. The prevalence of statistical reporting errors in psychology (1985-2013). Behav Res Methods. 2016;48(4):1205-26.

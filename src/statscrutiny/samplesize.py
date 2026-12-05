@@ -10,8 +10,10 @@ flow stages: enrolled/assessed, randomised (allocated), followed up, analysed):
 * Reports that lack the arm, time point or population cannot be matched and are
   returned as UNASSESSABLE (missing coverage).
 * A matched group with one report only is UNASSESSABLE (nothing to compare).
-* check_arm_total: per-arm n must sum to the total for the same time point and
-  population, only when the listed arms are all the arms of the trial.
+* check_arm_total: per-arm n against the total for the same time point and
+  population, only when the listed arms are all the arms of the trial. As for
+  category sums, only over-summing is an error; arms adding up to less than the
+  total are UNRESOLVED (e.g. participants randomised but not allocated).
 """
 
 from __future__ import annotations
@@ -97,4 +99,7 @@ def check_arm_total(arm_ns, total, all_arms_listed: bool = False) -> CheckResult
     details = {"arms": ns, "sum": sum(ns), "total": t}
     if sum(ns) == t:
         return CheckResult(CHECK, Status.CONSISTENT, "arms sum to total", details)
-    return CheckResult(CHECK, Status.INCONSISTENT, f"arms sum to {sum(ns)}, reported total {t}", details)
+    if sum(ns) > t:
+        return CheckResult(CHECK, Status.INCONSISTENT, f"arms sum to {sum(ns)}, more than the reported total {t}",
+                           details)
+    return CheckResult(CHECK, Status.UNRESOLVED, f"arms sum to {sum(ns)}, less than the reported total {t}", details)

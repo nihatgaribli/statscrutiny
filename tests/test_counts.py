@@ -1,4 +1,4 @@
-from checks import (Status, check_count_sum, check_percentage, check_percentage_granularity,
+from statscrutiny import (Status, check_count_sum, check_percentage, check_percentage_granularity,
                     check_percentage_sum)
 
 C, I, U, A = Status.CONSISTENT, Status.INCONSISTENT, Status.UNRESOLVED, Status.UNASSESSABLE
@@ -48,16 +48,31 @@ def test_count_sum():
     assert check_count_sum([20, 15, 6], 40, exhaustive=True, mutually_exclusive=True).status is I
 
 
-def test_sum_requires_exhaustive_exclusive_categories():
-    # e.g. comorbidities (multi-select) or a missing category that is not reported
+def test_count_sum_under_summing_is_unresolved():
+    # a missing / declined category that is not reported explains a shortfall
+    r = check_count_sum([20, 15, 4], 40, exhaustive=True, mutually_exclusive=True)
+    assert r.status is U and r.details["sum"] == 39
+    assert check_count_sum([20, 15, 4], 40, mutually_exclusive=True).status is U
+
+
+def test_count_sum_over_summing_needs_only_mutual_exclusivity():
+    assert check_count_sum([20, 15, 6], 40, mutually_exclusive=True).status is I
+
+
+def test_sum_requires_mutually_exclusive_categories():
+    # e.g. comorbidities (multi-select) legitimately add up to more than n
     assert check_count_sum([20, 15, 6], 40, exhaustive=True).status is A
-    assert check_count_sum([20, 15, 6], 40, mutually_exclusive=True).status is A
+    assert check_count_sum([20, 15, 6], 40).status is A
     assert check_percentage_sum(["50", "30"]).status is A
+    assert check_percentage_sum(["60", "50"], exhaustive=True).status is A
 
 
 def test_percentage_sum_rounding():
     # three equal thirds print as 33.3 each: the intervals reach 100
     assert check_percentage_sum(["33.3", "33.3", "33.3"], exhaustive=True, mutually_exclusive=True).status is C
     assert check_percentage_sum(["33", "33", "33"], exhaustive=True, mutually_exclusive=True).status is C
-    assert check_percentage_sum(["40", "30", "20"], exhaustive=True, mutually_exclusive=True).status is I
     assert check_percentage_sum(["60.2", "40.1"], exhaustive=True, mutually_exclusive=True).status is I
+    # under-summing: an unreported category could account for the remaining 10%
+    assert check_percentage_sum(["40", "30", "20"], exhaustive=True, mutually_exclusive=True).status is U
+    # 33.4 + 33.4 + 33.4: the smallest compatible values (33.35 each) still exceed 100
+    assert check_percentage_sum(["33.4", "33.4", "33.4"], mutually_exclusive=True).status is I

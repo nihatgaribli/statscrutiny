@@ -24,11 +24,22 @@ Method (after statcheck; Epskamp & Nuijten, R package `statcheck`; Nuijten et al
    INCONSISTENT otherwise; `details["crosses_alpha"]` is True when, under every
    supported interpretation, the recomputed p lies on the other side of alpha
    (default .05) from the reported p (a "gross" inconsistency in statcheck terms).
-   UNASSESSABLE for adjusted p-values, missing df, invalid inputs.
+   UNASSESSABLE for adjusted p-values, missing df, invalid inputs, and p-values
+   from inference that the statistic and df do not determine (df_method
+   'robust', 'permutation', 'bootstrap', 'mixed', 'gee', 'cluster', ...).
+5. Approximate df (df_method 'welch', 'satterthwaite', 'kenward-roger'): an integer
+   printed df is treated as rounded, so the check is run over df +/- 0.5 and a fit
+   there is CONSISTENT rather than UNRESOLVED.
+6. Tails: either tail is accepted only for t, z and r (when the number of tails is
+   unstated). F and chi-square are always upper-tailed; `tails` is ignored for them.
+7. Every result records how the p-value was reported in `details["p_form"]`:
+   'exact' (p = .034), 'inequality' (p < .05, p > .10) or 'ns'. Inequality and ns
+   reports are checked as sets, so they can be inconsistent only when the whole
+   recomputed range lies outside the stated set.
 
 Two modes, always computed together:
   * lenient (default, used for flags): printed numbers may come from rounding
-    to nearest OR truncation, as the proposal pre-specifies.
+    to nearest OR truncation.
   * strict (sensitivity analysis): round-to-nearest only, closer to statcheck.
 Every result carries the other mode's outcome in `details["strict"]` (or
 `details["lenient"]` when mode="strict"); `check_pvalue_both` returns both.
@@ -49,6 +60,11 @@ from .rounding import Interval, parse_printed, printed_interval
 CHECK = "pvalue"
 TESTS = {"t", "z", "r", "F", "chi2"}
 MODES = ("lenient", "strict")
+APPROX_DF = {"welch", "satterthwaite", "kenward-roger"}
+NONRECOMPUTABLE_DF = {"robust", "sandwich", "permutation", "bootstrap", "mixed", "multilevel", "gee", "cluster",
+                      "nonparametric"}
+_DF_ALIASES = {"kenward_roger": "kenward-roger", "kr": "kenward-roger", "welch-satterthwaite": "welch",
+               "mixed-model": "mixed", "mixed model": "mixed", "standard": None, "": None}
 _COMP = {"=": "=", "==": "=", "<": "<", ">": ">", "<=": "<=", "≤": "<=", ">=": ">=", "≥": ">=",
          "ns": "ns", "n.s.": "ns"}
 
@@ -144,14 +160,19 @@ def _overlaps(lo: float, hi: float, s: Interval) -> bool:
     return lo <= float(s.hi) and float(s.lo) <= hi
 
 
-def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool) -> CheckResult:
+def _p_form(comp: str) -> str:
+    return {"=": "exact", "ns": "ns"}.get(comp, "inequality")
+
+
+def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool,
+              df_approx: bool = False) -> CheckResult:
     """Core check under one rounding regime (truncation allowed or not)."""
     mode = "lenient" if truncation else "strict"
     try:
         reported = _reported_set(p, comp, alpha, truncation) if comp == "ns" or p is not None else None
         if reported is None:
             return unassessable(CHECK, "no p-value reported", mode=mode)
-        p2_lo, p2_hi = recompute_range(test, stat, df1, df2, n, truncation=truncation)
+        p2_lo, p2_hi = recompute_range(test, stat, df1, df2, n, df_rounded=df_approx, truncation=truncation)
     except (ValueError, TypeError) as e:
         return unassessable(CHECK, f"cannot recompute: {e}", mode=mode)
 
@@ -161,7 +182,8 @@ def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool) 
         tails_supported = ["upper"]
     ranges = {k: ((p2_lo / 2, p2_hi / 2) if k == "one" else (p2_lo, p2_hi)) for k in tails_supported}
     details = {"mode": mode, "recomputed": {k: [lo, hi] for k, (lo, hi) in ranges.items()},
-               "reported_set": list(reported.as_floats()), "comparator": comp}
+               "reported_set": list(reported.as_floats()), "comparator": comp, "p_form": _p_form(comp),
+               "df_approximate": df_approx}
 
     fits = [k for k, (lo, hi) in ranges.items() if _overlaps(lo, hi, reported)]
     if fits:
@@ -170,7 +192,7 @@ def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool) 
             reason += " only under a one-tailed test (tails unstated)"
         return CheckResult(CHECK, Status.CONSISTENT, reason, details | {"interpretations": fits})
 
-    if test == "t" and str(df1).strip().isdigit():
+    if test == "t" and not df_approx and str(df1).strip().isdigit():
         lo_w, hi_w = recompute_range(test, stat, df1, df2, n, df_rounded=True, truncation=truncation)
         alt = {k: ((lo_w / 2, hi_w / 2) if k == "one" else (lo_w, hi_w)) for k in tails_supported}
         if any(_overlaps(lo, hi, reported) for lo, hi in alt.values()):
@@ -198,13 +220,28 @@ def _summary(r: CheckResult) -> dict:
     return {"status": r.status.value, "reason": r.reason, "crosses_alpha": r.details.get("crosses_alpha")}
 
 
+def _norm_df_method(df_method: str | None) -> str | None:
+    if df_method is None:
+        return None
+    m = " ".join(str(df_method).strip().lower().split())
+    return _DF_ALIASES.get(m, m)
+
+
 def check_pvalue_both(test: str, stat: str, p: str | None, comparator: str = "=", df1=None, df2=None,
                       n=None, tails: str | None = None, adjusted: bool = False,
-                      alpha: float = 0.05) -> dict[str, CheckResult]:
-    """Return {'lenient': CheckResult, 'strict': CheckResult} for one reported test."""
+                      alpha: float = 0.05, df_method: str | None = None) -> dict[str, CheckResult]:
+    """Return {'lenient': CheckResult, 'strict': CheckResult} for one reported test.
+
+    Arguments as in `check_pvalue`.
+    """
     pre = None
+    method = _norm_df_method(df_method)
     if adjusted:
         pre = "adjusted or corrected p-value cannot be recomputed from the statistic"
+    elif method in NONRECOMPUTABLE_DF:
+        pre = f"p-value from {method} inference cannot be recomputed from the statistic and df"
+    elif method is not None and method not in APPROX_DF:
+        pre = f"unknown df_method {df_method!r}"
     elif test not in TESTS:
         pre = f"unsupported test {test!r}"
     comp = _COMP.get(str(comparator).strip().lower() if comparator else "=")
@@ -214,14 +251,21 @@ def check_pvalue_both(test: str, stat: str, p: str | None, comparator: str = "="
         pre = f"unknown tails {tails!r}"
     if pre is not None:
         return {m: unassessable(CHECK, pre, mode=m) for m in MODES}
-    return {"lenient": _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation=True),
-            "strict": _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation=False)}
+    approx = method in APPROX_DF
+    return {"lenient": _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation=True, df_approx=approx),
+            "strict": _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation=False, df_approx=approx)}
 
 
 def check_pvalue(test: str, stat: str, p: str | None, comparator: str = "=", df1=None, df2=None,
                  n=None, tails: str | None = None, adjusted: bool = False, alpha: float = 0.05,
-                 mode: str = "lenient") -> CheckResult:
+                 mode: str = "lenient", df_method: str | None = None) -> CheckResult:
     """Check one reported test result such as t(28) = 2.20, p = .036.
+
+    Method after statcheck (Nuijten et al., 2016; Epskamp & Nuijten, R package
+    statcheck): p is recomputed from the test statistic and df. Here every printed
+    number is an interval, and a result is INCONSISTENT only if no compatible
+    statistic, df, rounding convention and supported number of tails reproduces
+    the reported p.
 
     Args:
         test: 't', 'z', 'r', 'F' or 'chi2'.
@@ -230,16 +274,30 @@ def check_pvalue(test: str, stat: str, p: str | None, comparator: str = "=", df1
         comparator: '=', '<', '>', '<=', '>=' or 'ns'.
         df1, df2: degrees of freedom as printed (df2 only for F). For r, df1 = n - 2
             or give n instead.
-        tails: 'one', 'two' or None (unstated: both accepted for t, z, r).
+        tails: 'one', 'two' or None (unstated: both accepted for t, z, r). Ignored
+            for F and chi2, which are always upper-tailed.
         adjusted: True for multiplicity-adjusted, corrected or otherwise
             non-reconstructable p-values -> UNASSESSABLE.
+        alpha: significance level for the `crosses_alpha` flag.
         mode: 'lenient' (rounding or truncation; used for flags) or 'strict'
             (round-to-nearest only). The other mode's outcome is attached as
             details['strict'] or details['lenient'].
+        df_method: None for ordinary df. 'welch', 'satterthwaite' or
+            'kenward-roger' for approximate df (an integer printed df is then
+            treated as rounded). 'robust', 'sandwich', 'permutation', 'bootstrap',
+            'mixed', 'multilevel', 'gee', 'cluster' or 'nonparametric' make the
+            result UNASSESSABLE: such p-values are not determined by the
+            statistic and df.
+
+    Returns:
+        CheckResult with status CONSISTENT, INCONSISTENT, UNRESOLVED or
+        UNASSESSABLE. Details include the recomputed p range per supported
+        interpretation, the reported set, `p_form` and, for inconsistencies,
+        `crosses_alpha`.
     """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
-    both = check_pvalue_both(test, stat, p, comparator, df1, df2, n, tails, adjusted, alpha)
+    both = check_pvalue_both(test, stat, p, comparator, df1, df2, n, tails, adjusted, alpha, df_method)
     main, other = both[mode], both["strict" if mode == "lenient" else "lenient"]
     other_key = "strict" if mode == "lenient" else "lenient"
     return CheckResult(main.check, main.status, main.reason, main.details | {other_key: _summary(other)})

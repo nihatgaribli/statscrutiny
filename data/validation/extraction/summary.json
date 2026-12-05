@@ -1,0 +1,83 @@
+{
+ "n_cases": 3000,
+ "case_seed": 20261203,
+ "style_seed": 20261205,
+ "versions": {
+  "statcheck": "1.6.1",
+  "R": "4.6.2"
+ },
+ "ours_extracted": 3000,
+ "ours_extracted_more_than_one": 0,
+ "ours_fields_correct": 3000,
+ "statcheck_extracted": 2354,
+ "statcheck_fields_correct": 2354,
+ "extracted_by_both": 2354,
+ "end_to_end_strict_two": {
+  "statcheck_flag__ours_flag": 769,
+  "statcheck_flag__ours_ok": 1,
+  "statcheck_ok__ours_ok": 1584
+ },
+ "end_to_end_agreement_pct": 99.96,
+ "extraction_by_subgroup": {
+  "chi=chi2": {
+   "n": 110,
+   "ours": 110,
+   "statcheck": 89
+  },
+  "chi=\u03c72": {
+   "n": 230,
+   "ours": 230,
+   "statcheck": 189
+  },
+  "chi=\u03c7\u00b2": {
+   "n": 137,
+   "ours": 137,
+   "statcheck": 0
+  },
+  "minus=hyphen": {
+   "n": 2067,
+   "ours": 2067,
+   "statcheck": 1623
+  },
+  "minus=unicode": {
+   "n": 933,
+   "ours": 933,
+   "statcheck": 731
+  },
+  "separator=comma": {
+   "n": 2518,
+   "ours": 2518,
+   "statcheck": 2354
+  },
+  "separator=semicolon": {
+   "n": 482,
+   "ours": 482,
+   "statcheck": 0
+  },
+  "test=F": {
+   "n": 725,
+   "ours": 725,
+   "statcheck": 612
+  },
+  "test=chi2": {
+   "n": 477,
+   "ours": 477,
+   "statcheck": 278
+  },
+  "test=r": {
+   "n": 456,
+   "ours": 456,
+   "statcheck": 384
+  },
+  "test=t": {
+   "n": 1043,
+   "ours": 1043,
+   "statcheck": 875
+  },
+  "test=z": {
+   "n": 299,
+   "ours": 299,
+   "statcheck": 205
+  }
+ }
+}

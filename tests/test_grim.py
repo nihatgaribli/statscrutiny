@@ -1,4 +1,4 @@
-from checks import Status, check_grim, check_grimmer
+from statscrutiny import Status, check_grim, check_grimmer
 
 C, I, A = Status.CONSISTENT, Status.INCONSISTENT, Status.UNASSESSABLE
 

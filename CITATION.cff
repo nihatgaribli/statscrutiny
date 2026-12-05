@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use statscrutiny, please cite it as below."
+title: "statscrutiny: conservative consistency checks for reported statistics"
+type: software
+authors:
+  - family-names: Garibli
+    given-names: Nihat
+    orcid: "https://orcid.org/0009-0003-4755-6356"
+    affiliation: "Baku State University, Baku, Azerbaijan"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/nihatgaribli/statscrutiny"
+keywords:
+  - statcheck
+  - GRIM
+  - GRIMMER
+  - reporting errors
+  - research integrity

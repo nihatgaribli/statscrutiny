@@ -1,7 +1,7 @@
-from checks import SampleSizeReport as R
-from checks import Status, check_arm_total, compare_sample_sizes
+from statscrutiny import SampleSizeReport as R
+from statscrutiny import Status, check_arm_total, compare_sample_sizes
 
-C, I, A = Status.CONSISTENT, Status.INCONSISTENT, Status.UNASSESSABLE
+C, I, U, A = Status.CONSISTENT, Status.INCONSISTENT, Status.UNRESOLVED, Status.UNASSESSABLE
 
 
 def statuses(results):
@@ -52,5 +52,6 @@ def test_missing_keys_are_unassessable():
 
 def test_arm_total():
     assert check_arm_total([60, 58], 118, all_arms_listed=True).status is C
-    assert check_arm_total([60, 58], 120, all_arms_listed=True).status is I
+    assert check_arm_total([60, 62], 120, all_arms_listed=True).status is I   # over-summing
+    assert check_arm_total([60, 58], 120, all_arms_listed=True).status is U   # under-summing
     assert check_arm_total([60, 58], 120).status is A

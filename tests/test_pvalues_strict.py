@@ -4,7 +4,7 @@ import itertools
 
 import pytest
 
-from checks import Status, check_pvalue, check_pvalue_both
+from statscrutiny import Status, check_pvalue, check_pvalue_both
 
 C, I, A = Status.CONSISTENT, Status.INCONSISTENT, Status.UNASSESSABLE
 

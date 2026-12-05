@@ -2,7 +2,7 @@ from fractions import Fraction as F
 
 import pytest
 
-from checks.rounding import exact_int, parse_printed, printed_interval, rounding_only_interval
+from statscrutiny.rounding import exact_int, parse_printed, printed_interval, rounding_only_interval
 
 
 def test_positive_interval_is_rounding_union_truncation():

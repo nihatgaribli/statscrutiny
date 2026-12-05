@@ -1,4 +1,4 @@
-"""Validate src/checks/pvalues.py against the statcheck R package on synthetic results.
+"""Validate src/statscrutiny/pvalues.py against the statcheck R package on synthetic results.
 
 No article text is used. The script generates N reported results (seeded) in APA
 style for t, F, chi-square, r and z, with reported p-values that are correct
@@ -41,7 +41,7 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from checks.pvalues import check_pvalue_both  # noqa: E402
+from statscrutiny.pvalues import check_pvalue_both  # noqa: E402
 
 OUT = ROOT / "data" / "validation" / "statcheck"
 R_SCRIPT = ROOT / "scripts" / "statcheck_compare.R"
