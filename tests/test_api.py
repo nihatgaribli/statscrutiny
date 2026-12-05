@@ -7,7 +7,7 @@ from statscrutiny import CheckResult, Status
 def test_all_exports_exist():
     for name in sc.__all__:
         assert hasattr(sc, name), name
-    assert sc.__version__ == "0.1.0"
+    assert sc.__version__ == "0.2.0"
 
 
 def test_every_check_returns_a_checkresult():

@@ -66,3 +66,59 @@ def test_check_text_strict_mode():
     text = "t(28) = 2.20, p = .03"
     assert check_text(text, tails="two")[0][1].status is Status.CONSISTENT
     assert check_text(text, tails="two", mode="strict")[0][1].status is Status.INCONSISTENT
+
+
+# --- estimates with confidence intervals (medical reporting style) -------------------
+from statscrutiny import extract_ci_results  # noqa: E402
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("OR 1.50 (95% CI 1.10\u20132.05), P = .011",
+     dict(measure="OR", scale="ratio", estimate="1.50", lower="1.10", upper="2.05", level="95", p=".011")),
+    ("HR, 0.75; 95% CI, 0.60 to 0.94; P = 0.01",
+     dict(measure="HR", scale="ratio", estimate="0.75", lower="0.60", upper="0.94", p="0.01")),
+    ("mean difference \u22122.3 (95% CI \u22124.1 to \u22120.5; P = 0.01)",
+     dict(scale="difference", estimate="-2.3", lower="-4.1", upper="-0.5")),
+    ("\u03b2 = 0.25, 95% CI [0.10, 0.40], p = .001", dict(scale="difference", lower="0.10", upper="0.40")),
+    ("adjusted odds ratio 2.10 (95% CI 0.95-4.60; P<0.05)",
+     dict(measure="odds ratio", scale="ratio", comparator="<", p="0.05")),
+    ("RR = 1.2 (90% CI 1.0-1.5)", dict(level="90", p=None)),
+    ("MD -1.5 (95% CI -2.9--0.1)", dict(estimate="-1.5", lower="-2.9", upper="-0.1")),
+])
+def test_ci_formats(text, expected):
+    rs = extract_ci_results(f"In the trial, {text}. Next sentence.")
+    assert len(rs) == 1
+    for k, v in expected.items():
+        assert getattr(rs[0], k) == v, k
+
+
+def test_ci_needs_a_named_measure():
+    assert extract_ci_results("Group B 2.5 (95% CI 0.5 to 4.5).") == []
+    assert extract_ci_results("The ORANGE 1.5 (95% CI 1.1-2.0).") == []
+
+
+def test_ci_offsets_point_to_original_text():
+    text = "Mortality fell (HR, 0.75; 95% CI, 0.60 to 0.94; P = 0.01)."
+    c = extract_ci_results(text)[0]
+    assert text[c.start:c.end] == c.text
+
+
+def test_check_text_includes_ci_results_in_order():
+    text = ("t(28) = 2.20, p = .036. The odds ratio was 1.50 (95% CI 1.10-2.05; P = .30). "
+            "OR 0.80 (95% CI 0.85-1.20).")
+    res = check_text(text)
+    assert [type(f).__name__ for f, _ in res] == ["ReportedResult", "ReportedCI", "ReportedCI"]
+    assert [r.status for _, r in res] == [Status.CONSISTENT, Status.UNRESOLVED, Status.INCONSISTENT]
+    # declared same Wald test: the CI excludes 1 but p = .30 -> inconsistent
+    assert check_text(text, ci_same_test=True)[1][1].status is Status.INCONSISTENT
+
+
+def test_check_text_ci_recomputed_p():
+    text = "OR 1.50 (95% CI 1.10-2.05), P = .011."
+    r = check_text(text, ci_same_test=True, ci_distribution="z")[0][1]
+    assert r.status is Status.CONSISTENT and "recomputed_p" in r.details
+
+
+def test_english_or_is_not_an_odds_ratio():
+    assert extract_ci_results("a gain of 3 or 2.5 (95% CI 0.5 to 4.5) points") == []
+    assert extract_ci_results("Odds Ratio 1.5 (95% CI 1.1-2.0)")[0].scale == "ratio"

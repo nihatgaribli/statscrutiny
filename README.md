@@ -36,21 +36,31 @@ Python 3.11 or newer; depends on NumPy and SciPy.
 
 ## Quick start
 
-### Check APA-style results in text
+### Check results in text
+
+statscrutiny reads plain text. Convert a manuscript first, e.g. `pandoc manuscript.docx -t plain -o manuscript.txt`
+or `pdftotext article.pdf` (tables are not read; enter them as CSV).
 
 ```bash
-statscrutiny text article.txt
+statscrutiny text manuscript.txt
 ```
 
 ```text
-   t(28) = 2.20, p = .036    consistent    recomputed p compatible with reported p
-!! F(2, 57) = 3.41, p = .40  inconsistent  recomputed p incompatible with reported p under every rounding/truncation convention and changes significance at alpha
-
-consistent: 1, inconsistent: 1
+   t(58) = 2.31, p = .024                 consistent    recomputed p compatible with reported p
+!! F(2, 116) = 3.41, p = .40              inconsistent  recomputed p incompatible with reported p under every rounding/truncation convention and changes significance at alpha
+   t(40) = 2.80, p = .03                  unassessable  adjusted or corrected p-value cannot be recomputed from the statistic
+   OR 1.85, 95% CI 1.12-3.05, P = .016    consistent    order: estimate can lie inside its confidence interval; direction: CI and p agree on significance
+   HR 0.72; 95% CI 0.55 to 0.94; P = .09  unresolved    direction: CI excludes the null but p >= 0.05 is reported (CI and p may come from different methods)
+!! mean difference 4.10, 95% CI 4.50 to 7.20  inconsistent  order: estimate lies outside its confidence interval
 ```
 
+Two kinds of results are recognised: APA-style test results (`t(28) = 2.20, p = .036`) and named estimates with
+confidence intervals as written in medical journals (`OR 1.85, 95% CI 1.12-3.05, P = .016`,
+`HR, 0.72; 95% CI, 0.55 to 0.94; P = .09`).
+
 Options: `--format csv|json`, `--mode strict` (round-to-nearest only, closest to
-statcheck), `--tails two`, `--only-flags`, `--fail-on-flag`. `statscrutiny csv results.csv`
+statcheck), `--tails two`, `--only-flags`, `--fail-on-flag`, `--ci-same-test` (each CI and its p come from the
+same Wald test, so a disagreement is a flag), `--ci-distribution z` (also recompute p from the CI). `statscrutiny csv results.csv`
 checks one result per row (columns `test, stat, p, comparator, df1, df2, n, tails,
 adjusted, df_method`).
 
@@ -99,7 +109,7 @@ Every check returns a `CheckResult(check, status, reason, details)`.
 | `compare_sample_sizes`, `check_arm_total` | sample sizes across abstract, flow diagram, tables | compared only for the same arm, time point and population; attrition is never an error |
 | `check_ci_pvalue` | CI ↔ estimate ↔ p (Altman & Bland, 2011) | estimate outside its CI → inconsistent; CI excludes the null but p ≥ α (or the reverse) → inconsistent only if the CI and p are declared to come from the same Wald test, else unresolved; with a declared z or t distribution, p is recomputed from the CI; ratio measures on the log scale |
 | `check_2x2` | OR, RR, RD from a 2 × 2 table | exact point estimate; Haldane correction accepted for zero cells; match only with the reference swapped → unresolved; CI vs Woolf (OR), Katz (RR), Wald (RD) → unresolved unless the method is declared |
-| `extract_results`, `check_text` | APA-style results in text | t, F, r, χ² (incl. `N =`), z; comma or semicolon before p; any minus sign; tails and p-value adjustment read from the same sentence |
+| `extract_results`, `extract_ci_results`, `check_text` | results in plain text | t, F, r, χ² (incl. `N =`), z; comma or semicolon before p; any minus sign; tails and p-value adjustment read from the same sentence; OR, RR, HR, IRR, risk/mean difference, β with a CI and optional p |
 
 All are necessary-condition tests: passing them does not show that a number is correct.
 
@@ -116,16 +126,30 @@ All are necessary-condition tests: passing them does not show that a number is c
 
 Validation (scripts in `scripts/`, data in `data/validation/`), statcheck 1.6.1 on R 4.6.2:
 
-* **p-values**: 3,000 synthetic APA results (seed 20261203). Strict two-tailed mode agrees with statcheck on
-  2,999 / 3,000; the single difference (`t(7) = -4.1, p = .006`) fits a rounded Welch df and is `unresolved`.
-  The default lenient rule never flags a result that statcheck accepts.
+* **p-values against planted errors**: 3,000 synthetic APA results (seed 20261203). Flags by planted type:
+
+  | Planted type | n | statcheck | strict, two-tailed | lenient, two-tailed | default |
+  | --- | --- | --- | --- | --- | --- |
+  | correct or true inequality | 1,583 | 0 | 0 | 0 | 0 |
+  | truncated p | 295 | 51 | 50 | 0 | 0 |
+  | halved p, tails unstated | 183 | 134 | 134 | 119 | 0 |
+  | small error (p × 0.75–1.33) | 457 | 242 | 241 | 211 | 208 |
+  | false inequality | 168 | 164 | 164 | 161 | 142 |
+  | gross error | 314 | 313 | 313 | 313 | 310 |
+
+  Strict two-tailed mode agrees with statcheck on 2,998 / 3,000; both differences fit a rounded Welch df and are
+  `unresolved`. The default rule never flags a result that statcheck accepts.
 * **text extraction**: the same 3,000 results written in varied formats (seed 20261205). statscrutiny extracted
   3,000 with every value correct, statcheck 2,354 (it does not read a semicolon before p, the superscript ²,
-  or a z at the start of a line). On the 2,354 extracted by both, values were identical and the strict
-  two-tailed flags agreed on 2,353 (99.96%).
+  or a z at the start of a line). On the 2,354 extracted by both, strict two-tailed flags agreed on 2,352
+  (99.92%).
+* **estimates with confidence intervals** (`scripts/validate_ci.py`): 1,000 synthetic estimates in medical
+  reporting formats (seed 20261206), all extracted correctly. No correct result flagged; all 78 estimates outside
+  their CI flagged; with a declared Wald test, 135/135 p-values on the wrong side of .05 and 117/119 random
+  p-values flagged (without the declaration these are `unresolved`).
 
-The format mix of the extraction test was chosen by the developer; it shows that the listed formats are read
-correctly, not how often they occur in real articles.
+The synthetic data and the format mix were chosen by the developer; they show behaviour on known error types,
+not performance on real articles.
 
 ## Citing
 

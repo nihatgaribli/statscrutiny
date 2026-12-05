@@ -130,27 +130,41 @@ def make_case(rng: np.random.Generator, i: int) -> dict:
         v = min(max(v, 0.0), .999)
         return num(v, k, lead_zero=False)
 
+    def rounded_3(v):
+        return num(min(max(v, 0.0), .999), 3, lead_zero=False)
+
+    def truncated(v, digits):
+        return num(math.floor(v * 10 ** digits) / 10 ** digits, digits, lead_zero=False)
+
+    p_val, trunc = None, False          # value the printed p is meant to represent
     if kind == "p_from_unrounded":
-        p_s = rounded(p_true)
+        p_val = p_true
     elif kind == "p_from_printed":
-        p_s = rounded(p_print)
+        p_val = p_print
     elif kind == "truncated":
-        p_s = num(math.floor(p_print * 10 ** k) / 10 ** k, k, lead_zero=False)
+        p_val, trunc = p_print, True
     elif kind == "one_tailed" and test in ("t", "z", "r"):
-        p_s = rounded(p_print / 2)
+        p_val = p_print / 2
     elif kind == "one_tailed":
-        kind, p_s = "p_from_printed", rounded(p_print)
+        kind, p_val = "p_from_printed", p_print
     elif kind == "small_error":
-        p_s = rounded(p_print * rng.uniform(.75, 1.33))
+        p_val = p_print * rng.uniform(.75, 1.33)
     elif kind == "gross":
-        p_s = rounded(rng.uniform(.001, .999))
+        p_val = rng.uniform(.001, .999)
     elif kind == "ineq_true":
         b = next((b for b in (.001, .01, .05) if p_print < b), None)
         comp, p_s = ("<", num(b, 3 if b == .001 else 2, False)) if b else (">", ".05")
     else:  # ineq_false
         comp, p_s = (">", ".05") if p_print < .05 else ("<", ".05")
-    if comp == "=" and float(p_s) == 0:
-        comp, p_s = "<", ".001"
+    if p_val is not None:
+        p_s = truncated(p_val, k) if trunc else rounded(p_val)
+        if float(p_s) == 0:
+            # A p that prints as .00 is reported as "< .001" only if it really is below .001;
+            # otherwise it is printed with three decimals (fixes mislabelled "correct" cases).
+            if p_val < .001:
+                comp, p_s = "<", ".001"
+            else:
+                p_s = truncated(p_val, 3) if trunc else rounded_3(p_val)
 
     label = {"t": f"t({df1})", "F": f"F({df1}, {df2})", "chi2": f"chi2({df1})", "r": f"r({df1})", "z": "z"}[test]
     return {"id": i + 1, "kind": kind, "test": test, "df1": df1, "df2": df2, "stat": stat_s, "comp": comp,
@@ -226,6 +240,20 @@ def main() -> None:
     dec = Counter((r["statcheck_decision_error"], str(r["A_crosses_alpha"])) for r in ext
                   if r["statcheck"] == "flag" and r["A_strict_two"] == "flag")
     summary["A_decision_error_vs_crosses_alpha"] = {f"{k[0]}__{k[1]}": v for k, v in sorted(dec.items())}
+    # flags against the planted result type (the generator's intent), for every configuration
+    by_kind = {}
+    for r in ext:
+        d = by_kind.setdefault(r["kind"], Counter())
+        d["n"] += 1
+        for cfg in ("statcheck", "A_strict_two", "C_lenient_two", "B_lenient_unstated"):
+            d[cfg] += r[cfg] == "flag"
+    summary["flags_by_kind"] = {k: dict(v) for k, v in sorted(by_kind.items())}
+    per_test = {}
+    for r in ext:
+        d = per_test.setdefault(r["test"], Counter())
+        d["n"] += 1
+        d["A_agree"] += r["statcheck"] == r["A_strict_two"]
+    summary["A_agreement_by_test"] = {k: dict(v) for k, v in sorted(per_test.items())}
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(summary, indent=1))
 

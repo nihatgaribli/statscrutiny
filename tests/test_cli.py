@@ -41,3 +41,11 @@ def test_only_flags(tmp_path, capsys):
     f.write_text("t(28) = 2.20, p = .036.", encoding="utf-8")
     main(["text", str(f), "--only-flags"])
     assert "no results found" in capsys.readouterr().out
+
+
+def test_text_with_ci_results(tmp_path, capsys):
+    f = tmp_path / "m.txt"
+    f.write_text("The odds ratio was 1.50 (95% CI 1.10-2.05; P = .30).", encoding="utf-8")
+    assert main(["text", str(f)]) == 0
+    assert "unresolved" in capsys.readouterr().out
+    assert main(["text", str(f), "--ci-same-test", "--fail-on-flag"]) == 1

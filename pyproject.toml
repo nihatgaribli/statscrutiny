@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "statscrutiny"
-version = "0.1.0"
+version = "0.2.0"
 description = "Conservative consistency checks for reported statistics: p-values from test statistics, GRIM, GRIMMER, percentages, sums, sample sizes, confidence intervals and 2x2 tables"
 readme = "README.md"
 license = "MIT"

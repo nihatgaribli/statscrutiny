@@ -14,12 +14,12 @@ Check families:
   sample sizes                        compare_sample_sizes, check_arm_total
   confidence intervals                check_ci_pvalue
   2 x 2 tables (OR, RR, RD)           check_2x2
-  APA-style text                      extract_results, check_text
+  text (APA results; estimates + CIs)  extract_results, extract_ci_results, check_text
 """
 
 from .ci import check_ci_pvalue
 from .counts import check_count_sum, check_percentage, check_percentage_granularity, check_percentage_sum
-from .extract import ReportedResult, check_text, extract_results
+from .extract import ReportedCI, ReportedResult, check_text, extract_ci_results, extract_results
 from .grim import check_grim
 from .grimmer import check_grimmer
 from .pvalues import check_pvalue, check_pvalue_both
@@ -27,7 +27,7 @@ from .result import CheckResult, Status
 from .samplesize import SampleSizeReport, check_arm_total, compare_sample_sizes
 from .tables import check_2x2
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "CheckResult", "Status", "__version__",
@@ -36,5 +36,5 @@ __all__ = [
     "check_percentage", "check_percentage_granularity", "check_count_sum", "check_percentage_sum",
     "SampleSizeReport", "compare_sample_sizes", "check_arm_total",
     "check_ci_pvalue", "check_2x2",
-    "ReportedResult", "extract_results", "check_text",
+    "ReportedResult", "ReportedCI", "extract_results", "extract_ci_results", "check_text",
 ]

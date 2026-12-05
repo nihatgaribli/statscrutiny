@@ -13,11 +13,11 @@
  "statcheck_fields_correct": 2354,
  "extracted_by_both": 2354,
  "end_to_end_strict_two": {
-  "statcheck_flag__ours_flag": 769,
-  "statcheck_flag__ours_ok": 1,
-  "statcheck_ok__ours_ok": 1584
+  "statcheck_flag__ours_flag": 707,
+  "statcheck_flag__ours_ok": 2,
+  "statcheck_ok__ours_ok": 1645
  },
- "end_to_end_agreement_pct": 99.96,
+ "end_to_end_agreement_pct": 99.92,
  "extraction_by_subgroup": {
   "chi=chi2": {
    "n": 110,

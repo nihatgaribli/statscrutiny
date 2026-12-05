@@ -4,6 +4,21 @@ All notable changes are listed here. Versions follow semantic versioning.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-05
+
+### Added
+- `extract_ci_results` and `ReportedCI`: named estimates with confidence intervals in medical reporting style
+  (OR, RR, HR, IRR, risk/mean difference, beta; "95% CI a-b", "95% CI, a to b", "[a, b]"; optional P).
+  `check_text` now checks them with `check_ci_pvalue`; CLI options `--ci-same-test` and `--ci-distribution`.
+- `scripts/validate_ci.py`: synthetic validation of the CI path (1,000 estimates with planted errors).
+- Validation summaries now report flags by planted error type and agreement by test type.
+
+### Fixed
+- Validation generator: a p-value that rounded to .00 was printed as "p < .001" even when it was above .001,
+  so about 100 cases labelled correct were in fact inconsistent. It is now printed with three decimals.
+  Agreement figures were recomputed (strict two-tailed: 2,998 / 3,000).
+- Text extraction no longer includes a closing bracket that was opened before an estimate.
+
 ## [0.1.0] - 2026-12-05
 
 First public release. The checks were first written for an audit of randomised trials and are released

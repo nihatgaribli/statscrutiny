@@ -1,6 +1,6 @@
 """Command line interface.
 
-    statscrutiny text article.txt [more.txt ...]   find APA-style results in text and check them
+    statscrutiny text article.txt [more.txt ...]   find APA-style results and estimates with CIs in text, check them
     statscrutiny csv results.csv                    check one result per CSV row
 
 CSV columns (header required; only `test`, `stat` and `p` or comparator `ns` are
@@ -42,7 +42,8 @@ def _truthy(v: str | None) -> bool:
 def _rows_text(args) -> list[dict]:
     rows = []
     for path in args.files:
-        for rep, res in check_text(_read(path), alpha=args.alpha, mode=args.mode, tails=args.tails):
+        for rep, res in check_text(_read(path), alpha=args.alpha, mode=args.mode, tails=args.tails,
+                                   ci_same_test=args.ci_same_test, ci_distribution=args.ci_distribution):
             rows.append(_row(path, f"char {rep.start}", rep.text, res))
     return rows
 
@@ -102,6 +103,11 @@ def main(argv: list[str] | None = None) -> int:
                        help="number of tails for t, z, r (default: as stated, else both accepted)")
         p.add_argument("--alpha", type=float, default=0.05)
         p.add_argument("--only-flags", action="store_true", help="print inconsistent results only")
+        if name == "text":
+            p.add_argument("--ci-same-test", action="store_true",
+                           help="declare that each CI and its p-value come from the same Wald-type test")
+            p.add_argument("--ci-distribution", choices=["z"], default=None,
+                           help="recompute p from each CI with the normal distribution (needs --ci-same-test)")
         p.add_argument("--fail-on-flag", action="store_true", help="exit with status 1 if anything is inconsistent")
     args = ap.parse_args(argv)
     rows = _rows_text(args) if args.command == "text" else _rows_csv(args)

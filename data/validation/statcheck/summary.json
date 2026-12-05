@@ -24,27 +24,107 @@
   "F": 725
  },
  "A_strict_two": {
-  "statcheck_flag__ours_flag": 975,
-  "statcheck_flag__ours_ok": 1,
-  "statcheck_ok__ours_ok": 2024
+  "statcheck_flag__ours_flag": 902,
+  "statcheck_flag__ours_ok": 2,
+  "statcheck_ok__ours_ok": 2096
  },
- "A_strict_two_agreement_pct": 99.97,
+ "A_strict_two_agreement_pct": 99.93,
  "B_lenient_unstated": {
-  "statcheck_flag__ours_flag": 723,
-  "statcheck_flag__ours_ok": 253,
-  "statcheck_ok__ours_ok": 2024
+  "statcheck_flag__ours_flag": 660,
+  "statcheck_flag__ours_ok": 244,
+  "statcheck_ok__ours_ok": 2096
  },
- "B_lenient_unstated_agreement_pct": 91.57,
+ "B_lenient_unstated_agreement_pct": 91.87,
  "C_lenient_two": {
-  "statcheck_flag__ours_flag": 886,
-  "statcheck_flag__ours_ok": 90,
-  "statcheck_ok__ours_ok": 2024
+  "statcheck_flag__ours_flag": 804,
+  "statcheck_flag__ours_ok": 100,
+  "statcheck_ok__ours_ok": 2096
  },
- "C_lenient_two_agreement_pct": 97.0,
+ "C_lenient_two_agreement_pct": 96.67,
  "B_flags_not_flagged_by_statcheck": 0,
  "A_decision_error_vs_crosses_alpha": {
-  "FALSE__False": 592,
+  "FALSE__False": 519,
   "TRUE__False": 24,
   "TRUE__True": 359
+ },
+ "flags_by_kind": {
+  "gross": {
+   "n": 314,
+   "statcheck": 313,
+   "A_strict_two": 313,
+   "C_lenient_two": 313,
+   "B_lenient_unstated": 310
+  },
+  "ineq_false": {
+   "n": 168,
+   "statcheck": 164,
+   "A_strict_two": 164,
+   "C_lenient_two": 161,
+   "B_lenient_unstated": 142
+  },
+  "ineq_true": {
+   "n": 284,
+   "statcheck": 0,
+   "A_strict_two": 0,
+   "C_lenient_two": 0,
+   "B_lenient_unstated": 0
+  },
+  "one_tailed": {
+   "n": 183,
+   "statcheck": 134,
+   "A_strict_two": 134,
+   "C_lenient_two": 119,
+   "B_lenient_unstated": 0
+  },
+  "p_from_printed": {
+   "n": 414,
+   "statcheck": 0,
+   "A_strict_two": 0,
+   "C_lenient_two": 0,
+   "B_lenient_unstated": 0
+  },
+  "p_from_unrounded": {
+   "n": 885,
+   "statcheck": 0,
+   "A_strict_two": 0,
+   "C_lenient_two": 0,
+   "B_lenient_unstated": 0
+  },
+  "small_error": {
+   "n": 457,
+   "statcheck": 242,
+   "A_strict_two": 241,
+   "C_lenient_two": 211,
+   "B_lenient_unstated": 208
+  },
+  "truncated": {
+   "n": 295,
+   "statcheck": 51,
+   "A_strict_two": 50,
+   "C_lenient_two": 0,
+   "B_lenient_unstated": 0
+  }
+ },
+ "A_agreement_by_test": {
+  "F": {
+   "n": 725,
+   "A_agree": 725
+  },
+  "chi2": {
+   "n": 477,
+   "A_agree": 477
+  },
+  "r": {
+   "n": 456,
+   "A_agree": 456
+  },
+  "t": {
+   "n": 1043,
+   "A_agree": 1041
+  },
+  "z": {
+   "n": 299,
+   "A_agree": 299
+  }
  }
 }

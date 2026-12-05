@@ -1,0 +1,45 @@
+{
+ "n_cases": 1000,
+ "seed": 20261206,
+ "kinds": {
+  "direction": 135,
+  "correct": 563,
+  "p_gross": 119,
+  "p_small": 105,
+  "est_outside": 78
+ },
+ "extracted": 1000,
+ "fields_correct": 1000,
+ "by_kind": {
+  "correct": {
+   "n": 563,
+   "undeclared_ok": 563,
+   "declared_ok": 563
+  },
+  "direction": {
+   "n": 135,
+   "undeclared_unresolved": 134,
+   "declared_flag": 135,
+   "undeclared_ok": 1
+  },
+  "est_outside": {
+   "n": 78,
+   "undeclared_flag": 78,
+   "declared_flag": 78
+  },
+  "p_gross": {
+   "n": 119,
+   "undeclared_ok": 59,
+   "declared_flag": 117,
+   "undeclared_unresolved": 60,
+   "declared_ok": 2
+  },
+  "p_small": {
+   "n": 105,
+   "undeclared_ok": 101,
+   "declared_flag": 67,
+   "declared_ok": 38,
+   "undeclared_unresolved": 4
+  }
+ }
+}

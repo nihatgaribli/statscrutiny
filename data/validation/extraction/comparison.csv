@@ -1,8 +1,8 @@
 id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fields_correct,ours_flag,statcheck_flag,minus,separator,chi_symbol
-1,r,"As expected, r(194) = -.22, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+1,r,"As expected, r(194) = -.22, p = .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 2,z,"As expected, z = -3.14, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 3,chi2,"Result: χ2(2) = 0.81, p = .66",1,True,True,True,flag,flag,hyphen,comma,χ2
-4,t,"As expected, t (282) = 3.06, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,unicode,comma,
+4,t,"As expected, t (282) = 3.06, p = .002, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 5,t,"The difference was t(258) = -1.8, p = .07.",1,True,True,True,ok,ok,hyphen,comma,
 6,F,"F (4, 59) = 0.15, p = .96.",1,True,True,True,ok,ok,unicode,comma,
 7,t,"We observed an effect (t(53) = -2.41, p = .019).",1,True,True,True,ok,ok,hyphen,comma,
@@ -19,12 +19,12 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 18,F,"Result: F(3, 213) = 2.44, p = .065",1,True,True,True,ok,ok,hyphen,comma,
 19,r,r(290) = .11; p = .69.,1,True,False,False,flag,,hyphen,semicolon,
 20,t,"t(245) = 4.13, p < .001.",1,True,True,True,ok,ok,unicode,comma,
-21,t,"We observed an effect (t(79) = 3.16, p < 0.001).",1,True,True,True,flag,flag,hyphen,comma,
+21,t,"We observed an effect (t(79) = 3.16, p = 0.002).",1,True,True,True,ok,ok,hyphen,comma,
 22,z,The difference was z = 0.79; p = 0.42.,1,True,False,False,flag,,hyphen,semicolon,
 23,t,"t(114) = 2.221, p = .404.",1,True,True,True,flag,flag,hyphen,comma,
 24,chi2,"We observed an effect (χ²(4, N = 773) = 8.090, p > .05).",1,True,False,False,ok,,unicode,comma,χ²
 25,F,"Result: F(2,277)=1.96, p>.05",1,True,True,True,ok,ok,unicode,comma,
-26,t,"Result: t(299) = 3.21, p < .001",1,True,True,True,flag,flag,hyphen,comma,
+26,t,"Result: t(299) = 3.21, p = .001",1,True,True,True,ok,ok,hyphen,comma,
 27,t,"The difference was t(88) = 0.83, p = .411.",1,True,True,True,ok,ok,hyphen,comma,
 28,F,"As expected, F(1, 274) = 4.30, p > .05, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 29,r,"As expected, r(206)=.20, p=0.004, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
@@ -33,7 +33,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 32,chi2,"The difference was χ2(1) = 0.06, p < .05.",1,True,True,True,flag,flag,hyphen,comma,χ2
 33,r,"The difference was r(99) = .02, p = 0.666.",1,True,True,True,flag,flag,hyphen,comma,
 34,chi2,"The difference was χ2 (1, N = 1,067)=0.02, p=.894.",1,True,True,True,ok,ok,hyphen,comma,χ2
-35,chi2,"Result: χ²(2) = 10.62, p < .001",1,True,False,False,flag,,hyphen,comma,χ²
+35,chi2,"Result: χ²(2) = 10.62, p = .005",1,True,False,False,ok,,hyphen,comma,χ²
 36,z,"As expected, z = −4.1, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 37,z,We observed an effect (Z = 1.68; p = .09).,1,True,False,False,ok,,hyphen,semicolon,
 38,t,"As expected, t(17) = 2.82, p < .05, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -49,7 +49,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 48,r,"Result: r(38) = −.23, p = 0.146",1,True,True,True,ok,ok,unicode,comma,
 49,z,"Result: Z=1.04, p=.30",1,True,True,True,ok,ok,hyphen,comma,
 50,t,"The difference was t(257) = 1.79, p = .07.",1,True,True,True,ok,ok,unicode,comma,
-51,F,"As expected, F (4, 194) = 4.70, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,unicode,comma,
+51,F,"As expected, F (4, 194) = 4.70, p = .001, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 52,F,"Result: F(2, 81) = 0.18, p = .838",1,True,True,True,ok,ok,hyphen,comma,
 53,F,"The difference was F (3, 235) = 8.97, p < 0.001.",1,True,True,True,ok,ok,hyphen,comma,
 54,z,"We observed an effect (z = 3.17, p < 0.01).",1,True,True,True,ok,ok,unicode,comma,
@@ -68,7 +68,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 67,r,"Result: r(131) = .26, p < .01",1,True,True,True,ok,ok,unicode,comma,
 68,F,"The difference was F(2, 107) = 7.620; p = .001.",1,True,False,False,ok,,hyphen,semicolon,
 69,r,"We observed an effect (r(120)=.18, p=.049).",1,True,True,True,ok,ok,hyphen,comma,
-70,t,"t(221) = 3.30, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+70,t,"t(221) = 3.30, p = .001.",1,True,True,True,ok,ok,hyphen,comma,
 71,F,"We observed an effect (F(3,251)=4.54; p=0.004).",1,True,False,False,ok,,hyphen,semicolon,
 72,r,"We observed an effect (r(195) = .13, p = 0.072).",1,True,True,True,ok,ok,hyphen,comma,
 73,F,"We observed an effect (F(2,205)=8.942, p<.001).",1,True,True,True,ok,ok,hyphen,comma,
@@ -113,7 +113,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 112,z,"We observed an effect (Z=−1.34, p=0.18).",1,True,True,True,ok,ok,unicode,comma,
 113,t,"Result: t(253)=2.80, p=.748",1,True,True,True,flag,flag,hyphen,comma,
 114,t,"Result: t (214) = 1.1, p = .261",1,True,True,True,ok,ok,hyphen,comma,
-115,chi2,"We observed an effect (χ2(6) = 21.12, p < .001).",1,True,True,True,flag,flag,hyphen,comma,χ2
+115,chi2,"We observed an effect (χ2(6) = 21.12, p = .002).",1,True,True,True,ok,ok,hyphen,comma,χ2
 116,F,"F(1, 8) = 36.88, p < .001.",1,True,True,True,ok,ok,hyphen,comma,
 117,r,"We observed an effect (r(34) = -.63, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 118,z,"The difference was z = 2.61, p = .011.",1,True,True,True,flag,flag,hyphen,comma,
@@ -134,7 +134,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 133,t,"t(273) = 1.47, p = 0.144.",1,True,True,True,ok,ok,unicode,comma,
 134,F,"F(4, 245) = 2.37, p = .05.",1,True,True,True,ok,ok,hyphen,comma,
 135,t,t(260)=3.92; p<.001.,1,True,False,False,ok,,hyphen,semicolon,
-136,chi2,"As expected, χ²(6, N = 746) = 20.67, p < .001, which supports the hypothesis.",1,True,False,False,flag,,unicode,comma,χ²
+136,chi2,"As expected, χ²(6, N = 746) = 20.67, p = .002, which supports the hypothesis.",1,True,False,False,ok,,unicode,comma,χ²
 137,r,"As expected, r(251)=.12, p=0.028, which supports the hypothesis.",1,True,True,True,flag,flag,unicode,comma,
 138,F,"F (4,34)=9.13, p=.62.",1,True,True,True,flag,flag,unicode,comma,
 139,chi2,"As expected, χ²(5) = 11.92, p = 0.04, which supports the hypothesis.",1,True,False,False,ok,,unicode,comma,χ²
@@ -169,7 +169,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 168,r,"Result: r(117)=.34, p<.001",1,True,True,True,ok,ok,hyphen,comma,
 169,chi2,We observed an effect (χ2(4) = 10.01; p = .04).,1,True,False,False,ok,,hyphen,semicolon,χ2
 170,F,"We observed an effect (F(1, 168) = 0.67; p = .524).",1,True,False,False,flag,,hyphen,semicolon,
-171,F,"F (4,190)=4.10, p<.001.",1,True,True,True,flag,flag,hyphen,comma,
+171,F,"F (4,190)=4.10, p=.004.",1,True,True,True,flag,flag,hyphen,comma,
 172,z,"We observed an effect (z = 2.08, p = .031).",1,True,True,True,flag,flag,hyphen,comma,
 173,t,"t(262) = −2.51, p = .01.",1,True,True,True,ok,ok,unicode,comma,
 174,r,"Result: r(22) = .27, p = .201",1,True,True,True,ok,ok,unicode,comma,
@@ -189,8 +189,8 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 188,F,"Result: F (1, 265) = 4.3, p = 0.039",1,True,True,True,ok,ok,unicode,comma,
 189,chi2,"We observed an effect (χ2(3, N = 2,171) = 21.54, p < .001).",1,True,True,True,ok,ok,hyphen,comma,χ2
 190,z,"Result: Z = 1.96, p = 0.489",1,True,True,True,flag,flag,unicode,comma,
-191,r,"r (11) = .79, p < .001.",1,True,True,True,flag,flag,unicode,comma,
-192,F,"F(4, 273) = 4.44, p < 0.001.",1,True,True,True,flag,flag,unicode,comma,
+191,r,"r (11) = .79, p = .001.",1,True,True,True,ok,ok,unicode,comma,
+192,F,"F(4, 273) = 4.44, p = 0.002.",1,True,True,True,ok,ok,unicode,comma,
 193,r,"The difference was r(237) = .07, p = .141.",1,True,True,True,flag,flag,hyphen,comma,
 194,F,"We observed an effect (F(3, 206) = 2.72, p = .045).",1,True,True,True,ok,ok,hyphen,comma,
 195,t,"Result: t(196) = 1.74, p > .05",1,True,True,True,ok,ok,unicode,comma,
@@ -239,7 +239,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 238,z,"The difference was z = 0.02, p = 1.00.",1,True,True,True,flag,flag,hyphen,comma,
 239,chi2,"As expected, χ²(6)=20.00; p>.05, which supports the hypothesis.",1,True,False,False,flag,,unicode,semicolon,χ²
 240,t,"As expected, t(95) = -1.32; p = .095, which supports the hypothesis.",1,True,False,False,flag,,hyphen,semicolon,
-241,F,"F(2, 18) = 8.40, p < .001.",1,True,True,True,flag,flag,unicode,comma,
+241,F,"F(2, 18) = 8.40, p = .003.",1,True,True,True,ok,ok,unicode,comma,
 242,r,"As expected, r (264) = -.12, p = .047, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 243,F,"Result: F(1, 113) = 4.15, p = .04",1,True,True,True,ok,ok,unicode,comma,
 244,F,"F(4, 232) = 4.297, p = .002.",1,True,True,True,ok,ok,hyphen,comma,
@@ -261,7 +261,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 260,t,"Result: t(137) = 1.88, p = .061",1,True,True,True,flag,flag,unicode,comma,
 261,F,"We observed an effect (F(1, 237) = 9.45, p < .01).",1,True,True,True,ok,ok,hyphen,comma,
 262,t,Result: t(14) = 1.63; p = .125,1,True,False,False,ok,,hyphen,semicolon,
-263,F,"F (1, 45) = 7.8, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+263,F,"F (1, 45) = 7.8, p = .007.",1,True,True,True,ok,ok,hyphen,comma,
 264,F,"The difference was F(4,61)=0.80, p=.53.",1,True,True,True,ok,ok,hyphen,comma,
 265,F,"The difference was F(2, 165) = 12.16, p < .001.",1,True,True,True,ok,ok,hyphen,comma,
 266,chi2,"Result: χ2(2)=20.04, p<.001",1,True,True,True,ok,ok,hyphen,comma,χ2
@@ -316,7 +316,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 315,chi2,"χ²(6) = 23.0, p = .001.",1,True,False,False,ok,,hyphen,comma,χ²
 316,z,"Result: z = −0.51, p = .61",1,True,True,True,ok,ok,unicode,comma,
 317,z,"Result: Z = 2.26, p = .119",1,True,True,True,flag,flag,unicode,comma,
-318,t,"We observed an effect (t(100) = −3.31, p < 0.001).",1,True,True,True,flag,flag,unicode,comma,
+318,t,"We observed an effect (t(100) = −3.31, p = 0.001).",1,True,True,True,ok,ok,unicode,comma,
 319,chi2,"As expected, χ2(5)=20.282, p=.001, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,χ2
 320,t,"As expected, t(95) = 4.07, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 321,F,"Result: F (1, 225) = 0.07, p = .789",1,True,True,True,ok,ok,hyphen,comma,
@@ -329,7 +329,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 328,chi2,"χ²(6) = 13.46, p = .04.",1,True,False,False,ok,,unicode,comma,χ²
 329,F,"We observed an effect (F(2, 97) = 9.14, p < 0.001).",1,True,True,True,ok,ok,hyphen,comma,
 330,F,"The difference was F(1, 179) = 2.26, p = .145.",1,True,True,True,flag,flag,hyphen,comma,
-331,t,"The difference was t(223) = -2.78, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+331,t,"The difference was t(223) = -2.78, p = .003.",1,True,True,True,flag,flag,hyphen,comma,
 332,chi2,"We observed an effect (χ2(6) = 6.32, p = .41).",1,True,True,True,flag,flag,hyphen,comma,χ2
 333,z,"z = −1.115, p = .26.",1,True,False,False,ok,,unicode,comma,
 334,t,We observed an effect (t(233)=2.00; p=.047).,1,True,False,False,ok,,hyphen,semicolon,
@@ -369,7 +369,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 368,t,"Result: t(130)=−2.54, p<.05",1,True,True,True,ok,ok,unicode,comma,
 369,t,"The difference was t(187) = 2.0, p = .04.",1,True,True,True,ok,ok,hyphen,comma,
 370,t,"The difference was t(278) = -3.68, p < .001.",1,True,True,True,ok,ok,hyphen,comma,
-371,chi2,"As expected, chi2(4) = 16.67, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,chi2
+371,chi2,"As expected, chi2(4) = 16.67, p = .002, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,chi2
 372,chi2,"Result: χ2(2) = 0.12, p = 1.00",1,True,True,True,flag,flag,hyphen,comma,χ2
 373,z,"As expected, z = 2.01, p = .04, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 374,z,"The difference was z = 0.15, p = .88.",1,True,True,True,ok,ok,hyphen,comma,
@@ -398,7 +398,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 397,t,"As expected, t(101)=1.90, p=.052, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 398,F,"As expected, F(1, 205) = 8.49, p > .05, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 399,t,"As expected, t(105) = 1.84, p = .09, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
-400,r,"r (27)=.52, p<.001.",1,True,True,True,flag,flag,unicode,comma,
+400,r,"r (27)=.52, p=.004.",1,True,True,True,ok,ok,unicode,comma,
 401,F,"F(3,191)=2.678, p=.04.",1,True,True,True,flag,flag,unicode,comma,
 402,t,"Result: t(188) = -4.496, p > .05",1,True,True,True,flag,flag,hyphen,comma,
 403,t,"The difference was t(180)=2.108, p=.04.",1,True,True,True,ok,ok,hyphen,comma,
@@ -436,7 +436,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 435,chi2,χ2 (3) = 25.6; p < .001.,1,True,False,False,ok,,unicode,semicolon,χ2
 436,z,"z = −2.05, p = .020.",1,True,False,False,flag,,unicode,comma,
 437,r,"The difference was r(61) = .37, p = .003.",1,True,True,True,ok,ok,hyphen,comma,
-438,t,"Result: t(220)=3.17, p<.001",1,True,True,True,flag,flag,hyphen,comma,
+438,t,"Result: t(220)=3.17, p=.002",1,True,True,True,ok,ok,hyphen,comma,
 439,chi2,"Result: chi2(1) = 4.6, p = .032",1,True,True,True,ok,ok,hyphen,comma,chi2
 440,z,"We observed an effect (z = 4.379, p < 0.001).",1,True,True,True,ok,ok,hyphen,comma,
 441,F,"As expected, F(3, 213) = 6.78; p < .001, which supports the hypothesis.",1,True,False,False,ok,,hyphen,semicolon,
@@ -527,7 +527,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 526,t,We observed an effect (t(267) = 0.147; p = .883).,1,True,False,False,ok,,hyphen,semicolon,
 527,F,"The difference was F(1, 132) = 3.58, p = 0.06.",1,True,True,True,ok,ok,hyphen,comma,
 528,t,"Result: t(197) = 0.63, p = 0.548",1,True,True,True,flag,flag,unicode,comma,
-529,F,"The difference was F(4, 120) = 4.754, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+529,F,"The difference was F(4, 120) = 4.754, p = .001.",1,True,True,True,ok,ok,hyphen,comma,
 530,chi2,"Result: χ2(6)=12.2, p>.05",1,True,True,True,ok,ok,unicode,comma,χ2
 531,z,"Z=3.97, p=0.40.",1,True,False,False,flag,,hyphen,comma,
 532,F,"As expected, F(2,168)=9.39, p<0.001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -559,7 +559,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 558,chi2,"Result: chi2(2) = 5.61, p > .05",1,True,True,True,ok,ok,hyphen,comma,chi2
 559,F,"We observed an effect (F(4, 193) = 6.61, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 560,t,"As expected, t (123) = −2.66, p = .01, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
-561,t,"The difference was t (162) = −3.21, p < 0.001.",1,True,True,True,flag,flag,unicode,comma,
+561,t,"The difference was t (162) = −3.21, p = 0.002.",1,True,True,True,ok,ok,unicode,comma,
 562,t,"t(237) = 3.08, p = .002.",1,True,True,True,ok,ok,unicode,comma,
 563,chi2,"We observed an effect (chi2(6, N = 360) = 24.83, p = .51).",1,True,True,True,flag,flag,hyphen,comma,chi2
 564,t,"Result: t(184) = 3.74, p < .001",1,True,True,True,ok,ok,unicode,comma,
@@ -582,7 +582,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 581,t,"Result: t(196) = 0.1, p = .92",1,True,True,True,ok,ok,hyphen,comma,
 582,t,Result: t(102) = 1.61; p = 0.110,1,True,False,False,ok,,unicode,semicolon,
 583,z,"The difference was z=2.04, p=.041.",1,True,True,True,ok,ok,hyphen,comma,
-584,chi2,"As expected, chi2(5) = 18.32, p < 0.001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,chi2
+584,chi2,"As expected, chi2(5) = 18.32, p = 0.003, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,chi2
 585,r,"We observed an effect (r(68) = .41, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 586,F,"F (1, 164) = 5.74, p = .017.",1,True,True,True,flag,flag,hyphen,comma,
 587,t,"As expected, t (135) = 3.52, p = 0.001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -598,7 +598,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 597,r,Result: r(288) = .23; p < .001,1,True,False,False,ok,,hyphen,semicolon,
 598,t,"We observed an effect (t(70) = 2.14, p = .018).",1,True,True,True,flag,flag,unicode,comma,
 599,F,"F(1, 152) = 0.49, p = .486.",1,True,True,True,ok,ok,hyphen,comma,
-600,z,z=2.949; p<0.001.,1,True,False,False,flag,,unicode,semicolon,
+600,z,z=2.949; p=0.003.,1,True,False,False,ok,,unicode,semicolon,
 601,r,"The difference was r (216) = -.09, p = 0.61.",1,True,True,True,flag,flag,hyphen,comma,
 602,t,"As expected, t(266) = 2.65, p = .008, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 603,r,"As expected, r(211) = −.21, p = .002, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
@@ -747,7 +747,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 746,t,"As expected, t(224)=2.34, p=.854, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 747,chi2,"chi2(4)=20.08, p>.05.",1,True,True,True,flag,flag,unicode,comma,chi2
 748,chi2,"As expected, χ2 (2)=10.148, p=.23, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,χ2
-749,F,"As expected, F(4, 295) = 4.480, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+749,F,"As expected, F(4, 295) = 4.480, p = .002, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 750,t,"The difference was t(76) = 2.01, p = .223.",1,True,True,True,flag,flag,hyphen,comma,
 751,r,"r(266) = .12, p = .05.",1,True,True,True,ok,ok,hyphen,comma,
 752,t,"Result: t (164) = 2.01, p = .023",1,True,True,True,flag,flag,unicode,comma,
@@ -859,9 +859,9 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 858,r,"As expected, r(165) = .16, p = .038, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 859,F,"The difference was F(1,251)=0.01, p=.920.",1,True,True,True,ok,ok,hyphen,comma,
 860,z,"z = 1.85, p = .06.",1,True,False,False,ok,,unicode,comma,
-861,t,"Result: t(214) = 3.01, p < .001",1,True,True,True,flag,flag,unicode,comma,
+861,t,"Result: t(214) = 3.01, p = .004",1,True,True,True,flag,flag,unicode,comma,
 862,F,"The difference was F(1, 269) = 9.90; p = 0.002.",1,True,False,False,ok,,hyphen,semicolon,
-863,t,"As expected, t (73) = 2.81, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+863,t,"As expected, t (73) = 2.81, p = .006, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 864,t,"t(298)=0.84, p=.401.",1,True,True,True,ok,ok,hyphen,comma,
 865,F,"As expected, F(2, 232) = 3.4, p = 0.04, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 866,t,"The difference was t(196) = 1.83, p < .05.",1,True,True,True,flag,flag,hyphen,comma,
@@ -880,18 +880,18 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 879,z,"Result: z = 0.07, p = .47",1,True,True,True,flag,flag,hyphen,comma,
 880,t,"We observed an effect (t(268) = 4.33, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 881,F,"F(2, 224) = 1.89, p = .153.",1,True,True,True,ok,ok,hyphen,comma,
-882,chi2,"We observed an effect (χ²(1, N = 1,062) = 8.62, p < .001).",1,True,False,False,flag,,unicode,comma,χ²
+882,chi2,"We observed an effect (χ²(1, N = 1,062) = 8.62, p = .004).",1,True,False,False,flag,,unicode,comma,χ²
 883,r,"The difference was r (175) = -.23, p = .002.",1,True,True,True,ok,ok,hyphen,comma,
 884,r,"r(232) = .09, p = .449.",1,True,True,True,flag,flag,hyphen,comma,
 885,chi2,Result: χ²(6)=11.43; p=.076,1,True,False,False,ok,,unicode,semicolon,χ²
 886,z,"Result: z = 1.14, p = .254",1,True,True,True,ok,ok,unicode,comma,
 887,r,"Result: r(16) = .06, p = .807",1,True,True,True,ok,ok,unicode,comma,
 888,F,"The difference was F(1, 93) = 0.43; p = .51.",1,True,False,False,ok,,unicode,semicolon,
-889,F,"F(2, 196) = 6.46, p < .001.",1,True,True,True,flag,flag,unicode,comma,
+889,F,"F(2, 196) = 6.46, p = .002.",1,True,True,True,ok,ok,unicode,comma,
 890,z,"The difference was z = −0.56, p = .575.",1,True,True,True,ok,ok,unicode,comma,
 891,F,"F(1, 264) = 6.41, p = .012.",1,True,True,True,ok,ok,unicode,comma,
 892,F,"As expected, F(2, 43) = 7.65, p = .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
-893,t,"We observed an effect (t (187)=3.14, p<.001).",1,True,True,True,flag,flag,hyphen,comma,
+893,t,"We observed an effect (t (187)=3.14, p=.003).",1,True,True,True,flag,flag,hyphen,comma,
 894,t,"As expected, t(69) = 4.76, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 895,chi2,"The difference was χ2(4, N = 2,033)=23.73, p<0.001.",1,True,True,True,ok,ok,hyphen,comma,χ2
 896,z,"As expected, z = 2.4, p = .02, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -904,7 +904,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 903,t,"The difference was t(104)=1.96, p=.053.",1,True,True,True,ok,ok,hyphen,comma,
 904,t,"As expected, t(245) = 4.27, p < 0.001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 905,F,"We observed an effect (F(2, 176) = 1.70, p = .19).",1,True,True,True,ok,ok,unicode,comma,
-906,t,"As expected, t (37)=3.32, p<.001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+906,t,"As expected, t (37)=3.32, p=.001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 907,t,"t(86)=1.93, p<0.05.",1,True,True,True,flag,flag,hyphen,comma,
 908,r,"Result: r(252) = -.15, p = .02",1,True,True,True,ok,ok,hyphen,comma,
 909,F,"As expected, F (3, 184) = 2.7, p = .05, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -967,7 +967,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 966,r,"Result: r(277) = .21, p < .001",1,True,True,True,ok,ok,hyphen,comma,
 967,F,"F(2, 211) = 2.76, p = 0.066.",1,True,True,True,ok,ok,hyphen,comma,
 968,chi2,"Result: χ²(5) = 10.7, p = .07",1,True,False,False,flag,,unicode,comma,χ²
-969,z,z = 3.07; p < .001.,1,True,False,False,flag,,unicode,semicolon,
+969,z,z = 3.07; p = .002.,1,True,False,False,ok,,unicode,semicolon,
 970,F,"F(3,276)=3.90, p<0.01.",1,True,True,True,ok,ok,hyphen,comma,
 971,r,"As expected, r(201) = -.27, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 972,t,"As expected, t(228)=-1.80; p=.07, which supports the hypothesis.",1,True,False,False,ok,,hyphen,semicolon,
@@ -997,7 +997,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 996,t,"Result: t(288) = -0.5, p = .591",1,True,True,True,ok,ok,hyphen,comma,
 997,r,"r(64) = -.45, p < .001.",1,True,True,True,ok,ok,hyphen,comma,
 998,F,"F(3, 161) = 6.7, p < 0.001.",1,True,True,True,ok,ok,hyphen,comma,
-999,t,"As expected, t(174) = 3.02, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,unicode,comma,
+999,t,"As expected, t(174) = 3.02, p = .003, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 1000,chi2,"As expected, χ2(4, N = 1,393) = 4.213, p = .378, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,χ2
 1001,t,"We observed an effect (t(14) = −2.34, p = 0.03).",1,True,True,True,ok,ok,unicode,comma,
 1002,t,"The difference was t(20)=5.08, p<.001.",1,True,True,True,ok,ok,hyphen,comma,
@@ -1018,7 +1018,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1017,r,"The difference was r(278)=.03, p>.05.",1,True,True,True,ok,ok,hyphen,comma,
 1018,t,"t (13)=3.02, p=0.01.",1,True,True,True,ok,ok,hyphen,comma,
 1019,t,"As expected, t(260) = -0.7, p = .242, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
-1020,F,"Result: F(1,117)=9.80, p<.001",1,True,True,True,flag,flag,hyphen,comma,
+1020,F,"Result: F(1,117)=9.80, p=.002",1,True,True,True,ok,ok,hyphen,comma,
 1021,F,"We observed an effect (F (1, 260) = 3.57, p = .06).",1,True,True,True,ok,ok,hyphen,comma,
 1022,z,The difference was z = 1.89; p = .06.,1,True,False,False,ok,,hyphen,semicolon,
 1023,z,"Result: z = 0.79, p = .43",1,True,True,True,ok,ok,unicode,comma,
@@ -1082,7 +1082,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1081,t,"Result: t(189) = -4.41, p < .001",1,True,True,True,ok,ok,hyphen,comma,
 1082,F,"The difference was F(2, 17) = 9.10, p = .59.",1,True,True,True,flag,flag,hyphen,comma,
 1083,t,"We observed an effect (t(296) = 2.39, p = 0.018).",1,True,True,True,ok,ok,hyphen,comma,
-1084,t,"We observed an effect (t(48) = 2.69, p < 0.001).",1,True,True,True,flag,flag,hyphen,comma,
+1084,t,"We observed an effect (t(48) = 2.69, p = 0.009).",1,True,True,True,flag,flag,hyphen,comma,
 1085,chi2,"As expected, χ2(5) = 11.84, p = .04, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,χ2
 1086,r,"r(157) = .09, p = .28.",1,True,True,True,ok,ok,unicode,comma,
 1087,chi2,"The difference was χ2 (1) = 15.75, p < .001.",1,True,True,True,ok,ok,unicode,comma,χ2
@@ -1096,7 +1096,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1095,z,"The difference was Z=3.98, p<.001.",1,True,True,True,ok,ok,unicode,comma,
 1096,F,"Result: F(1,67)=6.03; p>0.05",1,True,False,False,flag,,hyphen,semicolon,
 1097,t,"We observed an effect (t(13) = 2.052, p = .07).",1,True,True,True,flag,flag,hyphen,comma,
-1098,r,"r(265) = .17, p < .001.",1,True,True,True,flag,flag,unicode,comma,
+1098,r,"r(265) = .17, p = .005.",1,True,True,True,ok,ok,unicode,comma,
 1099,t,"We observed an effect (t (249) = -3.69, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 1100,t,Result: t(88) = 2.42; p = 0.76,1,True,False,False,flag,,unicode,semicolon,
 1101,chi2,We observed an effect (χ2 (4)=1.34; p=.55).,1,True,False,False,flag,,hyphen,semicolon,χ2
@@ -1122,7 +1122,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1121,r,The difference was r(213) = .23; p < .001.,1,True,False,False,ok,,hyphen,semicolon,
 1122,t,t(117) = −3.28; p = .001.,1,True,False,False,ok,,unicode,semicolon,
 1123,t,"Result: t(122) = -1.867, p = .059",1,True,True,True,flag,flag,hyphen,comma,
-1124,t,"The difference was t(206) = 3.10, p < .001.",1,True,True,True,flag,flag,unicode,comma,
+1124,t,"The difference was t(206) = 3.10, p = .002.",1,True,True,True,ok,ok,unicode,comma,
 1125,chi2,"Result: χ2 (5)=11.54, p=.792",1,True,True,True,flag,flag,unicode,comma,χ2
 1126,r,"We observed an effect (r(170)=.31, p<.001).",1,True,True,True,ok,ok,hyphen,comma,
 1127,F,"As expected, F (4, 21) = 1.77, p = .17, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -1183,7 +1183,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1182,t,"The difference was t(100) = 0.814, p > .05.",1,True,True,True,ok,ok,unicode,comma,
 1183,t,"We observed an effect (t (125) = 1.83, p = .07).",1,True,True,True,ok,ok,unicode,comma,
 1184,F,"The difference was F(2,92)=2.79, p=.07.",1,True,True,True,ok,ok,hyphen,comma,
-1185,r,"r (255) = .18, p < 0.001.",1,True,True,True,flag,flag,hyphen,comma,
+1185,r,"r (255) = .18, p = 0.004.",1,True,True,True,ok,ok,hyphen,comma,
 1186,chi2,"The difference was chi2(4, N = 2,739) = 9.9, p = .526.",1,True,True,True,flag,flag,unicode,comma,chi2
 1187,t,"We observed an effect (t(289) = 3.44, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 1188,t,"As expected, t(277)=1.31, p=0.191, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -1211,7 +1211,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1210,t,Result: t (14) = 2.63; p > .05,1,True,False,False,flag,,hyphen,semicolon,
 1211,t,Result: t (92) = -2.16; p = .03,1,True,False,False,ok,,hyphen,semicolon,
 1212,chi2,"χ²(2) = 14.760, p = .001.",1,True,False,False,ok,,hyphen,comma,χ²
-1213,t,"As expected, t(283)=3.21, p<.001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+1213,t,"As expected, t(283)=3.21, p=.001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1214,r,"We observed an effect (r(37) = −.30, p = 0.054).",1,True,True,True,flag,flag,unicode,comma,
 1215,z,"We observed an effect (Z = -1.56, p = 0.12).",1,True,True,True,ok,ok,hyphen,comma,
 1216,t,"t(249) = 2.09, p = .037.",1,True,True,True,ok,ok,hyphen,comma,
@@ -1225,9 +1225,9 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1224,chi2,Result: χ²(1) = 3.58; p = 0.06,1,True,False,False,ok,,hyphen,semicolon,χ²
 1225,F,"F (4, 20) = 2.89, p = .049.",1,True,True,True,ok,ok,unicode,comma,
 1226,F,"The difference was F(4, 248) = 5.06, p < 0.001.",1,True,True,True,ok,ok,unicode,comma,
-1227,t,"The difference was t(186)=2.92, p<.001.",1,True,True,True,flag,flag,hyphen,comma,
+1227,t,"The difference was t(186)=2.92, p=.003.",1,True,True,True,flag,flag,hyphen,comma,
 1228,chi2,"Result: χ²(4) = 23.34, p < .001",1,True,False,False,ok,,hyphen,comma,χ²
-1229,z,"As expected, z = 2.89, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,unicode,comma,
+1229,z,"As expected, z = 2.89, p = .004, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 1230,F,"The difference was F(4, 85) = 1.28, p = .36.",1,True,True,True,flag,flag,unicode,comma,
 1231,t,"Result: t(235) = 1.632, p = .10",1,True,True,True,ok,ok,hyphen,comma,
 1232,r,"r(46) = .27, p = .06.",1,True,True,True,ok,ok,hyphen,comma,
@@ -1258,7 +1258,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1257,t,"The difference was t(125) = 2.08, p = .03.",1,True,True,True,flag,flag,hyphen,comma,
 1258,t,Result: t(216)=3.34; p=0.001,1,True,False,False,ok,,hyphen,semicolon,
 1259,t,"t(241)=-4.4, p<.001.",1,True,True,True,ok,ok,hyphen,comma,
-1260,z,"As expected, z=3.12, p<0.001, which supports the hypothesis.",1,True,True,True,flag,flag,unicode,comma,
+1260,z,"As expected, z=3.12, p=0.002, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 1261,z,The difference was z = 2.040; p = .20.,1,True,False,False,flag,,hyphen,semicolon,
 1262,r,"r(52) = .37, p = .01.",1,True,True,True,ok,ok,hyphen,comma,
 1263,t,"t(77)=-1.41, p=.16.",1,True,True,True,ok,ok,hyphen,comma,
@@ -1287,7 +1287,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1286,F,"As expected, F(3, 158) = 1.76, p = 0.157, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1287,t,"t(272) = 2.091, p = .02.",1,True,True,True,flag,flag,hyphen,comma,
 1288,F,"As expected, F(2, 51) = 0.11, p = .90, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
-1289,chi2,"As expected, χ2(2)=13.61, p<.001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,χ2
+1289,chi2,"As expected, χ2(2)=13.61, p=.001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,χ2
 1290,F,"We observed an effect (F(2, 272) = 10.48, p < .001).",1,True,True,True,ok,ok,unicode,comma,
 1291,t,Result: t(205) = -4.24; p < .001,1,True,False,False,ok,,hyphen,semicolon,
 1292,chi2,"Result: chi2(5, N = 2,093) = 1.86; p = .737",1,True,False,False,flag,,unicode,semicolon,chi2
@@ -1368,7 +1368,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1367,t,"The difference was t(100)=1.94, p=0.05.",1,True,True,True,ok,ok,unicode,comma,
 1368,z,"z = 1.91, p = .056.",1,True,False,False,ok,,hyphen,comma,
 1369,r,The difference was r(59) = -.44; p < .001.,1,True,False,False,ok,,hyphen,semicolon,
-1370,r,"The difference was r(142) = -.25, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+1370,r,"The difference was r(142) = -.25, p = .003.",1,True,True,True,ok,ok,hyphen,comma,
 1371,F,"Result: F (2, 154) = 2.78, p = .065",1,True,True,True,ok,ok,hyphen,comma,
 1372,t,"As expected, t (176) = -1.90, p = .06, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1373,t,"Result: t (295) = -0.13, p = .75",1,True,True,True,flag,flag,hyphen,comma,
@@ -1381,7 +1381,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1380,F,"F(3,215)=6.81, p=.272.",1,True,True,True,flag,flag,hyphen,comma,
 1381,chi2,"We observed an effect (χ² (5)=11.33, p=.05).",1,True,False,False,ok,,hyphen,comma,χ²
 1382,r,"Result: r(182) = −.14, p = 0.05",1,True,True,True,ok,ok,unicode,comma,
-1383,t,"We observed an effect (t (20)=3.58, p<.001).",1,True,True,True,flag,flag,hyphen,comma,
+1383,t,"We observed an effect (t (20)=3.58, p=.001).",1,True,True,True,flag,flag,hyphen,comma,
 1384,t,"We observed an effect (t (16) = 1.90, p < .05).",1,True,True,True,flag,flag,hyphen,comma,
 1385,r,r(156) = .17; p = .033.,1,True,False,False,ok,,hyphen,semicolon,
 1386,t,"We observed an effect (t(241) = 2.2, p = .03).",1,True,True,True,ok,ok,unicode,comma,
@@ -1462,7 +1462,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1461,chi2,"The difference was χ²(5) = 17.37, p < .01.",1,True,False,False,ok,,hyphen,comma,χ²
 1462,F,"Result: F(2,7)=4.86, p=.045",1,True,True,True,flag,flag,unicode,comma,
 1463,F,"F(2,33)=3.307, p=.049.",1,True,True,True,ok,ok,hyphen,comma,
-1464,F,"We observed an effect (F(2, 86) = 6.72, p < .001).",1,True,True,True,flag,flag,unicode,comma,
+1464,F,"We observed an effect (F(2, 86) = 6.72, p = .002).",1,True,True,True,ok,ok,unicode,comma,
 1465,t,"The difference was t(9)=1.74, p=.11.",1,True,True,True,ok,ok,unicode,comma,
 1466,chi2,"Result: χ²(6, N = 31) = 12.46, p = .05",1,True,False,False,ok,,hyphen,comma,χ²
 1467,chi2,"Result: χ²(1) = 0.274, p = .654",1,True,False,False,flag,,hyphen,comma,χ²
@@ -1502,7 +1502,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1501,r,"We observed an effect (r(162) = −.16, p < .05).",1,True,True,True,ok,ok,unicode,comma,
 1502,t,"The difference was t(231) = 3.57, p < .001.",1,True,True,True,ok,ok,hyphen,comma,
 1503,t,The difference was t (184)=1.50; p=.13.,1,True,False,False,ok,,unicode,semicolon,
-1504,t,"As expected, t(247) = 2.95; p < .001, which supports the hypothesis.",1,True,False,False,flag,,unicode,semicolon,
+1504,t,"As expected, t(247) = 2.95; p = .004, which supports the hypothesis.",1,True,False,False,ok,,unicode,semicolon,
 1505,chi2,"As expected, chi2 (1) = 7.49, p = .11, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,chi2
 1506,z,"Z = 0.55, p = .510.",1,True,False,False,flag,,hyphen,comma,
 1507,chi2,"We observed an effect (χ2(2, N = 2,350) = 6.50, p = 0.039).",1,True,True,True,ok,ok,hyphen,comma,χ2
@@ -1556,7 +1556,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1555,F,"Result: F(3, 230) = 8.85, p < 0.001",1,True,True,True,ok,ok,hyphen,comma,
 1556,F,"The difference was F(4, 145) = 7.41, p = .52.",1,True,True,True,flag,flag,hyphen,comma,
 1557,F,"F(2, 89) = 3.36; p = .039.",1,True,False,False,ok,,hyphen,semicolon,
-1558,t,"Result: t(275)=2.74, p<.001",1,True,True,True,flag,flag,hyphen,comma,
+1558,t,"Result: t(275)=2.74, p=.006",1,True,True,True,ok,ok,hyphen,comma,
 1559,r,"Result: r(72) = .19, p = .10",1,True,True,True,ok,ok,hyphen,comma,
 1560,t,"As expected, t(188) = -0.87, p = .385, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1561,t,"Result: t(23)=2.11, p<0.05",1,True,True,True,ok,ok,hyphen,comma,
@@ -1570,7 +1570,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1569,z,"Result: z = 2.6, p > .05",1,True,True,True,flag,flag,hyphen,comma,
 1570,t,"As expected, t (235)=3.53, p=.001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1571,t,"As expected, t(93) = 0.463, p = .644, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
-1572,F,"The difference was F(2, 11) = 11.84; p < .001.",1,True,False,False,flag,,hyphen,semicolon,
+1572,F,"The difference was F(2, 11) = 11.84; p = .002.",1,True,False,False,ok,,hyphen,semicolon,
 1573,F,"We observed an effect (F(3, 266) = 7.86, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 1574,F,"Result: F(4, 278) = 1.919, p = 0.10",1,True,True,True,flag,flag,hyphen,comma,
 1575,z,"Result: z = 4.0, p = .337",1,True,True,True,flag,flag,hyphen,comma,
@@ -1580,7 +1580,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1579,t,"The difference was t (193) = 2.32, p = .023.",1,True,True,True,flag,flag,hyphen,comma,
 1580,t,"t(197)=1.70, p=.959.",1,True,True,True,flag,flag,hyphen,comma,
 1581,t,The difference was t(130) = −1.6; p = .46.,1,True,False,False,flag,,unicode,semicolon,
-1582,t,"t(186) = -3.06, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+1582,t,"t(186) = -3.06, p = .002.",1,True,True,True,ok,flag,hyphen,comma,
 1583,chi2,"χ²(3, N = 1,598) = 8.33, p = .040.",1,True,False,False,ok,,unicode,comma,χ²
 1584,r,"We observed an effect (r(138) = .28, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 1585,chi2,"As expected, χ2(1, N = 1,957) = 0.16, p = .691, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,χ2
@@ -1597,7 +1597,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1596,t,"The difference was t(169) = 1.84, p = 0.29.",1,True,True,True,flag,flag,unicode,comma,
 1597,r,r (199) = .03; p = 0.88.,1,True,False,False,flag,,hyphen,semicolon,
 1598,r,"We observed an effect (r(56) = -.45, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
-1599,chi2,"We observed an effect (χ²(3) = 16.25, p < .001).",1,True,False,False,flag,,hyphen,comma,χ²
+1599,chi2,"We observed an effect (χ²(3) = 16.25, p = .001).",1,True,False,False,ok,,hyphen,comma,χ²
 1600,t,"The difference was t(177) = 2.13, p > .05.",1,True,True,True,flag,flag,hyphen,comma,
 1601,t,"As expected, t(235) = 1.830, p = .069, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1602,t,"We observed an effect (t(162) = 0.5, p = .541).",1,True,True,True,flag,flag,hyphen,comma,
@@ -1624,7 +1624,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1623,chi2,"The difference was χ²(2)=6.82, p=.033.",1,True,False,False,ok,,hyphen,comma,χ²
 1624,t,"As expected, t(187) = −4.3, p < 0.001, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 1625,r,"We observed an effect (r(155)=.09, p<.05).",1,True,True,True,flag,flag,unicode,comma,
-1626,chi2,"χ2(3, N = 1,388) = 13.02, p < .001.",1,True,True,True,flag,flag,unicode,comma,χ2
+1626,chi2,"χ2(3, N = 1,388) = 13.02, p = .004.",1,True,True,True,flag,flag,unicode,comma,χ2
 1627,z,Z = 2.03; p = 0.04.,1,True,False,False,ok,,hyphen,semicolon,
 1628,t,"Result: t (183)=2.06, p=.041",1,True,True,True,ok,ok,hyphen,comma,
 1629,t,"t(140) = 1.96, p < 0.05.",1,True,True,True,flag,flag,hyphen,comma,
@@ -1647,7 +1647,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1646,F,"We observed an effect (F(1, 245) = 4.56, p = .033).",1,True,True,True,flag,flag,hyphen,comma,
 1647,t,"Result: t(276)=1.928, p=0.054",1,True,True,True,flag,flag,hyphen,comma,
 1648,chi2,"As expected, χ²(4) = 10.05, p = .040, which supports the hypothesis.",1,True,False,False,ok,,hyphen,comma,χ²
-1649,chi2,"Result: χ²(5, N = 1,397) = 19.35, p < 0.001",1,True,False,False,flag,,hyphen,comma,χ²
+1649,chi2,"Result: χ²(5, N = 1,397) = 19.35, p = 0.002",1,True,False,False,ok,,hyphen,comma,χ²
 1650,F,"The difference was F(4, 97) = 2.55, p = .04.",1,True,True,True,ok,ok,hyphen,comma,
 1651,F,"The difference was F(3,97)=7.07, p<0.001.",1,True,True,True,ok,ok,hyphen,comma,
 1652,t,"Result: t(91) = 2.48, p = .015",1,True,True,True,ok,ok,hyphen,comma,
@@ -1663,10 +1663,10 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1662,t,"The difference was t (239) = 2.63, p > .05.",1,True,True,True,flag,flag,hyphen,comma,
 1663,r,"The difference was r(270) = −.11, p = .035.",1,True,True,True,flag,flag,unicode,comma,
 1664,chi2,"We observed an effect (χ²(6, N = 1,787) = 13.00, p < .05).",1,True,False,False,ok,,hyphen,comma,χ²
-1665,t,"t(154) = -3.0, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+1665,t,"t(154) = -3.0, p = .003.",1,True,True,True,ok,ok,hyphen,comma,
 1666,F,"As expected, F (2,179)=2.91, p=0.057, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 1667,chi2,"We observed an effect (chi2(3) = 16.13, p = .001).",1,True,True,True,ok,ok,hyphen,comma,chi2
-1668,t,"We observed an effect (t(255) = 3.28, p < .001).",1,True,True,True,flag,flag,unicode,comma,
+1668,t,"We observed an effect (t(255) = 3.28, p = .001).",1,True,True,True,ok,ok,unicode,comma,
 1669,t,"Result: t(6) = 3.7, p = 0.01",1,True,True,True,ok,ok,unicode,comma,
 1670,t,"Result: t(146) = -0.79, p = .539",1,True,True,True,flag,flag,hyphen,comma,
 1671,chi2,"chi2(5) = 29.97, p < .001.",1,True,True,True,ok,ok,hyphen,comma,chi2
@@ -1691,9 +1691,9 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1690,F,"F(2, 145) = 3.1, p = .293.",1,True,True,True,flag,flag,hyphen,comma,
 1691,t,The difference was t(46)=1.974; p=.05.,1,True,False,False,ok,,unicode,semicolon,
 1692,F,"The difference was F(4, 21) = 2.79, p < .05.",1,True,True,True,flag,flag,hyphen,comma,
-1693,chi2,"We observed an effect (chi2 (3, N = 2,020) = 14.71; p < .001).",1,True,False,False,flag,,hyphen,semicolon,chi2
+1693,chi2,"We observed an effect (chi2 (3, N = 2,020) = 14.71; p = .002).",1,True,False,False,ok,,hyphen,semicolon,chi2
 1694,t,"As expected, t (89)=−2.69, p=.01, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
-1695,r,"Result: r(13) = .66, p < .001",1,True,True,True,flag,flag,hyphen,comma,
+1695,r,"Result: r(13) = .66, p = .004",1,True,True,True,flag,flag,hyphen,comma,
 1696,r,"Result: r(296) = .15, p = .01",1,True,True,True,ok,ok,hyphen,comma,
 1697,F,"Result: F(1, 127) = 3.57, p = .05",1,True,True,True,flag,flag,hyphen,comma,
 1698,r,"We observed an effect (r(127) = .18, p = 0.559).",1,True,True,True,flag,flag,unicode,comma,
@@ -1716,7 +1716,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1715,r,"The difference was r (247) = −.12, p = .03.",1,True,True,True,flag,flag,unicode,comma,
 1716,chi2,"As expected, χ2(3) = 24.95, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,χ2
 1717,t,"The difference was t(244) = -3.301, p < 0.01.",1,True,True,True,ok,ok,hyphen,comma,
-1718,r,"The difference was r(275) = .19, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+1718,r,"The difference was r(275) = .19, p = .002.",1,True,True,True,ok,ok,hyphen,comma,
 1719,F,"As expected, F(1, 183) = 4.57, p = 0.034, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 1720,F,"The difference was F(3, 12) = 3.18, p = .04.",1,True,True,True,flag,flag,hyphen,comma,
 1721,chi2,"We observed an effect (chi2(3) = 10.7, p < .05).",1,True,True,True,ok,ok,unicode,comma,chi2
@@ -1724,14 +1724,14 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1723,r,"Result: r(166) = −.15, p = .13",1,True,True,True,flag,flag,unicode,comma,
 1724,t,"As expected, t(131) = 1.32, p = 0.190, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1725,t,"Result: t(267) = 2.43, p = 0.11",1,True,True,True,flag,flag,unicode,comma,
-1726,F,"F (3, 149) = 4.81; p < .001.",1,True,False,False,flag,,hyphen,semicolon,
+1726,F,"F (3, 149) = 4.81; p = .003.",1,True,False,False,ok,,hyphen,semicolon,
 1727,F,"As expected, F(4,37)=2.74, p=.04, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1728,F,"As expected, F(3, 166) = 2.93, p = .035, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 1729,t,"The difference was t(168) = -0.63, p = .26.",1,True,True,True,flag,flag,hyphen,comma,
 1730,t,"As expected, t(279) = 4.41; p < .001, which supports the hypothesis.",1,True,False,False,ok,,unicode,semicolon,
 1731,t,"As expected, t(122)=0.62, p=.27, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 1732,chi2,"Result: chi2(4) = 7.26, p = .12",1,True,True,True,ok,ok,hyphen,comma,chi2
-1733,r,"r(290) = .18, p < .001.",1,True,True,True,flag,flag,unicode,comma,
+1733,r,"r(290) = .18, p = .002.",1,True,True,True,ok,ok,unicode,comma,
 1734,t,"We observed an effect (t(55) = 2.14, p = .099).",1,True,True,True,flag,flag,unicode,comma,
 1735,F,"F(4,73)=2.41, p=.056.",1,True,True,True,ok,ok,unicode,comma,
 1736,r,"The difference was r(137) = .36, p = .19.",1,True,True,True,flag,flag,unicode,comma,
@@ -1759,9 +1759,9 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1758,F,"As expected, F(3,152)=2.490, p=0.06, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1759,t,"As expected, t(24) = 1.08, p = .29, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1760,F,"Result: F(4, 211) = 6.284, p < 0.001",1,True,True,True,ok,ok,hyphen,comma,
-1761,t,"As expected, t(25) = 3.40, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+1761,t,"As expected, t(25) = 3.40, p = .002, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1762,chi2,Result: χ2(2) = 0.50; p = .77,1,True,False,False,flag,,unicode,semicolon,χ2
-1763,z,"We observed an effect (z = 2.6, p < .001).",1,True,True,True,flag,flag,unicode,comma,
+1763,z,"We observed an effect (z = 2.6, p = .009).",1,True,True,True,ok,ok,unicode,comma,
 1764,z,"The difference was z = 1.83, p < .05.",1,True,True,True,flag,flag,hyphen,comma,
 1765,t,"Result: t(233) = 1.86, p = .064",1,True,True,True,ok,ok,unicode,comma,
 1766,r,r(262) = .13; p = .038.,1,True,False,False,ok,,hyphen,semicolon,
@@ -1774,9 +1774,9 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1773,F,"As expected, F(1, 52) = 4.10, p = 0.048, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 1774,chi2,Result: χ2(6) = 21.23; p = .002,1,True,False,False,ok,,hyphen,semicolon,χ2
 1775,F,"As expected, F(3,275)=2.52, p=.058, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
-1776,F,"As expected, F(2, 270) = 5.947, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+1776,F,"As expected, F(2, 270) = 5.947, p = .002, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 1777,t,Result: t(108) = 3.72; p = .61,1,True,False,False,flag,,hyphen,semicolon,
-1778,r,"The difference was r(239) = .19, p < 0.001.",1,True,True,True,flag,flag,hyphen,comma,
+1778,r,"The difference was r(239) = .19, p = 0.002.",1,True,True,True,ok,ok,hyphen,comma,
 1779,F,"The difference was F(2, 94) = 3.231, p = .04.",1,True,True,True,ok,ok,unicode,comma,
 1780,F,"Result: F(1, 48) = 4.16, p = .279",1,True,True,True,flag,flag,hyphen,comma,
 1781,t,"As expected, t(228)=−0.28, p=.782, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
@@ -1794,7 +1794,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1793,r,"As expected, r(57) = -.53, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1794,t,"We observed an effect (t(246) = -2.00, p = .37).",1,True,True,True,flag,flag,hyphen,comma,
 1795,F,"The difference was F(4, 278) = 5.05, p = .001.",1,True,True,True,ok,ok,hyphen,comma,
-1796,F,"We observed an effect (F(2,75)=6.4; p<0.001).",1,True,False,False,flag,,hyphen,semicolon,
+1796,F,"We observed an effect (F(2,75)=6.4; p=0.002).",1,True,False,False,flag,,hyphen,semicolon,
 1797,F,"Result: F(3, 191) = 7.72, p < 0.001",1,True,True,True,ok,ok,hyphen,comma,
 1798,z,"As expected, z = -2.09, p = .037, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1799,t,"As expected, t(156) = 3.8; p < .001, which supports the hypothesis.",1,True,False,False,ok,,unicode,semicolon,
@@ -1818,10 +1818,10 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1817,r,"The difference was r(128) = .10, p = .25.",1,True,True,True,ok,ok,hyphen,comma,
 1818,t,"Result: t(133) = 2.00, p = .02",1,True,True,True,flag,flag,unicode,comma,
 1819,F,"We observed an effect (F(4, 179) = 2.16, p = .436).",1,True,True,True,flag,flag,unicode,comma,
-1820,t,"As expected, t(253) = 3.03, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+1820,t,"As expected, t(253) = 3.03, p = .003, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1821,z,"We observed an effect (z = 1.84, p < .05).",1,True,True,True,flag,flag,hyphen,comma,
 1822,chi2,"The difference was χ²(3, N = 1,843) = 19.81, p < .001.",1,True,False,False,ok,,hyphen,comma,χ²
-1823,t,"The difference was t(67) = -3.16, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+1823,t,"The difference was t(67) = -3.16, p = .001.",1,True,True,True,flag,flag,hyphen,comma,
 1824,t,"We observed an effect (t(33) = 5.03, p < .001).",1,True,True,True,ok,ok,unicode,comma,
 1825,z,"Result: z=2.6, p=.01",1,True,True,True,ok,ok,hyphen,comma,
 1826,t,"As expected, t(92) = -0.74, p = .461, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -1829,7 +1829,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1828,t,"We observed an effect (t(63) = −0.45, p = .56).",1,True,True,True,flag,flag,unicode,comma,
 1829,F,"The difference was F(4,244)=0.9, p>.05.",1,True,True,True,ok,ok,hyphen,comma,
 1830,F,"F(1,12)=10.72, p=.01.",1,True,True,True,ok,ok,hyphen,comma,
-1831,F,"F (3, 88) = 5.86, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+1831,F,"F (3, 88) = 5.86, p = .001.",1,True,True,True,ok,ok,hyphen,comma,
 1832,t,"t (28) = 1.89, p = 0.08.",1,True,True,True,flag,flag,unicode,comma,
 1833,chi2,"We observed an effect (χ2(4) = 6.04, p = .18).",1,True,True,True,flag,flag,hyphen,comma,χ2
 1834,t,"t (240) = -0.43, p = .757.",1,True,True,True,flag,flag,hyphen,comma,
@@ -1858,7 +1858,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1857,t,"We observed an effect (t(63) = 1.26, p = 0.273).",1,True,True,True,flag,flag,unicode,comma,
 1858,F,"As expected, F(2, 299) = 11.07, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1859,t,"We observed an effect (t(12) = 0.06, p > .05).",1,True,True,True,ok,ok,hyphen,comma,
-1860,r,"We observed an effect (r (282) = -.18, p < 0.001).",1,True,True,True,flag,flag,hyphen,comma,
+1860,r,"We observed an effect (r (282) = -.18, p = 0.002).",1,True,True,True,ok,ok,hyphen,comma,
 1861,t,"As expected, t(281) = -3.71, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1862,t,"t(45) = 4.60, p < .001.",1,True,True,True,ok,ok,hyphen,comma,
 1863,t,"As expected, t(98) = 2.11, p < .05, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -1879,7 +1879,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1878,z,"Z = 3.48, p < .001.",1,True,False,False,ok,,hyphen,comma,
 1879,F,"We observed an effect (F(4,71)=2.63, p=0.04).",1,True,True,True,ok,ok,unicode,comma,
 1880,z,"Result: z = 1.01, p = .31",1,True,True,True,ok,ok,hyphen,comma,
-1881,t,"As expected, t(83) = -3.21, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+1881,t,"As expected, t(83) = -3.21, p = .002, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1882,chi2,"χ²(6, N = 2,772) = 19.60, p = .003.",1,True,False,False,ok,,hyphen,comma,χ²
 1883,F,"Result: F(4, 286) = 2.42; p = .04",1,True,False,False,flag,,hyphen,semicolon,
 1884,z,"z = 3.34, p = .001.",1,True,False,False,ok,,hyphen,comma,
@@ -1955,7 +1955,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 1954,chi2,"χ2(1) = 16.25, p < .001.",1,True,True,True,ok,ok,unicode,comma,χ2
 1955,r,r(276) = -.09; p = .17.,1,True,False,False,flag,,hyphen,semicolon,
 1956,t,"We observed an effect (t(203) = -4.47, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
-1957,F,"We observed an effect (F(2, 187) = 5.61, p < .001).",1,True,True,True,flag,flag,hyphen,comma,
+1957,F,"We observed an effect (F(2, 187) = 5.61, p = .004).",1,True,True,True,ok,ok,hyphen,comma,
 1958,F,"As expected, F(2, 170) = 6.189, p = .003, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 1959,F,"As expected, F(4, 153) = 2.32, p = .06, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 1960,r,"As expected, r(284) = .23, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
@@ -2019,7 +2019,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2018,r,"We observed an effect (r(144)=−.17, p=.020).",1,True,True,True,flag,flag,unicode,comma,
 2019,t,"We observed an effect (t(42) = -0.91, p = 0.37).",1,True,True,True,ok,ok,hyphen,comma,
 2020,r,"We observed an effect (r(251) = .05, p = 0.42).",1,True,True,True,ok,ok,hyphen,comma,
-2021,F,"As expected, F(2, 202) = 5.85, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,unicode,comma,
+2021,F,"As expected, F(2, 202) = 5.85, p = .003, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 2022,r,"We observed an effect (r(259) = .02, p = .74).",1,True,True,True,ok,ok,unicode,comma,
 2023,t,"The difference was t(248) = -0.22, p < 0.05.",1,True,True,True,flag,flag,hyphen,comma,
 2024,z,"The difference was z = 3.89, p < .001.",1,True,True,True,ok,ok,hyphen,comma,
@@ -2062,7 +2062,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2061,r,"We observed an effect (r (251) = .23, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 2062,t,"Result: t(21) = 4.72, p < .001",1,True,True,True,ok,ok,hyphen,comma,
 2063,chi2,"χ2(3) = 8.68, p > .05.",1,True,True,True,flag,flag,hyphen,comma,χ2
-2064,chi2,"Result: χ2(1) = 9.2, p < .001",1,True,True,True,flag,flag,hyphen,comma,χ2
+2064,chi2,"Result: χ2(1) = 9.2, p = .002",1,True,True,True,ok,ok,hyphen,comma,χ2
 2065,F,"The difference was F(3, 211) = 1.92, p = .13.",1,True,True,True,ok,ok,hyphen,comma,
 2066,F,"Result: F(4, 197) = 1.55, p = .21",1,True,True,True,flag,flag,hyphen,comma,
 2067,chi2,"As expected, χ²(5)=2.15, p=.87, which supports the hypothesis.",1,True,False,False,flag,,hyphen,comma,χ²
@@ -2071,7 +2071,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2070,chi2,"As expected, χ2(1) = 0.60, p = .439, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,χ2
 2071,t,"The difference was t(167) = -0.25, p = 0.81.",1,True,True,True,ok,ok,hyphen,comma,
 2072,t,"The difference was t (166) = 1.93, p = .055.",1,True,True,True,ok,ok,unicode,comma,
-2073,r,"Result: r(101) = −.31, p < 0.001",1,True,True,True,flag,flag,unicode,comma,
+2073,r,"Result: r(101) = −.31, p = 0.001",1,True,True,True,ok,ok,unicode,comma,
 2074,chi2,"We observed an effect (χ2(2, N = 2,747)=15.15, p<.001).",1,True,True,True,ok,ok,unicode,comma,χ2
 2075,chi2,The difference was χ2(6) = 13.298; p = .038.,1,True,False,False,flag,,hyphen,semicolon,χ2
 2076,F,"We observed an effect (F(4, 205) = 6.34, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
@@ -2079,14 +2079,14 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2078,z,"Result: z = 1.33, p = 0.15",1,True,True,True,flag,flag,hyphen,comma,
 2079,F,"Result: F(3, 206) = 7.94, p < .001",1,True,True,True,ok,ok,hyphen,comma,
 2080,F,"As expected, F(2, 217) = 9.55; p < .001, which supports the hypothesis.",1,True,False,False,ok,,unicode,semicolon,
-2081,t,Result: t(43) = 3.2; p < .001,1,True,False,False,flag,,unicode,semicolon,
+2081,t,Result: t(43) = 3.2; p = .002,1,True,False,False,ok,,unicode,semicolon,
 2082,t,"Result: t(100) = 3.25, p = .947",1,True,True,True,flag,flag,hyphen,comma,
 2083,F,"Result: F(4, 196) = 0.15, p = .938",1,True,True,True,flag,flag,hyphen,comma,
 2084,z,"The difference was z = 3.92, p < .001.",1,True,True,True,ok,ok,unicode,comma,
 2085,r,"We observed an effect (r (140)=−.16, p<0.05).",1,True,True,True,ok,ok,unicode,comma,
 2086,t,"As expected, t(229) = -0.15; p = .440, which supports the hypothesis.",1,True,False,False,flag,,hyphen,semicolon,
 2087,F,"The difference was F(2, 97) = 0.54, p = .584.",1,True,True,True,ok,ok,hyphen,comma,
-2088,r,"We observed an effect (r (250) = .19, p < .001).",1,True,True,True,flag,flag,hyphen,comma,
+2088,r,"We observed an effect (r (250) = .19, p = .003).",1,True,True,True,ok,ok,hyphen,comma,
 2089,t,"As expected, t(55) = 3.83, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 2090,chi2,"The difference was χ2 (3) = 0.79, p < .05.",1,True,True,True,flag,flag,unicode,comma,χ2
 2091,F,"F(4, 72) = 2.29; p = 0.167.",1,True,False,False,flag,,unicode,semicolon,
@@ -2103,7 +2103,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2102,F,"The difference was F(4, 162) = 0.31, p = .870.",1,True,True,True,ok,ok,hyphen,comma,
 2103,chi2,"As expected, χ²(6, N = 1,635) = 28.07; p = .306, which supports the hypothesis.",1,True,False,False,flag,,hyphen,semicolon,χ²
 2104,t,"We observed an effect (t(150) = 0.93, p = 0.18).",1,True,True,True,flag,flag,hyphen,comma,
-2105,t,"Result: t (269)=2.798, p<.001",1,True,True,True,flag,flag,hyphen,comma,
+2105,t,"Result: t (269)=2.798, p=.005",1,True,True,True,flag,flag,hyphen,comma,
 2106,chi2,"We observed an effect (χ2(4) = 23.969, p < .001).",1,True,True,True,ok,ok,hyphen,comma,χ2
 2107,t,"t(90) = 1.674, p = 0.098.",1,True,True,True,ok,ok,unicode,comma,
 2108,F,"As expected, F (2, 44) = 3.45; p = .04, which supports the hypothesis.",1,True,False,False,ok,,hyphen,semicolon,
@@ -2186,7 +2186,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2185,z,"As expected, Z = 2.6, p = .009, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 2186,F,"As expected, F(4, 161) = 6.85, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 2187,t,"t(121)=-3.54, p<.001.",1,True,True,True,ok,ok,hyphen,comma,
-2188,t,"t(242) = −3.11, p < 0.001.",1,True,True,True,flag,flag,unicode,comma,
+2188,t,"t(242) = −3.11, p = 0.002.",1,True,True,True,ok,ok,unicode,comma,
 2189,z,"We observed an effect (z = 0.78, p = .53).",1,True,True,True,flag,flag,unicode,comma,
 2190,t,"t(136) = -2.12, p > .05.",1,True,True,True,flag,flag,hyphen,comma,
 2191,chi2,"We observed an effect (chi2(2, N = 590) = 4.10; p = 0.13).",1,True,False,False,ok,,hyphen,semicolon,chi2
@@ -2200,7 +2200,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2199,t,"The difference was t(211)=-1.95, p=.053.",1,True,True,True,ok,ok,hyphen,comma,
 2200,r,"We observed an effect (r(111) = -.06, p = .264).",1,True,True,True,flag,flag,hyphen,comma,
 2201,chi2,"Result: χ2(2, N = 905) = 2.28; p > .05",1,True,False,False,ok,,hyphen,semicolon,χ2
-2202,t,"As expected, t(143)=3.09, p<.001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+2202,t,"As expected, t(143)=3.09, p=.002, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 2203,r,"As expected, r(102) = .14, p = .16, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 2204,F,"F(2, 228) = 10.20; p < .001.",1,True,False,False,ok,,hyphen,semicolon,
 2205,t,"Result: t(230) = 2.95, p = .004",1,True,True,True,ok,ok,hyphen,comma,
@@ -2212,7 +2212,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2211,F,"We observed an effect (F (2, 186) = 10.2, p < .001).",1,True,True,True,ok,ok,unicode,comma,
 2212,t,"We observed an effect (t(148) = 0.04, p = .968).",1,True,True,True,ok,ok,unicode,comma,
 2213,F,"F(1, 115) = 3.43, p = 0.07.",1,True,True,True,ok,ok,hyphen,comma,
-2214,F,"Result: F(3, 294) = 5.35, p < .001",1,True,True,True,flag,flag,unicode,comma,
+2214,F,"Result: F(3, 294) = 5.35, p = .001",1,True,True,True,ok,ok,unicode,comma,
 2215,F,"We observed an effect (F(4,68)=7.50, p<.001).",1,True,True,True,ok,ok,hyphen,comma,
 2216,z,"We observed an effect (z = 0.53, p = .60).",1,True,True,True,ok,ok,unicode,comma,
 2217,F,"We observed an effect (F(2, 281) = 11.19, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
@@ -2328,7 +2328,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2327,t,"Result: t(120)=−3.14, p=.002",1,True,True,True,ok,ok,unicode,comma,
 2328,F,"F(1,31)=1.62, p=.21.",1,True,True,True,ok,ok,hyphen,comma,
 2329,chi2,"Result: χ2(3)=22.20, p<0.001",1,True,True,True,ok,ok,hyphen,comma,χ2
-2330,t,"The difference was t(36) = -3.0, p < 0.001.",1,True,True,True,flag,flag,hyphen,comma,
+2330,t,"The difference was t(36) = -3.0, p = 0.002.",1,True,True,True,flag,flag,hyphen,comma,
 2331,chi2,"chi2(4)=2.24, p=.691.",1,True,True,True,ok,ok,hyphen,comma,chi2
 2332,F,"As expected, F(4, 53) = 4.970, p = .002, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 2333,chi2,"As expected, chi2(5, N = 1,274) = 17.97, p = .003, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,chi2
@@ -2465,7 +2465,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2464,r,"We observed an effect (r (79) = .06, p = .59).",1,True,True,True,ok,ok,hyphen,comma,
 2465,F,"As expected, F(2, 185) = 3.27, p = .04, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 2466,F,"As expected, F(3, 175) = 5.760, p = .71, which supports the hypothesis.",1,True,True,True,flag,flag,unicode,comma,
-2467,t,"The difference was t(139) = −3.19, p < 0.001.",1,True,True,True,flag,flag,unicode,comma,
+2467,t,"The difference was t(139) = −3.19, p = 0.002.",1,True,True,True,ok,ok,unicode,comma,
 2468,t,"The difference was t(108) = 2.00, p = 0.048.",1,True,True,True,ok,ok,unicode,comma,
 2469,chi2,"Result: χ2(3) = 10.43, p = .015",1,True,True,True,ok,ok,hyphen,comma,χ2
 2470,F,"Result: F(1, 79) = 4.222, p = 0.04",1,True,True,True,ok,ok,unicode,comma,
@@ -2491,7 +2491,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2490,t,"The difference was t(100) = 1.13, p = .581.",1,True,True,True,flag,flag,hyphen,comma,
 2491,r,We observed an effect (r(283)=.12; p=0.03).,1,True,False,False,ok,,hyphen,semicolon,
 2492,t,"We observed an effect (t(188) = 3.31, p = .001).",1,True,True,True,ok,ok,unicode,comma,
-2493,F,"We observed an effect (F(1, 7) = 17.0, p < .001).",1,True,True,True,flag,flag,hyphen,comma,
+2493,F,"We observed an effect (F(1, 7) = 17.0, p = .004).",1,True,True,True,ok,ok,hyphen,comma,
 2494,F,"The difference was F(3, 147) = 1.88, p > .05.",1,True,True,True,ok,ok,hyphen,comma,
 2495,F,"Result: F(4,250)=0.801, p=.53",1,True,True,True,ok,ok,hyphen,comma,
 2496,r,"Result: r (286) = −.12, p = .021",1,True,True,True,flag,flag,unicode,comma,
@@ -2525,7 +2525,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2524,t,t(19)=1.93; p=.03.,1,True,False,False,flag,,unicode,semicolon,
 2525,F,"Result: F(4, 106) = 3.57, p = .01",1,True,True,True,ok,ok,hyphen,comma,
 2526,r,"Result: r(70) = .07, p = .54",1,True,True,True,ok,ok,unicode,comma,
-2527,F,"Result: F (2, 105) = 6.32, p < .001",1,True,True,True,flag,flag,hyphen,comma,
+2527,F,"Result: F (2, 105) = 6.32, p = .003",1,True,True,True,ok,ok,hyphen,comma,
 2528,chi2,"We observed an effect (χ2 (6) = 31.74, p < .001).",1,True,True,True,ok,ok,hyphen,comma,χ2
 2529,r,"The difference was r (192) = .21, p = .004.",1,True,True,True,ok,ok,hyphen,comma,
 2530,chi2,"χ²(4) = 3.3, p < .05.",1,True,False,False,flag,,unicode,comma,χ²
@@ -2609,7 +2609,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2608,F,"Result: F(4, 15) = 5.32, p = .01",1,True,True,True,ok,ok,unicode,comma,
 2609,chi2,χ2(4) = 6.71; p = 0.15.,1,True,False,False,ok,,hyphen,semicolon,χ2
 2610,r,The difference was r(117) = .13; p = .171.,1,True,False,False,ok,,hyphen,semicolon,
-2611,z,"The difference was Z = 2.82, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+2611,z,"The difference was Z = 2.82, p = .004.",1,True,True,True,flag,flag,hyphen,comma,
 2612,t,"The difference was t(165) = 1.33, p = 0.19.",1,True,True,True,ok,ok,hyphen,comma,
 2613,r,"As expected, r(103) = −.04, p > .05, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 2614,F,"We observed an effect (F(2,284)=0.8, p=.45).",1,True,True,True,ok,ok,unicode,comma,
@@ -2643,7 +2643,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2642,chi2,"We observed an effect (chi2 (2, N = 2,026) = 18.95, p < .001).",1,True,True,True,ok,ok,hyphen,comma,chi2
 2643,F,"As expected, F(1, 204) = 4.70, p = 0.034, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 2644,F,"The difference was F(1, 247) = 7.92, p = 0.14.",1,True,True,True,flag,flag,hyphen,comma,
-2645,t,"t(280) = 3.22, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+2645,t,"t(280) = 3.22, p = .001.",1,True,True,True,ok,ok,hyphen,comma,
 2646,chi2,"The difference was χ²(2) = 6.87, p = .03.",1,True,False,False,ok,,hyphen,comma,χ²
 2647,r,"As expected, r(137) = .30, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 2648,r,"Result: r(162) = .10, p = .157",1,True,True,True,flag,flag,hyphen,comma,
@@ -2658,7 +2658,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2657,r,"The difference was r (225) = .02, p = .78.",1,True,True,True,ok,ok,hyphen,comma,
 2658,t,"We observed an effect (t(274) = -1.70, p = .05).",1,True,True,True,flag,flag,hyphen,comma,
 2659,t,"The difference was t(296) = 1.71, p > .05.",1,True,True,True,ok,ok,hyphen,comma,
-2660,r,"Result: r(104)=.28, p<.001",1,True,True,True,flag,flag,hyphen,comma,
+2660,r,"Result: r(104)=.28, p=.004",1,True,True,True,ok,ok,hyphen,comma,
 2661,t,"As expected, t(261) = -0.161, p = .87, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 2662,t,"The difference was t(65) = -3.26, p = 0.29.",1,True,True,True,flag,flag,hyphen,comma,
 2663,r,"We observed an effect (r(197) = -.12, p = 0.05).",1,True,True,True,flag,flag,hyphen,comma,
@@ -2690,7 +2690,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2689,F,"F (1, 55) = 16.65; p < 0.001.",1,True,False,False,ok,,hyphen,semicolon,
 2690,t,"We observed an effect (t(69) = -1.47, p = 0.146).",1,True,True,True,ok,ok,hyphen,comma,
 2691,t,"We observed an effect (t (156) = 1.87, p = .062).",1,True,True,True,flag,flag,unicode,comma,
-2692,t,"t(119) = 2.89, p < .001.",1,True,True,True,flag,flag,hyphen,comma,
+2692,t,"t(119) = 2.89, p = .004.",1,True,True,True,flag,flag,hyphen,comma,
 2693,F,"The difference was F(3, 138) = 8.144, p = .917.",1,True,True,True,flag,flag,hyphen,comma,
 2694,F,"As expected, F(4, 243) = 1.01, p = .40, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 2695,F,"Result: F(3, 127) = 5.87, p < .001",1,True,True,True,ok,ok,hyphen,comma,
@@ -2703,7 +2703,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2702,t,Result: t(34) = 0.75; p > 0.05,1,True,False,False,ok,,hyphen,semicolon,
 2703,F,"As expected, F(4, 23) = 0.34, p = .999, which supports the hypothesis.",1,True,True,True,flag,flag,unicode,comma,
 2704,t,"As expected, t(90) = −0.65, p > .05, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
-2705,F,"We observed an effect (F(2, 213) = 7.1, p < 0.001).",1,True,True,True,ok,ok,hyphen,comma,
+2705,F,"We observed an effect (F(2, 213) = 7.1, p = 0.001).",1,True,True,True,ok,ok,hyphen,comma,
 2706,r,"As expected, r(100) = .31, p = 0.001, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 2707,t,"The difference was t(81) = 2.32, p = .023.",1,True,True,True,ok,ok,hyphen,comma,
 2708,t,"We observed an effect (t(134) = -1.47, p = .14).",1,True,True,True,ok,ok,hyphen,comma,
@@ -2715,7 +2715,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2714,t,"Result: t(97) = 3.34, p = .001",1,True,True,True,ok,ok,unicode,comma,
 2715,chi2,"χ² (3, N = 363) = 7.56, p = .06.",1,True,False,False,ok,,hyphen,comma,χ²
 2716,chi2,"χ2 (1) = 3.72, p = .12.",1,True,True,True,flag,flag,hyphen,comma,χ2
-2717,r,"Result: r (211) = .19, p < .001",1,True,True,True,flag,flag,hyphen,comma,
+2717,r,"Result: r (211) = .19, p = .004",1,True,True,True,ok,ok,hyphen,comma,
 2718,F,"The difference was F(2,199)=3.2; p=0.044.",1,True,False,False,ok,,hyphen,semicolon,
 2719,r,"As expected, r(270) = .07, p > .05, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 2720,F,"We observed an effect (F(3, 188) = 1.42, p < .05).",1,True,True,True,flag,flag,unicode,comma,
@@ -2782,7 +2782,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2781,F,"F (2, 283) = 7.81, p < .001.",1,True,True,True,ok,ok,unicode,comma,
 2782,F,"As expected, F(1, 67) = 17.85, p = .08, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 2783,t,"As expected, t(38) = -2.30, p = .014, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
-2784,t,"As expected, t(291) = 2.86, p < .001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+2784,t,"As expected, t(291) = 2.86, p = .005, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 2785,t,"t(296) = -2.15, p = .04.",1,True,True,True,flag,flag,hyphen,comma,
 2786,t,"Result: t(17) = 5.29, p < .001",1,True,True,True,ok,ok,unicode,comma,
 2787,t,"t(279) = 3.93, p > .05.",1,True,True,True,flag,flag,hyphen,comma,
@@ -2852,7 +2852,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2851,t,"Result: t(239) = 2.08, p = .04",1,True,True,True,ok,ok,hyphen,comma,
 2852,F,"F(4, 241) = 4.4, p < .01.",1,True,True,True,ok,ok,hyphen,comma,
 2853,F,"Result: F(3, 6) = 0.93, p = .55",1,True,True,True,flag,flag,hyphen,comma,
-2854,F,"We observed an effect (F(2, 161) = 6.149, p < .001).",1,True,True,True,flag,flag,hyphen,comma,
+2854,F,"We observed an effect (F(2, 161) = 6.149, p = .003).",1,True,True,True,ok,ok,hyphen,comma,
 2855,t,"As expected, t(248) = 2.544, p = .12, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 2856,F,"As expected, F(2, 167) = 0.36, p = .69, which supports the hypothesis.",1,True,True,True,ok,ok,unicode,comma,
 2857,z,"As expected, z = -4.27, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
@@ -2897,7 +2897,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2896,t,"t(114) = 3.33, p = .001.",1,True,True,True,ok,ok,hyphen,comma,
 2897,F,"We observed an effect (F(3, 61) = 9.50, p < .001).",1,True,True,True,ok,ok,hyphen,comma,
 2898,t,"t(75) = 0.50, p < .05.",1,True,True,True,flag,flag,unicode,comma,
-2899,chi2,"Result: χ2(3) = 14.04, p < .001",1,True,True,True,flag,flag,hyphen,comma,χ2
+2899,chi2,"Result: χ2(3) = 14.04, p = .003",1,True,True,True,ok,ok,hyphen,comma,χ2
 2900,t,"Result: t(141) = 3.04, p = .003",1,True,True,True,ok,ok,unicode,comma,
 2901,t,"As expected, t(18) = 2.89; p = 0.010, which supports the hypothesis.",1,True,False,False,ok,,unicode,semicolon,
 2902,F,"Result: F(3, 117) = 1.93, p < .05",1,True,True,True,flag,flag,hyphen,comma,
@@ -2939,7 +2939,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2938,F,"The difference was F(3,129)=2.683, p=0.049.",1,True,True,True,ok,ok,unicode,comma,
 2939,chi2,"Result: χ2(6, N = 1,709) = 13.8, p = .03",1,True,True,True,ok,ok,hyphen,comma,χ2
 2940,chi2,"The difference was χ²(3, N = 2,240) = 6.92; p = .06.",1,True,False,False,flag,,hyphen,semicolon,χ²
-2941,t,"As expected, t(56) = -3.38, p < 0.001, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
+2941,t,"As expected, t(56) = -3.38, p = 0.001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,
 2942,chi2,"As expected, chi2(6) = 32.05, p < .001, which supports the hypothesis.",1,True,True,True,ok,ok,hyphen,comma,chi2
 2943,t,"The difference was t(283) = 3.42, p > .05.",1,True,True,True,flag,flag,unicode,comma,
 2944,F,"F(4, 240) = 6.374, p < .001.",1,True,True,True,ok,ok,hyphen,comma,
@@ -2976,7 +2976,7 @@ id,test,text,ours_extracted,ours_fields_correct,statcheck_extracted,statcheck_fi
 2975,t,"The difference was t(94) = -1.525, p = .156.",1,True,True,True,flag,flag,hyphen,comma,
 2976,F,"As expected, F(1, 100) = 4.64, p = .85, which supports the hypothesis.",1,True,True,True,flag,flag,hyphen,comma,
 2977,r,"We observed an effect (r(41) = .36, p = .01).",1,True,True,True,flag,flag,hyphen,comma,
-2978,chi2,"χ2(5) = 17.04, p < .001.",1,True,True,True,flag,flag,hyphen,comma,χ2
+2978,chi2,"χ2(5) = 17.04, p = .005.",1,True,True,True,flag,flag,hyphen,comma,χ2
 2979,chi2,"Result: χ2(4) = 10.17, p = .04",1,True,True,True,ok,ok,hyphen,comma,χ2
 2980,t,"Result: t(232) = −1.83, p = 0.068",1,True,True,True,ok,ok,unicode,comma,
 2981,t,"t(118) = 2.85, p < .01.",1,True,True,True,ok,ok,hyphen,comma,
