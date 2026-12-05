@@ -1,5 +1,9 @@
 # statscrutiny
 
+[![PyPI](https://img.shields.io/pypi/v/statscrutiny)](https://pypi.org/project/statscrutiny/)
+[![tests](https://github.com/nihatgaribli/statscrutiny/actions/workflows/tests.yml/badge.svg)](https://github.com/nihatgaribli/statscrutiny/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24860282.svg)](https://doi.org/10.5281/zenodo.24860282)
+
 Conservative consistency checks for reported statistics, in Python.
 
 statscrutiny recomputes what can be recomputed from the numbers an article prints
@@ -24,7 +28,7 @@ meta-researchers, where a false alarm costs an author's time and reputation:
 ## Installation
 
 ```bash
-pip install statscrutiny            # once released on PyPI
+pip install statscrutiny
 pip install git+https://github.com/nihatgaribli/statscrutiny   # development version
 ```
 
@@ -125,7 +129,9 @@ correctly, not how often they occur in real articles.
 
 ## Citing
 
-See `CITATION.cff`.
+Garibli N. statscrutiny: conservative consistency checks for reported statistics [software]. Zenodo; 2026.
+https://doi.org/10.5281/zenodo.24860282 (all versions; version 0.1.0: https://doi.org/10.5281/zenodo.24860283).
+See also `CITATION.cff`.
 
 ## Contributing
 
