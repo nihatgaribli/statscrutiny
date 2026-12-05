@@ -4,12 +4,12 @@
   "yes": 87
  },
  "verdicts": {
-  "cannot tell": 4,
-  "error": 15,
+  "cannot tell": 5,
+  "error": 14,
   "not an error": 68
  },
- "errors_found_total": 15,
- "articles_with_verified_error": 8,
+ "errors_found_total": 14,
+ "articles_with_verified_error": 7,
  "statscrutiny_0.2.0_inconsistent": {
   "flags": 20,
   "articles": 9,
@@ -100,23 +100,21 @@
  "random_consistent": {
   "n": 50,
   "verdicts": {
-   "cannot tell": 2,
-   "not an error": 47,
-   "error": 1
+   "cannot tell": 3,
+   "not an error": 47
   },
   "by_kind": {
    "test": {
     "not an error": 33
    },
    "ci": {
-    "cannot tell": 2,
-    "not an error": 14,
-    "error": 1
+    "cannot tell": 3,
+    "not an error": 14
    }
   },
   "error_rate_ci95": [
-   0.0035,
-   0.105
+   0.0,
+   0.0713
   ],
   "population_consistent_results": 281
  },

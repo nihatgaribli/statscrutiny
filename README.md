@@ -163,7 +163,7 @@ Validation (scripts in `scripts/`, data in `data/validation/`), statcheck 1.6.1 
   | statscrutiny with sphericity / post hoc readings and "p < 0" rule (exploratory) | 15 | 14 | 0 | 1 |
   | statcheck 1.6.1 | 35 | 12 | 21 | 2 |
   | statcheck 1.6.1, `pZeroError = FALSE` | 23 | 12 | 9 | 2 |
-  | random consistent results (statscrutiny; 50 of 266) | 50 | 1 | 47 | 2 |
+  | random consistent results (statscrutiny; 50 of 266) | 50 | 0 | 47 | 3 |
 
   44 articles had results readable by either tool (43 statscrutiny, 24 statcheck). Counts are result occurrences;
   12 of statcheck's 21 false alarms are "p = 0.000", which it counts as an error by default. The readings were added
