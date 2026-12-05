@@ -72,7 +72,8 @@
 <header>
   <div class="wrap">
     <h1>statscrutiny <span>· check reported statistics in your browser</span></h1>
-    <p class="lead">Paste the text of a results section. p-values are recomputed from test statistics (t, F, r, χ², z) and
+    <p class="lead">Paste the full text of a manuscript, including its methods (corrections such as Greenhouse–Geisser
+      are read from anywhere in the text). p-values are recomputed from test statistics (t, F, r, χ², z) and
       estimates are checked against their confidence intervals. A result is flagged only if it is inconsistent under every
       rounding convention and reasonable reading. <strong>Your text never leaves this computer</strong>: the checks run here,
       in your browser.</p>
@@ -84,11 +85,11 @@
     <section class="card" aria-labelledby="in-h">
       <h2 id="in-h">Text to check</h2>
       <label for="text" class="sr-only">Text to check</label>
-      <textarea id="text" spellcheck="false" placeholder="Paste text here, e.g.  The interaction was significant, F(2, 116) = 3.41, p = .036. Remission was more likely with treatment (OR 1.85, 95% CI 1.12-3.05, P = .016)."></textarea>
+      <textarea id="text" spellcheck="false" placeholder="Paste the manuscript text here, e.g.  The interaction was significant, F(2, 116) = 3.41, p = .036. Remission was more likely with treatment (OR 1.85, 95% CI 1.12-3.05, P = .016)."></textarea>
       <div class="options" role="group" aria-label="Options">
         <label title="Accept round-to-nearest only (no truncation), closer to statcheck"><input type="checkbox" id="strict"> Strict rounding</label>
         <label title="Treat every t, z and r test as two-tailed"><input type="checkbox" id="twotailed"> All tests two-tailed</label>
-        <label title="Each confidence interval and its P value come from the same Wald-type test: disagreements become flags and P is recomputed from the interval"><input type="checkbox" id="samtest"> CI and P from the same test</label>
+        <label title="Tick only if you know that every interval and its P value come from the same Wald-type test (for example, a regression coefficient with a normal-approximation interval and P). Disagreements then become flags, and P is also recomputed from each interval with the normal distribution. The setting applies to all intervals in the text."><input type="checkbox" id="samtest"> CI and P from the same Wald test</label>
       </div>
       <div class="buttons">
         <button class="primary" id="check" disabled>Check</button>
@@ -197,7 +198,7 @@ function render() {
     ? ORDER.filter(s => counts[s]).map(s => `<span class="chip s-${s}">${counts[s]} ${s}</span>`).join("")
     : "";
   if (!last.results.length) {
-    $("tablewrap").innerHTML = '<p class="empty">No recognised results. statscrutiny reads APA-style test results such as "t(28) = 2.20, p = .036" and named estimates with confidence intervals such as "OR 1.85, 95% CI 1.12-3.05, P = .016".</p>';
+    $("tablewrap").innerHTML = '<p class="empty">No recognised results. statscrutiny reads APA-style test results such as "t(28) = 2.20, p = .036" and named estimates with confidence intervals such as "OR 1.85, 95% CI 1.12-3.05, P = .016". Results reported only in tables are not read: check the tables by hand.</p>';
   } else if (!rows.length) {
     $("tablewrap").innerHTML = '<p class="empty">No inconsistent results.</p>';
   } else {

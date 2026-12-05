@@ -53,6 +53,58 @@ def precision(rows: list[dict], flagged) -> dict:
             "precision_all": round(v["error"] / len(fl), 4) if fl else None}
 
 
+def article_view(rows: list[dict], flagged) -> dict:
+    """Article-level view: flagged articles, those with a verified error, those whose flags were all non-errors."""
+    arts: dict[str, Counter] = {}
+    for r in rows:
+        if flagged(r):
+            arts.setdefault(r["pmcid"], Counter())[r["verdict"]] += 1
+    return {"flagged_articles": len(arts),
+            "with_verified_error": sum(1 for c in arts.values() if c["error"]),
+            "only_false_alarms": sum(1 for c in arts.values() if not c["error"] and not c["cannot tell"]),
+            "unique_flags": len({(r["pmcid"], r["result"]) for r in rows if flagged(r)})}
+
+
+def extra_metrics(rows: list[dict]) -> dict:
+    """Coverage, sampling frame, matched views and the statcheck pZeroError = FALSE sensitivity analysis."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pilot_check", ROOT / "scripts" / "pilot_check.py")
+    pc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pc)
+    with open(PILOT / "sample.csv", encoding="utf-8") as f:
+        sample = list(csv.DictReader(f))
+    with open(PILOT / "private" / "results.csv", encoding="utf-8") as f:
+        results = list(csv.DictReader(f))
+
+    def sc_rows(name):
+        with open(PILOT / "private" / name, encoding="utf-8") as f:
+            return [r | {"pmcid": sample[int(r["source"]) - 1]["pmcid"]} for r in csv.DictReader(f)]
+
+    sc_default, sc_nozero = sc_rows("statcheck_raw.csv"), sc_rows("statcheck_raw_nozero.csv")
+    ours = {r["pmcid"] for r in results if r["statscrutiny"] != "not_extracted"}
+    theirs = {r["pmcid"] for r in sc_default}
+    selected = {(r["pmcid"], r["result"]) for r in rows if r["selected_because"] != "random consistent"}
+    eligible = [r for r in results if r["statscrutiny"] == "consistent" and (r["pmcid"], r["result"]) not in selected]
+    nozero_flags = {(r["pmcid"], pc.key(r["raw"])) for r in sc_nozero if r["error"] == "TRUE"}
+    pre = lambda r: r["statscrutiny_prespecified"] == "inconsistent"  # noqa: E731
+    return {
+        "coverage_articles": {"statscrutiny": len(ours), "statcheck": len(theirs), "both": len(ours & theirs),
+                              "either": len(ours | theirs)},
+        "random_sample_frame": {"eligible_consistent_results": len(eligible),
+                                "all_consistent_results": sum(r["statscrutiny"] == "consistent" for r in results)},
+        "statscrutiny_0.2.0_test_results_only": precision(rows, lambda r: pre(r) and r["kind"] == "test"),
+        "statscrutiny_0.2.0_ci_results_only": precision(rows, lambda r: pre(r) and r["kind"] == "ci"),
+        "statscrutiny_0.2.0_test_flags_also_flagged_by_statcheck": sum(
+            1 for r in rows if pre(r) and r["kind"] == "test" and r["statcheck"] == "error"),
+        "article_level": {"statscrutiny_0.2.0": article_view(rows, pre),
+                          "statscrutiny_current": article_view(rows, lambda r: r["statscrutiny_current"] == "inconsistent"),
+                          "statcheck": article_view(rows, lambda r: r["statcheck"] == "error")},
+        "statcheck_pZeroError_FALSE": precision(
+            rows, lambda r: r["statcheck"] == "error" and (r["pmcid"], pc.key(r["result"])) in nozero_flags),
+        "note": "Counts are result occurrences unless stated; Wilson intervals assume independent results.",
+    }
+
+
 def main() -> None:
     ws = load_workbook(PILOT / "private" / "verification.xlsx")["verification"]
     hdr = [c.value for c in ws[1]]
@@ -103,6 +155,7 @@ def main() -> None:
                               "population_consistent_results": sum(r["statscrutiny"] == "consistent"
                                                                    for r in all_results)},
     }
+    summary.update(extra_metrics(rows))
     (PILOT / "verification_summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8",
                                                      newline="\n")
     print(json.dumps(summary, indent=1))

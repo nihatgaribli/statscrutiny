@@ -119,5 +119,80 @@
    0.105
   ],
   "population_consistent_results": 281
- }
+ },
+ "coverage_articles": {
+  "statscrutiny": 43,
+  "statcheck": 24,
+  "both": 23,
+  "either": 44
+ },
+ "random_sample_frame": {
+  "eligible_consistent_results": 266,
+  "all_consistent_results": 281
+ },
+ "statscrutiny_0.2.0_test_results_only": {
+  "flags": 18,
+  "articles": 8,
+  "verdicts": {
+   "cannot tell": 2,
+   "error": 11,
+   "not an error": 5
+  },
+  "precision_decided": 0.6875,
+  "precision_decided_ci95": [
+   0.444,
+   0.8584
+  ],
+  "precision_all": 0.6111
+ },
+ "statscrutiny_0.2.0_ci_results_only": {
+  "flags": 2,
+  "articles": 1,
+  "verdicts": {
+   "error": 2
+  },
+  "precision_decided": 1.0,
+  "precision_decided_ci95": [
+   0.3424,
+   1.0
+  ],
+  "precision_all": 1.0
+ },
+ "statscrutiny_0.2.0_test_flags_also_flagged_by_statcheck": 18,
+ "article_level": {
+  "statscrutiny_0.2.0": {
+   "flagged_articles": 9,
+   "with_verified_error": 6,
+   "only_false_alarms": 1,
+   "unique_flags": 19
+  },
+  "statscrutiny_current": {
+   "flagged_articles": 8,
+   "with_verified_error": 7,
+   "only_false_alarms": 0,
+   "unique_flags": 14
+  },
+  "statcheck": {
+   "flagged_articles": 10,
+   "with_verified_error": 6,
+   "only_false_alarms": 2,
+   "unique_flags": 34
+  }
+ },
+ "statcheck_pZeroError_FALSE": {
+  "flags": 23,
+  "articles": 10,
+  "verdicts": {
+   "cannot tell": 2,
+   "error": 12,
+   "not an error": 9
+  },
+  "precision_decided": 0.5714,
+  "precision_decided_ci95": [
+   0.3655,
+   0.7553
+  ],
+  "precision_all": 0.5217
+ },
+ "note": "Counts are result occurrences unless stated; Wilson intervals assume independent results."
 }

@@ -160,11 +160,14 @@ Validation (scripts in `scripts/`, data in `data/validation/`), statcheck 1.6.1 
   | Tool and rules | Flags | Verified errors | Not errors | Cannot tell |
   | --- | --- | --- | --- | --- |
   | statscrutiny 0.2.0 (pre-specified) | 20 | 13 | 5 | 2 |
-  | statscrutiny with sphericity / post hoc readings and "p < 0" rule | 15 | 14 | 0 | 1 |
+  | statscrutiny with sphericity / post hoc readings and "p < 0" rule (exploratory) | 15 | 14 | 0 | 1 |
   | statcheck 1.6.1 | 35 | 12 | 21 | 2 |
-  | random consistent results (statscrutiny) | 50 | 1 | 47 | 2 |
+  | statcheck 1.6.1, `pZeroError = FALSE` | 23 | 12 | 9 | 2 |
+  | random consistent results (statscrutiny; 50 of 266) | 50 | 1 | 47 | 2 |
 
-  The readings were added after the pilot, from its false alarms, so their row is optimistic. Article-level results
+  44 articles had results readable by either tool (43 statscrutiny, 24 statcheck). Counts are result occurrences;
+  12 of statcheck's 21 false alarms are "p = 0.000", which it counts as an error by default. The readings were added
+  after the pilot, from its false alarms, so their row is exploratory. Verification was not blinded. Article-level results
   are kept private (`data/pilot/private/`, not in this repository): flags should not be published before authors
   are contacted. Aggregates: `data/pilot/summary.json`, `data/pilot/verification_summary.json`.
 

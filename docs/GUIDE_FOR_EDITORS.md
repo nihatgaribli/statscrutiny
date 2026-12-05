@@ -33,7 +33,9 @@ from the command line.
 * **PDF file**: open it, select all text (Ctrl+A / Cmd+A), copy, paste into Notepad (Windows) or TextEdit
   (macOS, Format → Make Plain Text) and save as `.txt`.
 
-Tables are not read. Results that appear only in tables are not checked (see section 6).
+Give it the whole manuscript, including the methods: corrections stated there (for example Greenhouse–Geisser)
+are taken into account. Tables are not read. Results that appear only in tables are not checked (see section 6);
+if no result is recognised, check the tables by hand.
 
 ## 3. Check the manuscript
 
@@ -68,7 +70,9 @@ non-significant one or the reverse.
 
 ## 5. Asking the authors
 
-A flag is a reason to ask, not evidence of misconduct. Suggested wording:
+A flag is a reason to ask, not evidence of misconduct. First check the flagged result against the manuscript
+(including its methods). An `unresolved` result needs a query only if the number matters for the conclusions.
+Suggested wording for an `inconsistent` result:
 
 > The P value reported for [paste the result] cannot be reproduced from the reported statistic under any
 > rounding convention. Please check the value or the analysis, and correct it if necessary.
@@ -94,8 +98,11 @@ to be entered by hand; see the README for the Python functions.
 ## 7. Options for confidence intervals
 
 By default, a confidence interval that excludes the null while P ≥ .05 (or the reverse) is `unresolved`, because
-the interval and the P value may come from different methods. If you know that they come from the same test
-(for example both from one regression model), add `--ci-same-test`; such disagreements are then flagged.
+the interval and the P value may come from different methods. Add `--ci-same-test` only if you know that every
+interval in the text and its P value come from the same Wald-type test (for example, a regression coefficient with a
+normal-approximation interval and its Wald P); a model can still report a likelihood-ratio P next to a Wald
+interval. Such disagreements are then flagged. `--ci-distribution z` also recomputes P from each interval with the
+normal distribution.
 
 ## Help
 
