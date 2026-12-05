@@ -53,10 +53,11 @@ lenient-consistent.
 
 from __future__ import annotations
 
+import itertools
 import math
 from fractions import Fraction
 
-from scipy import stats
+from scipy import optimize, stats
 
 from .result import CheckResult, Status, unassessable
 from .rounding import Interval, parse_printed, printed_interval
@@ -73,8 +74,11 @@ _COMP = {"=": "=", "==": "=", "<": "<", ">": ">", "<=": "<=", "≤": "<=", ">=":
          "ns": "ns", "n.s.": "ns"}
 
 
-def _df_values(df: str | int | None, assume_rounded: bool, truncation: bool = True) -> list[float] | None:
-    """Grid of df values compatible with the printed df."""
+NUMERIC_TOL = 1e-7   # p-value gaps this small are not treated as evidence of inconsistency
+
+
+def _df_box(df: str | int | None, assume_rounded: bool, truncation: bool = True) -> tuple[float, float] | None:
+    """Interval (lo, hi) of df values compatible with the printed df (lo == hi for an exact integer)."""
     if df is None:
         return None
     s = str(df).strip()
@@ -82,13 +86,46 @@ def _df_values(df: str | int | None, assume_rounded: bool, truncation: bool = Tr
     if p.value <= 0:
         raise ValueError("df must be positive")
     if p.decimals == 0 and not assume_rounded:
-        return [float(p.value)]
+        return float(p.value), float(p.value)
     if p.decimals:
         iv = printed_interval(s, truncation)
     else:
         iv = Interval(p.value - Fraction(1, 2), p.value + Fraction(1, 2))
-    lo, hi = max(float(iv.lo), 1e-6), float(iv.hi)
-    return [lo + (hi - lo) * k / 6 for k in range(7)]
+    return max(float(iv.lo), 1e-6), float(iv.hi)
+
+
+def _box_extremes(f, box: list[tuple[float, float]]) -> tuple[float, float]:
+    """Minimum and maximum of a smooth f over a box: a grid, then bounded local refinement from the best points.
+
+    A coarse grid alone can miss an interior extremum (and so declare a compatible p incompatible); the
+    refinement finds it to numerical precision, and NUMERIC_TOL covers what remains.
+    """
+    var = [i for i, (a, b) in enumerate(box) if b > a]
+    if not var:
+        v = f(*[a for a, _ in box])
+        return v, v
+    n = 17 if len(var) == 1 else 9
+    grids = [[a + (b - a) * k / (n - 1) for k in range(n)] if b > a else [a] for a, b in box]
+    points = list(itertools.product(*grids))
+    values = [f(*pt) for pt in points]
+    lo_v, hi_v = min(values), max(values)
+    ranked = sorted(range(len(points)), key=values.__getitem__)
+    bounds = [box[i] for i in var]
+
+    def full(xs, base):
+        out = list(base)
+        for j, i in enumerate(var):
+            out[i] = float(xs[j])
+        return out
+
+    for sign, starts in ((1.0, ranked[:3]), (-1.0, ranked[-3:])):
+        for k in starts:
+            base = points[k]
+            res = optimize.minimize(lambda xs: sign * f(*full(xs, base)), [base[i] for i in var],
+                                    method="L-BFGS-B", bounds=bounds)
+            v = f(*full(res.x, base))
+            lo_v, hi_v = min(lo_v, v), max(hi_v, v)
+    return lo_v, hi_v
 
 
 def _p_upper(test: str, x: float, df1: float | None, df2: float | None) -> float:
@@ -128,20 +165,25 @@ def recompute_range(test: str, stat: str, df1=None, df2=None, n=None,
         hi = min(hi, 1.0)
         if lo >= 1.0:
             raise ValueError("|r| >= 1")
-    d1 = _df_values(df1, df_rounded, truncation) if test != "z" else [None]
-    d2 = _df_values(df2, df_rounded, truncation) if test == "F" else [None]
-    if test in ("t", "r", "F", "chi2") and d1 is None:
+    if test == "z":
+        ps = [_p_upper("z", x, None, None) for x in (lo, hi)]
+        return min(ps), max(ps)
+    b1 = _df_box(df1, df_rounded, truncation)
+    b2 = _df_box(df2, df_rounded, truncation) if test == "F" else (0.0, 0.0)
+    if b1 is None:
         raise ValueError("df missing")
-    if test == "F" and d2 is None:
+    if b2 is None:
         raise ValueError("df2 missing")
 
-    ps = []
-    for a in d1:
-        for b in d2:
-            for x in (lo, hi):
-                xx = _r_to_t(x, a) if test == "r" else x
-                ps.append(_p_upper("t" if test == "r" else test, xx, a, b))
-    return min(ps), max(ps)
+    out_lo, out_hi = math.inf, -math.inf
+    for x in (lo, hi):                       # p is monotone in the statistic, so its extremes are at the bounds
+        if test == "r":
+            f = lambda a, b, x=x: _p_upper("t", _r_to_t(x, a), a, None)  # noqa: E731
+        else:
+            f = lambda a, b, x=x: _p_upper(test, x, a, b)  # noqa: E731
+        e_lo, e_hi = _box_extremes(f, [b1, b2])
+        out_lo, out_hi = min(out_lo, e_lo), max(out_hi, e_hi)
+    return out_lo, out_hi
 
 
 def _reported_set(p: str, comparator: str, alpha: float, truncation: bool = True) -> Interval:
@@ -164,6 +206,11 @@ def _overlaps(lo: float, hi: float, s: Interval) -> bool:
     return lo <= float(s.hi) and float(s.lo) <= hi
 
 
+def _gap(lo: float, hi: float, s: Interval) -> float:
+    """Distance between [lo, hi] and the reported set (0 if they overlap)."""
+    return max(0.0, lo - float(s.hi), float(s.lo) - hi)
+
+
 def _p_form(comp: str) -> str:
     return {"=": "exact", "ns": "ns"}.get(comp, "inequality")
 
@@ -178,12 +225,11 @@ def _sphericity_range(stat: str, df1, df2, truncation: bool) -> tuple[float, flo
         return None
     iv = printed_interval(stat, truncation)
     lo, hi = max(float(iv.lo), 0.0), max(float(iv.hi), 0.0)
-    ps = []
-    for k in range(41):
-        eps = 1 / d1 + (1 - 1 / d1) * k / 40
-        for x in (lo, hi):
-            ps.append(float(stats.f.sf(x, d1 * eps, d2 * eps)))
-    return min(ps), max(ps)
+    out_lo, out_hi = math.inf, -math.inf
+    for x in (lo, hi):
+        e_lo, e_hi = _box_extremes(lambda e, x=x: float(stats.f.sf(x, d1 * e, d2 * e)), [(1 / d1, 1.0)])
+        out_lo, out_hi = min(out_lo, e_lo), max(out_hi, e_hi)
+    return out_lo, out_hi
 
 
 def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool,
@@ -227,7 +273,7 @@ def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool,
 
     if sphericity and test == "F":
         rng = _sphericity_range(stat, df1, df2, truncation)
-        if rng is not None and _overlaps(rng[0], rng[1], reported):
+        if rng is not None and _gap(rng[0], rng[1], reported) <= NUMERIC_TOL:
             return CheckResult(CHECK, Status.UNRESOLVED,
                                "inconsistent with the printed df; consistent with a sphericity-corrected p "
                                "(e.g. Greenhouse-Geisser), which the document mentions",
@@ -237,6 +283,10 @@ def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool,
         return CheckResult(CHECK, Status.UNRESOLVED,
                            "reported p is larger than the recomputed p; consistent with a multiplicity-adjusted "
                            "p (post hoc or pairwise comparison)", details)
+
+    if min(_gap(lo, hi, reported) for lo, hi in ranges.values()) <= NUMERIC_TOL:
+        return CheckResult(CHECK, Status.UNRESOLVED,
+                           "recomputed p differs from the reported p only within numerical precision", details)
 
     # "p < .05" and a truncated "p = .04" (set [.035, .05]) both claim significance.
     reported_sig = float(reported.hi) <= alpha

@@ -4,6 +4,18 @@ All notable changes are listed here. Versions follow semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+- p-value ranges over interval-valued df (fractional or rounded df) and over the sphericity epsilon were taken
+  from a coarse grid, which could miss an interior extremum and flag a compatible result (e.g. F(1.0, 4) =
+  3.687921, p = .127215). The grid is now refined by bounded local optimisation, and a remaining gap of at most
+  1e-7 gives `unresolved`, not `inconsistent`. Found in a pre-submission review.
+- The sphericity cue now requires a correction (Greenhouse-Geisser, Huynh-Feldt, "corrected for sphericity");
+  "sphericity was satisfied" no longer triggers it.
+
+### Added
+- `scripts/statcheck_compare_nozero.R` (statcheck with `pZeroError = FALSE`) and `scripts/pilot_blind_sheet.py`
+  (blinded re-adjudication sheet for the pilot).
+
 ### Added
 - Browser version (https://nihatgaribli.github.io/statscrutiny/): `web/index.html` runs statscrutiny with Pyodide; text never leaves the browser.
   Deployed by `.github/workflows/pages.yml`.

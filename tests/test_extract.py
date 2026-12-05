@@ -132,3 +132,15 @@ def test_context_readings_in_check_text():
     assert statuses == [Status.UNRESOLVED, Status.UNRESOLVED]
     off = [r.status for _, r in check_text(text, context_readings=False)]
     assert off == [Status.INCONSISTENT, Status.INCONSISTENT]
+
+
+@pytest.mark.parametrize("sentence,expected", [
+    ("Greenhouse-Geisser corrections were applied.", Status.UNRESOLVED),
+    ("Huynh-Feldt corrected values are reported.", Status.UNRESOLVED),
+    ("Degrees of freedom were corrected for violations of sphericity.", Status.UNRESOLVED),
+    ("Sphericity was satisfied.", Status.INCONSISTENT),
+    ("Mauchly's test showed that sphericity was not violated.", Status.INCONSISTENT),
+])
+def test_sphericity_cue_requires_a_correction(sentence, expected):
+    text = sentence + " There was a main effect, F(2, 108) = 4.70, p = .018."
+    assert check_text(text)[0][1].status is expected

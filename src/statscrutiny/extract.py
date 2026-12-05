@@ -72,7 +72,9 @@ _CI_PATTERN = re.compile(
     rf"(?:\s*[,;)]?\s*[pP]\s*(?P<comp><=|>=|=|<|>|\u2264|\u2265)\s*(?P<p>\d*\.\d+|[01](?![\d.])))?")
 _ONE = re.compile(r"one[- ]?(?:tailed|sided)|directional", re.I)
 _TWO = re.compile(r"two[- ]?(?:tailed|sided)", re.I)
-_SPHERICITY = re.compile(r"greenhouse|huynh|sphericity", re.I)
+# a sphericity *correction* (not merely the word: "sphericity was satisfied" applies no correction)
+_SPHERICITY = re.compile(r"greenhouse|huynh|sphericity[- ]correct|epsilon[- ]correct"
+                         r"|correct\w*\s+(?:for\s+)?(?:(?:the|a|any|violations?|of|non-?)\s*)*sphericity", re.I)
 _POSTHOC = re.compile(r"post[- ]?hoc|pairwise", re.I)
 _ADJ = re.compile(r"bonferroni|holm|corrected|adjusted|\bfdr\b|false discovery|tukey|[sš]id[aá]k|scheff", re.I)
 
@@ -199,7 +201,8 @@ def check_text(text: str, alpha: float = 0.05, mode: str = "lenient", tails: str
             Wald-type test (otherwise a CI/p disagreement is UNRESOLVED).
         ci_distribution: 'z' to also recompute p from each CI (needs ci_same_test).
         context_readings: use readings suggested by the text: if the document
-            mentions a sphericity correction (Greenhouse-Geisser, Huynh-Feldt), F
+            mentions a sphericity correction (Greenhouse-Geisser, Huynh-Feldt,
+            "corrected for sphericity"; not "sphericity was satisfied"), F
             tests may carry corrected p-values; in sentences with "post hoc" or
             "pairwise", p-values may be adjusted. Such fits are UNRESOLVED.
 

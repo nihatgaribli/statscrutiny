@@ -245,3 +245,20 @@ def test_p_below_zero_is_inconsistent():
     for p in ("0", "0.000", ".000"):
         r = check_pvalue("F", "15.150", p, comparator="<", df1="1", df2="62")
         assert r.status is I and "below 0" in r.reason
+
+
+# --- numerical enclosure (counterexamples from the round-3 review) --------------------
+def test_fractional_df_interior_extremum_is_found():
+    # true F = 3.68792096861461 with df (0.9875, 4) gives p = .12721495...; printed F(1.0, 4) = 3.687921,
+    # p = .127215 must not be flagged (a 7-point df grid missed the interior maximum)
+    assert check_pvalue("F", "3.687921", ".127215", df1="1.0", df2="4").status is C
+
+
+def test_sphericity_epsilon_between_grid_points():
+    # F(3, 6) = 1.311633947 with Greenhouse-Geisser epsilon 0.3416666667 gives p = .37066838
+    r = check_pvalue("F", "1.311633947", ".37066838", df1="3", df2="6", sphericity=True)
+    assert r.status is U
+
+
+def test_numerical_tolerance_does_not_hide_real_errors():
+    assert check_pvalue("F", "3.687921", ".1300", df1="1.0", df2="4").status is I
