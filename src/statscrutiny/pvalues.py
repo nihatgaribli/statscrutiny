@@ -191,6 +191,9 @@ def _evaluate(test, stat, p, comp, df1, df2, n, tails, alpha, truncation: bool,
     """Core check under one rounding regime (truncation allowed or not)."""
     mode = "lenient" if truncation else "strict"
     try:
+        if comp == "<" and p is not None and parse_printed(p).value == 0:
+            return CheckResult(CHECK, Status.INCONSISTENT, "a p-value cannot be below 0 (reported p < 0)",
+                               {"mode": mode, "comparator": comp, "p_form": "inequality", "crosses_alpha": False})
         reported = _reported_set(p, comp, alpha, truncation) if comp == "ns" or p is not None else None
         if reported is None:
             return unassessable(CHECK, "no p-value reported", mode=mode)

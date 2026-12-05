@@ -10,12 +10,19 @@ article mentions a sphericity correction; adjusted p-values in post hoc or pairw
 reported (columns statscrutiny_prespecified and statscrutiny).
 
 Outputs
-  data/pilot/results.csv                 one row per result found by either tool (public; quotes are short)
+  data/pilot/private/results.csv         one row per result found by either tool (local only)
   data/pilot/summary.json                counts by stratum and status (public)
   data/pilot/private/verification.csv    rows to verify by hand (local only): every inconsistent and unresolved
                                          result, every statcheck flag that statscrutiny does not raise, and a
                                          random sample of 50 consistent results (seed 20261208), with context
                                          and an empty verdict column
+
+data/pilot/private/results.csv is the output at the time of verification (2026-12-05, statscrutiny
+0.2.0 rules and the context readings); later rule changes are evaluated in pilot_analyze.py without
+overwriting it.
+
+Result-level files name individual articles next to their flags, so they stay local: flags are not
+published before the authors have been contacted. Only data/pilot/summary.json (counts) is public.
 
 Usage: python scripts/pilot_check.py   (needs R and the statcheck package for the comparison)
 """
@@ -117,7 +124,7 @@ def main() -> None:
                                       if i >= 0 else "", "details": ""})
 
     fields = list(rows[0])
-    with open(OUT / "results.csv", "w", newline="", encoding="utf-8") as f:
+    with open(PRIVATE / "results.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)

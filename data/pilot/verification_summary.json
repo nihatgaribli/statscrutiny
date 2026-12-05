@@ -1,0 +1,123 @@
+{
+ "verified_rows": 87,
+ "extraction_correct": {
+  "yes": 87
+ },
+ "verdicts": {
+  "cannot tell": 4,
+  "error": 15,
+  "not an error": 68
+ },
+ "errors_found_total": 15,
+ "articles_with_verified_error": 8,
+ "statscrutiny_0.2.0_inconsistent": {
+  "flags": 20,
+  "articles": 9,
+  "verdicts": {
+   "cannot tell": 2,
+   "error": 13,
+   "not an error": 5
+  },
+  "precision_decided": 0.7222,
+  "precision_decided_ci95": [
+   0.4913,
+   0.875
+  ],
+  "precision_all": 0.65
+ },
+ "statscrutiny_context_inconsistent": {
+  "flags": 14,
+  "articles": 7,
+  "verdicts": {
+   "error": 13,
+   "cannot tell": 1
+  },
+  "precision_decided": 1.0,
+  "precision_decided_ci95": [
+   0.7719,
+   1.0
+  ],
+  "precision_all": 0.9286
+ },
+ "statscrutiny_context_unresolved": {
+  "flags": 6,
+  "articles": 2,
+  "verdicts": {
+   "cannot tell": 1,
+   "not an error": 5
+  },
+  "precision_decided": 0.0,
+  "precision_decided_ci95": [
+   0.0,
+   0.4345
+  ],
+  "precision_all": 0.0
+ },
+ "current_version": "0.2.0",
+ "statscrutiny_current_inconsistent": {
+  "flags": 15,
+  "articles": 8,
+  "verdicts": {
+   "error": 14,
+   "cannot tell": 1
+  },
+  "precision_decided": 1.0,
+  "precision_decided_ci95": [
+   0.7847,
+   1.0
+  ],
+  "precision_all": 0.9333
+ },
+ "statcheck_error": {
+  "flags": 35,
+  "articles": 10,
+  "verdicts": {
+   "cannot tell": 2,
+   "error": 12,
+   "not an error": 21
+  },
+  "precision_decided": 0.3636,
+  "precision_decided_ci95": [
+   0.2219,
+   0.5338
+  ],
+  "precision_all": 0.3429
+ },
+ "statcheck_error_not_flagged_by_statscrutiny": {
+  "flags": 17,
+  "articles": 3,
+  "verdicts": {
+   "not an error": 16,
+   "error": 1
+  },
+  "precision_decided": 0.0588,
+  "precision_decided_ci95": [
+   0.0105,
+   0.2698
+  ],
+  "precision_all": 0.0588
+ },
+ "random_consistent": {
+  "n": 50,
+  "verdicts": {
+   "cannot tell": 2,
+   "not an error": 47,
+   "error": 1
+  },
+  "by_kind": {
+   "test": {
+    "not an error": 33
+   },
+   "ci": {
+    "cannot tell": 2,
+    "not an error": 14,
+    "error": 1
+   }
+  },
+  "error_rate_ci95": [
+   0.0035,
+   0.105
+  ],
+  "population_consistent_results": 281
+ }
+}

@@ -165,7 +165,6 @@ def test_unresolved_when_only_rounded_df_fits():
     (dict(test="H", stat="2.2", p=".04", df1="2"), "unsupported"),
     (dict(test="r", stat="1.20", p=".04", n="30"), "r"),
     (dict(test="t", stat="2.2", p=".04", df1="28", comparator="~"), "comparator"),
-    (dict(test="t", stat="2.2", p="0", df1="28", comparator="<"), "p < 0"),
 ])
 def test_unassessable(kwargs, why):
     assert check_pvalue(**kwargs).status is A, why
@@ -239,3 +238,10 @@ def test_posthoc_larger_p_is_unresolved_smaller_p_is_not():
     assert check_pvalue("t", "2.93", ".01", df1="1491", tails="two", possibly_adjusted=True).status is U
     # an adjusted p is never smaller than the raw p
     assert check_pvalue("t", "1.50", ".01", df1="100", tails="two", possibly_adjusted=True).status is I
+
+
+def test_p_below_zero_is_inconsistent():
+    # "p < 0.000" (seen in the pilot): no p-value can be below 0
+    for p in ("0", "0.000", ".000"):
+        r = check_pvalue("F", "15.150", p, comparator="<", df1="1", df2="62")
+        assert r.status is I and "below 0" in r.reason

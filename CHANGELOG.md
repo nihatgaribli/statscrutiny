@@ -12,7 +12,12 @@ All notable changes are listed here. Versions follow semantic versioning.
   possibly_adjusted=)`. Both were found as false alarms (of statcheck and statscrutiny 0.2.0) in a pilot.
 - Pilot on real articles: `scripts/pilot_sample.py` (200 open-access 2024 articles from Europe PMC, seeded),
   `scripts/pilot_check.py` (statscrutiny 0.2.0 rules, current rules and statcheck on the same text),
-  `scripts/pilot_sheet.py` (verification sheet). Article text stays local (`data/pilot/private/`).
+  `scripts/pilot_sheet.py` (verification sheet), `scripts/pilot_analyze.py` (verified results and
+  precision). Article text stays local (`data/pilot/private/`).
+
+### Changed
+- A reported "p < 0" (e.g. "p < 0.000") is now inconsistent (no p-value can be below 0); it was unassessable.
+  Found in the pilot.
 
 ## [0.2.0] - 2026-12-05
 
