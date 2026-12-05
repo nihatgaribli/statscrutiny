@@ -4,6 +4,12 @@ This guide is for people who have never used Python. It takes about 10 minutes t
 minute per manuscript afterwards. Everything runs on your own computer: the manuscript is not sent anywhere,
 so confidential submissions stay confidential.
 
+## 0. Quickest: the browser version (no installation)
+
+Open <https://nihatgaribli.github.io/statscrutiny/>, paste the text, press **Check**. Python and statscrutiny run inside your browser (the first load
+takes about 20 seconds); the text you paste is not sent anywhere. The rest of this guide is for checking files
+from the command line.
+
 ## 1. Install (once)
 
 1. Install Python 3.11 or newer from <https://www.python.org/downloads/>.

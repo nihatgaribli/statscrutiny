@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5fae'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3Ep%3C/text%3E%3C/svg%3E">
+<title>statscrutiny: check reported statistics in your browser</title>
+<meta name="description" content="Paste the results section of a manuscript and check p-values against test statistics and estimates against confidence intervals. Runs entirely in your browser.">
+<style>
+  :root {
+    --ink: #1c2330; --muted: #5b6575; --line: #d9dee6; --bg: #f6f7f9; --card: #ffffff; --accent: #1f5fae;
+    --bad: #b42318; --bad-bg: #fdecea; --warn: #8a5a00; --warn-bg: #fff4d6;
+    --ok: #1d6b3a; --ok-bg: #e6f4ea; --na: #4b5563; --na-bg: #eceef1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { padding-top: 18px; padding-bottom: 14px; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; }
+  h1 span { font-weight: 400; color: var(--muted); }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  p { margin: 0 0 10px; }
+  .lead { color: var(--muted); margin: 0; }
+  main .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding-top: 20px; padding-bottom: 28px; }
+  @media (max-width: 900px) { main .wrap { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  textarea { width: 100%; min-height: 330px; padding: 12px; border: 1px solid var(--line); border-radius: 8px;
+             font: 14px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink); resize: vertical; }
+  textarea:focus, button:focus-visible, input:focus-visible { outline: 3px solid #9cc0ef; outline-offset: 1px; }
+  .options { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0; font-size: .93rem; }
+  .options label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  #status { margin-top: 12px; font-size: .92rem; color: var(--muted); min-height: 1.4em; }
+  #status.error { color: var(--bad); }
+  .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip, .badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  .s-inconsistent { color: var(--bad); background: var(--bad-bg); }
+  .s-unresolved { color: var(--warn); background: var(--warn-bg); }
+  .s-consistent { color: var(--ok); background: var(--ok-bg); }
+  .s-unassessable { color: var(--na); background: var(--na-bg); }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #f3f6fb; }
+  td.result { min-width: 15ch; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .85rem; }
+  td.reason { color: var(--muted); }
+  .flagmark { color: var(--bad); font-weight: 700; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  #highlighted { white-space: pre-wrap; font: 14px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; max-height: 420px; overflow: auto;
+                 border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-top: 14px; }
+  mark { border-radius: 4px; padding: 0 2px; color: inherit; }
+  mark.s-inconsistent { background: #f9c9c4; } mark.s-unresolved { background: #fde7a6; }
+  mark.s-consistent { background: #cdebd6; } mark.s-unassessable { background: #dfe3e8; }
+  mark.focus { outline: 3px solid var(--accent); }
+  .empty { color: var(--muted); font-style: italic; }
+  .legend { font-size: .88rem; color: var(--muted); margin-top: 14px; }
+  .legend dt { font-weight: 600; color: var(--ink); display: inline; }
+  .legend dd { display: inline; margin: 0; }
+  .legend div { margin-bottom: 4px; }
+  footer { border-top: 1px solid var(--line); background: var(--card); font-size: .88rem; color: var(--muted); }
+  footer .wrap { padding-top: 14px; padding-bottom: 18px; }
+  a { color: var(--accent); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>statscrutiny <span>· check reported statistics in your browser</span></h1>
+    <p class="lead">Paste the text of a results section. p-values are recomputed from test statistics (t, F, r, χ², z) and
+      estimates are checked against their confidence intervals. A result is flagged only if it is inconsistent under every
+      rounding convention and reasonable reading. <strong>Your text never leaves this computer</strong>: the checks run here,
+      in your browser.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h">Text to check</h2>
+      <label for="text" class="sr-only">Text to check</label>
+      <textarea id="text" spellcheck="false" placeholder="Paste text here, e.g.  The interaction was significant, F(2, 116) = 3.41, p = .036. Remission was more likely with treatment (OR 1.85, 95% CI 1.12-3.05, P = .016)."></textarea>
+      <div class="options" role="group" aria-label="Options">
+        <label title="Accept round-to-nearest only (no truncation), closer to statcheck"><input type="checkbox" id="strict"> Strict rounding</label>
+        <label title="Treat every t, z and r test as two-tailed"><input type="checkbox" id="twotailed"> All tests two-tailed</label>
+        <label title="Each confidence interval and its P value come from the same Wald-type test: disagreements become flags and P is recomputed from the interval"><input type="checkbox" id="samtest"> CI and P from the same test</label>
+      </div>
+      <div class="buttons">
+        <button class="primary" id="check" disabled>Check</button>
+        <button id="example">Load example</button>
+        <button id="clear">Clear</button>
+      </div>
+      <div id="status" role="status" aria-live="polite">Loading the checker (about 20 seconds the first time)…</div>
+      <dl class="legend">
+        <div><dt>Inconsistent</dt> <dd>— the numbers cannot all be right; ask the authors.</dd></div>
+        <div><dt>Unresolved</dt> <dd>— they disagree as printed but fit another reading (e.g. a Welch or Greenhouse–Geisser correction, an adjusted p).</dd></div>
+        <div><dt>Consistent</dt> <dd>— they agree (this does not prove they are correct).</dd></div>
+        <div><dt>Unassessable</dt> <dd>— the check does not apply (e.g. an adjusted p-value).</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="out-h">
+      <div class="toolbar">
+        <h2 id="out-h" style="margin:0">Results</h2>
+        <div class="buttons">
+          <label style="font-size:.9rem;display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="onlyflags"> Flags only</label>
+          <button id="csv" disabled>Download CSV</button>
+        </div>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div id="tablewrap"><p class="empty">No results yet.</p></div>
+      <div id="highlighted" hidden></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/nihatgaribli/statscrutiny">statscrutiny</a> <span id="version"></span> · open source (MIT) ·
+      <a href="https://github.com/nihatgaribli/statscrutiny/blob/main/docs/GUIDE_FOR_EDITORS.md">guide for editors</a> ·
+      <a href="https://doi.org/10.5281/zenodo.24860282">cite (DOI)</a> ·
+      <a href="https://github.com/nihatgaribli/statscrutiny/issues">report a problem</a></p>
+    <p>Only text is read: results in tables or written without a test statistic are not checked. A flag is a reason to ask the
+      authors, not evidence of misconduct. The page downloads Python (Pyodide) and statscrutiny from public servers; the text
+      you check is not sent anywhere.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script>
+"use strict";
+const EXAMPLE = "Participants in the intervention group improved more, t(58) = 2.31, p = .024. The group by time interaction was not significant, F(2, 116) = 3.41, p = .40. Depression scores correlated with sleep quality, r(118) = .26, p = .004. Bonferroni-corrected, the follow-up contrast remained significant, t(40) = 2.80, p = .03. Remission was more likely with treatment (OR 1.85, 95% CI 1.12-3.05, P = .016), and the hazard of relapse was lower (HR 0.72; 95% CI 0.55 to 0.94; P = .09). Sleep time also differed (mean difference 4.10, 95% CI 4.50 to 7.20).";
+
+const GLUE = `
+import json
+import statscrutiny
+
+def run(text, strict, twotailed, sametest):
+    pairs = statscrutiny.check_text(text, mode="strict" if strict else "lenient",
+                                    tails="two" if twotailed else None,
+                                    ci_same_test=sametest, ci_distribution="z" if sametest else None)
+    results, segments, pos = [], [], 0
+    for i, (found, res) in enumerate(pairs):
+        results.append({"i": i, "result": " ".join(found.text.split()), "status": res.status.value,
+                        "reason": res.reason, "crosses": res.details.get("crosses_alpha") is True})
+        if found.start >= pos:
+            segments.append({"text": text[pos:found.start], "i": None})
+            segments.append({"text": text[found.start:found.end], "i": i, "status": res.status.value})
+            pos = found.end
+    segments.append({"text": text[pos:], "i": None})
+    return json.dumps({"results": results, "segments": segments})
+`;
+
+const $ = id => document.getElementById(id);
+const ORDER = ["inconsistent", "unresolved", "consistent", "unassessable"];
+let runPy = null, last = null;
+
+function setStatus(msg, isError) {
+  $("status").textContent = msg;
+  $("status").classList.toggle("error", !!isError);
+}
+
+function esc(s) {
+  return s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+}
+
+async function init() {
+  try {
+    const py = await loadPyodide();
+    setStatus("Loading numerical libraries…");
+    await py.loadPackage(["micropip", "numpy", "scipy"]);
+    setStatus("Installing statscrutiny…");
+    const micropip = py.pyimport("micropip");
+    await micropip.install("statscrutiny");
+    py.runPython(GLUE);
+    runPy = py.globals.get("run");
+    $("version").textContent = py.runPython("statscrutiny.__version__");
+    $("check").disabled = false;
+    setStatus("Ready. Paste text and press Check.");
+  } catch (e) {
+    setStatus("The checker could not be loaded: " + e.message + ". Check your internet connection and reload the page.", true);
+  }
+}
+
+function render() {
+  if (!last) return;
+  const only = $("onlyflags").checked;
+  const rows = last.results.filter(r => !only || r.status === "inconsistent");
+  const counts = {};
+  last.results.forEach(r => { counts[r.status] = (counts[r.status] || 0) + 1; });
+  $("summary").innerHTML = last.results.length
+    ? ORDER.filter(s => counts[s]).map(s => `<span class="chip s-${s}">${counts[s]} ${s}</span>`).join("")
+    : "";
+  if (!last.results.length) {
+    $("tablewrap").innerHTML = '<p class="empty">No recognised results. statscrutiny reads APA-style test results such as "t(28) = 2.20, p = .036" and named estimates with confidence intervals such as "OR 1.85, 95% CI 1.12-3.05, P = .016".</p>';
+  } else if (!rows.length) {
+    $("tablewrap").innerHTML = '<p class="empty">No inconsistent results.</p>';
+  } else {
+    $("tablewrap").innerHTML = `<table><thead><tr><th scope="col">#</th><th scope="col">Result</th><th scope="col">Status</th><th scope="col">Reason</th></tr></thead><tbody>${
+      rows.map(r => `<tr data-i="${r.i}" tabindex="0"><td>${r.i + 1}</td><td class="result">${r.status === "inconsistent" ? '<span class="flagmark" aria-hidden="true">!! </span>' : ""}${esc(r.result)}</td><td><span class="badge s-${r.status}">${r.status}</span></td><td class="reason">${esc(r.reason)}</td></tr>`).join("")
+    }</tbody></table>`;
+  }
+  $("highlighted").hidden = !last.results.length;
+  $("highlighted").innerHTML = last.segments.map(s => s.i === null ? esc(s.text)
+    : `<mark id="m${s.i}" class="s-${s.status}" title="${s.status}">${esc(s.text)}</mark>`).join("");
+  $("csv").disabled = !last.results.length;
+}
+
+function focusMark(i) {
+  document.querySelectorAll("mark.focus").forEach(m => m.classList.remove("focus"));
+  const m = $("m" + i);
+  if (m) { m.classList.add("focus"); m.scrollIntoView({block: "center", behavior: "smooth"}); }
+}
+
+$("check").addEventListener("click", () => {
+  const text = $("text").value;
+  if (!text.trim()) { setStatus("Paste some text first."); return; }
+  try {
+    last = JSON.parse(runPy(text, $("strict").checked, $("twotailed").checked, $("samtest").checked));
+    render();
+    const flags = last.results.filter(r => r.status === "inconsistent").length;
+    setStatus(`${last.results.length} result(s) checked, ${flags} flagged.`);
+  } catch (e) {
+    setStatus("Error while checking: " + e.message, true);
+  }
+});
+$("example").addEventListener("click", () => { $("text").value = EXAMPLE; if (runPy) $("check").click(); });
+$("clear").addEventListener("click", () => { $("text").value = ""; last = null; $("summary").innerHTML = ""; $("tablewrap").innerHTML = '<p class="empty">No results yet.</p>'; $("highlighted").hidden = true; $("csv").disabled = true; });
+$("onlyflags").addEventListener("change", render);
+$("tablewrap").addEventListener("click", e => { const tr = e.target.closest("tr[data-i]"); if (tr) focusMark(tr.dataset.i); });
+$("tablewrap").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-i]"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); focusMark(tr.dataset.i); } });
+$("csv").addEventListener("click", () => {
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const lines = ["number,result,status,changes_significance,reason"].concat(
+    last.results.map(r => [r.i + 1, q(r.result), r.status, r.crosses, q(r.reason)].join(",")));
+  const blob = new Blob(["﻿" + lines.join("\n")], {type: "text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "statscrutiny_results.csv"; a.click();
+  URL.revokeObjectURL(a.href);
+});
+init();
+</script>
+</body>
+</html>

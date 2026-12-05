@@ -4,6 +4,10 @@ All notable changes are listed here. Versions follow semantic versioning.
 
 ## [Unreleased]
 
+### Added
+- Browser version (https://nihatgaribli.github.io/statscrutiny/): `web/index.html` runs statscrutiny with Pyodide; text never leaves the browser.
+  Deployed by `.github/workflows/pages.yml`.
+
 ## [0.3.0] - 2026-12-05
 
 ### Added

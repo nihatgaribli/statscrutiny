@@ -36,6 +36,9 @@ Python 3.11 or newer; depends on NumPy and SciPy.
 
 ## Quick start
 
+**No installation:** paste text into the [browser version](https://nihatgaribli.github.io/statscrutiny/); it runs entirely in your browser, so the
+text is not sent anywhere.
+
 New to Python? See the [step-by-step guide for editors and reviewers](docs/GUIDE_FOR_EDITORS.md).
 
 ### Check results in text
