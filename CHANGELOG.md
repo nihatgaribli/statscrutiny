@@ -4,7 +4,10 @@ All notable changes are listed here. Versions follow semantic versioning.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-05
+
 ### Added
+- Step-by-step guide for editors and reviewers without programming experience (`docs/GUIDE_FOR_EDITORS.md`).
 - Readings suggested by the text (`check_text(..., context_readings=True)`, default): if the document mentions a
   sphericity correction (Greenhouse-Geisser, Huynh-Feldt), an F test with df1 >= 2 that fits with both df
   multiplied by some epsilon in [1/df1, 1] is unresolved; in sentences with "post hoc" or "pairwise", a reported

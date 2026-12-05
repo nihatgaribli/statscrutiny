@@ -36,6 +36,8 @@ Python 3.11 or newer; depends on NumPy and SciPy.
 
 ## Quick start
 
+New to Python? See the [step-by-step guide for editors and reviewers](docs/GUIDE_FOR_EDITORS.md).
+
 ### Check results in text
 
 statscrutiny reads plain text. Convert a manuscript first, e.g. `pandoc manuscript.docx -t plain -o manuscript.txt`
