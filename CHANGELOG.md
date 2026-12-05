@@ -4,7 +4,7 @@ All notable changes are listed here. Versions follow semantic versioning.
 
 ## [Unreleased]
 
-## [0.1.0]
+## [0.1.0] - 2026-12-05
 
 First public release. The checks were first written for an audit of randomised trials and are released
 here as a standalone package.
